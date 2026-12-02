@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf8f4">
+<title>设置 · 皇帝请看报</title>
+<style>
+:root{--paper:#faf8f4;--ink:#1a1a18;--ink2:#4a4a46;--ink3:#8a8a82;--line:#e6e1d7;
+--accent:#9c3d24;--card:#fff;--ok:#2f7d4f}
+@media(prefers-color-scheme:dark){:root{--paper:#16151a;--ink:#e8e6e1;--ink2:#b8b5ae;
+--ink3:#7d7a74;--line:#2e2c33;--accent:#e08a6a;--card:#1c1b21;--ok:#5fbf8a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+font-size:16px;line-height:1.7;padding:0 18px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:20px;letter-spacing:2px;margin:26px 0 4px}
+.hint{font-size:12.5px;color:var(--ink3);margin-bottom:22px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-bottom:16px}
+.grp h2{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:700;margin:14px 0 6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border-bottom:none}
+.row .lb{flex:1}
+.row .lb small{display:block;color:var(--ink3);font-size:12px;font-weight:400;margin-top:2px}
+input[type=time],input[type=number]{background:transparent;border:1px solid var(--line);
+border-radius:8px;padding:7px 10px;color:var(--ink);font-size:15px;font-family:inherit;width:104px;text-align:center}
+input[type=number]{width:66px}
+textarea{width:100%;min-height:96px;background:transparent;border:1px solid var(--line);
+border-radius:10px;padding:10px 12px;color:var(--ink);font-size:14px;line-height:1.7;
+font-family:inherit;margin:6px 0 14px;resize:vertical}
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{opacity:0;width:100%;height:100%;margin:0;position:absolute;z-index:2}
+.sw span{position:absolute;inset:0;background:var(--line);border-radius:14px;transition:.2s}
+.sw span::after{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;
+background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+span{background:var(--ok)}
+.sw input:checked+span::after{transform:translateX(20px)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));
+background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);
+border-top:1px solid var(--line);display:flex;gap:10px}
+button{flex:1;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:600;
+font-family:inherit;background:var(--accent);color:#fff}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink2);flex:none;padding:14px 18px}
+button:disabled{opacity:.5}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#1a1a18;
+color:#fff;padding:11px 18px;border-radius:22px;font-size:14px;opacity:0;transition:.25s;z-index:99;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#tokenBox{display:none}
+.note{font-size:12.5px;color:var(--ink3);line-height:1.7;padding:0 2px 14px}
+</style></head><body>
+
+<h1>设置</h1>
+<div class="hint">改完点保存，下一次生成生效。不用碰电脑。</div>
+
+<div id="tokenBox" class="grp">
+  <h2>第一步 · 授权</h2>
+  <div class="note">粘贴你建的那串 <code>github_pat_...</code>，只存在这台手机的浏览器里，
+  用于把设置写回你的仓库。换手机需要重新粘一次。</div>
+  <input id="tok" type="password" placeholder="github_pat_..."
+    style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;
+    background:transparent;color:var(--ink);font-size:14px;font-family:inherit;margin-bottom:12px">
+  <button onclick="saveToken()" style="width:100%">保存授权并读取设置</button>
+</div>
+
+<div id="form" style="display:none">
+  <div class="grp">
+    <h2>推送时间</h2>
+    <div class="row"><div class="lb">周一到周五<small>默认 10:00</small></div>
+      <input type="time" id="wd"></div>
+    <div class="row"><div class="lb">周六周日<small>默认 11:00</small></div>
+      <input type="time" id="we"></div>
+    <div class="row"><div class="lb">晚到的补跑时限<small>错过时间多久之内还补发（分钟）</small></div>
+      <input type="number" id="grace" min="0" max="720" step="30"></div>
+  </div>
+
+  <div class="grp">
+    <h2>板块与条数</h2>
+    <div id="secs"></div>
+  </div>
+
+  <div class="grp">
+    <h2>突发提醒</h2>
+    <div class="row"><div class="lb">开启急报<small>同一件事被 3 家以上媒体报道时推送</small></div>
+      <label class="sw"><input type="checkbox" id="alOn"><span></span></label></div>
+    <div class="row"><div class="lb">每天最多<small>超出的攒到第二天日报</small></div>
+      <input type="number" id="alMax" min="0" max="10"></div>
+  </div>
+
+  <div class="grp">
+    <h2>不用解释的词</h2>
+    <div class="note">一行一个，或用逗号隔开。写在这里的词，日报里不会再标成生词。</div>
+    <textarea id="known"></textarea>
+  </div>
+
+  <div class="grp">
+    <h2>其他</h2>
+    <div class="row"><div class="lb">每天英文词卡数量</div>
+      <input type="number" id="vcount" min="0" max="10"></div>
+    <div class="row"><div class="lb">余额提醒阈值<small>低于这个金额推一条提醒（元）</small></div>
+      <input type="number" id="bal" min="0" max="100"></div>
+  </div>
+
+  <div class="grp">
+    <h2>授权</h2>
+    <div class="row"><div class="lb">已保存的 token<small id="tokState">—</small></div>
+      <button class="ghost" onclick="clearToken()">清除</button></div>
+  </div>
+</div>
+
+<div class="bar" id="bar" style="display:none">
+  <button id="saveBtn" onclick="save()">保存设置</button>
+  <button class="ghost" onclick="location.href='index.html'">回日报</button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+var OWNER="thirty613", REPO="kanbao";
+var API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/config.json";
+var TK="kanbao_token", cfg=null, sha=null;
+
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');
+ clearTimeout(window._tt);window._tt=setTimeout(function(){t.classList.remove('on')},2000);}
+function b64d(s){var b=atob(s.replace(/\s/g,''));var u=new Uint8Array(b.length);
+ for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u);}
+function b64e(s){var u=new TextEncoder().encode(s);var b='';
+ for(var i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return btoa(b);}
+function tok(){return localStorage.getItem(TK)||''}
+
+function saveToken(){
+  var t=document.getElementById('tok').value.trim();
+  if(!t.startsWith('github_pat_')&&!t.startsWith('ghp_')){toast('这不像 token，检查一下');return;}
+  localStorage.setItem(TK,t); load();
+}
+function clearToken(){localStorage.removeItem(TK);location.reload();}
+
+async function load(){
+  var t=tok();
+  if(!t){document.getElementById('tokenBox').style.display='block';return;}
+  document.getElementById('tokState').textContent=t.slice(0,12)+'…'+t.slice(-4);
+  try{
+    var r=await fetch(API+'?ref=main',{headers:{Authorization:'Bearer '+t,
+      Accept:'application/vnd.github+json'}});
+    if(!r.ok){toast('读取失败：'+r.status);document.getElementById('tokenBox').style.display='block';return;}
+    var j=await r.json(); sha=j.sha;
+    cfg=JSON.parse(b64d(j.content));
+    fill();
+  }catch(e){toast('网络不通：'+e.message);document.getElementById('tokenBox').style.display='block';}
+}
+
+function fill(){
+  document.getElementById('form').style.display='block';
+  document.getElementById('bar').style.display='flex';
+  document.getElementById('tokenBox').style.display='none';
+  var s=cfg.schedule||{};
+  document.getElementById('wd').value=s.weekday_time||'10:00';
+  document.getElementById('we').value=s.weekend_time||'11:00';
+  document.getElementById('grace').value=s.missed_run_grace_minutes||180;
+  var secs=cfg.sections||{}, names={politics:'政治',economy:'经济',tech:'科技',ai:'AI',telecom:'通信'};
+  var box=document.getElementById('secs'); box.innerHTML='';
+  Object.keys(names).forEach(function(k){
+    var v=secs[k]||{enabled:false,count:3};
+    var d=document.createElement('div'); d.className='row';
+    d.innerHTML='<div class="lb">'+names[k]+'</div>'
+      +'<input type="number" data-c="'+k+'" min="1" max="12" value="'+(v.count||3)+'" style="margin-right:10px">'
+      +'<label class="sw"><input type="checkbox" data-e="'+k+'"'+(v.enabled?' checked':'')+'><span></span></label>';
+    box.appendChild(d);
+  });
+  var a=cfg.alert||{};
+  document.getElementById('alOn').checked=!!a.enabled;
+  document.getElementById('alMax').value=a.max_per_day||2;
+  document.getElementById('known').value=((cfg.vocab||{}).known_terms||[]).join('\n');
+  document.getElementById('vcount').value=(cfg.vocab||{}).count||5;
+  document.getElementById('bal').value=(cfg.budget||{}).balance_alert_threshold||10;
+}
+
+function collect(){
+  cfg.schedule.weekday_time=document.getElementById('wd').value||'10:00';
+  cfg.schedule.weekend_time=document.getElementById('we').value||'11:00';
+  cfg.schedule.missed_run_grace_minutes=+document.getElementById('grace').value||180;
+  document.querySelectorAll('[data-c]').forEach(function(inp){
+    var k=inp.getAttribute('data-c'); cfg.sections[k].count=+inp.value||3;
+  });
+  document.querySelectorAll('[data-e]').forEach(function(inp){
+    var k=inp.getAttribute('data-e'); cfg.sections[k].enabled=inp.checked;
+  });
+  cfg.alert.enabled=document.getElementById('alOn').checked;
+  cfg.alert.max_per_day=+document.getElementById('alMax').value||0;
+  cfg.vocab.count=+document.getElementById('vcount').value||0;
+  cfg.vocab.known_terms=document.getElementById('known').value
+    .split(/[\n,，、]/).map(function(s){return s.trim()}).filter(Boolean);
+  cfg.budget.balance_alert_threshold=+document.getElementById('bal').value||10;
+  return cfg;
+}
+
+async function save(){
+  var b=document.getElementById('saveBtn'); b.disabled=true; b.textContent='保存中…';
+  try{
+    var body={message:'更新设置',content:b64e(JSON.stringify(collect(),null,2)),branch:'main'};
+    if(sha)body.sha=sha;
+    var r=await fetch(API,{method:'PUT',headers:{Authorization:'Bearer '+tok(),
+      Accept:'application/vnd.github+json','Content-Type':'application/json'},
+      body:JSON.stringify(body)});
+    if(r.ok){var j=await r.json();sha=j.content.sha;toast('已保存，下一次生成生效');}
+    else{toast('保存失败：'+r.status);}
+  }catch(e){toast('网络不通：'+e.message);}
+  b.disabled=false; b.textContent='保存设置';
+}
+load();
+</script></body></html>
