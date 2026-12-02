@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf8f4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>皇帝请看报 · 12月02日</title><style>
+:root{
+  --paper:#faf8f4; --ink:#1a1a18; --ink2:#4a4a46; --ink3:#8a8a82;
+  --line:#e6e1d7; --accent:#9c3d24; --accent-bg:#f4ebe4;
+  --sobg:#f2efe7; --card:#ffffff; --shadow:0 2px 14px rgba(40,30,20,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#16151a; --ink:#e8e6e1; --ink2:#b8b5ae; --ink3:#7d7a74;
+    --line:#2e2c33; --accent:#e08a6a; --accent-bg:#2b2020;
+    --sobg:#1e1d23; --card:#1c1b21; --shadow:0 2px 14px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:17px;line-height:1.85;
+  padding-bottom:60px;
+  font-feature-settings:"kern" 1;
+}
+#bar{position:fixed;top:0;left:0;height:2.5px;width:0;background:var(--accent);z-index:80;transition:width .1s}
+.wrap{max-width:700px;margin:0 auto;padding:0 20px}
+
+/* 顶部 */
+header{padding:26px 0 6px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.htop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:800;letter-spacing:1px}
+.date{font-size:12.5px;color:var(--ink3);padding-bottom:4px;letter-spacing:.5px}
+.sub{font-size:12px;color:var(--ink3);margin-top:6px;padding-bottom:14px}
+.sub b{color:var(--accent);font-weight:600}
+
+/* 今日一句 顶部 */
+.quote-hero{padding:26px 0 22px;text-align:center;border-bottom:1px solid var(--line)}
+.quote-hero .q{font-size:19px;line-height:1.75;font-weight:500;letter-spacing:.3px}
+.quote-hero .q::before,.quote-hero .q::after{color:var(--accent);font-size:22px;font-weight:700}
+.quote-hero .a{margin-top:10px;font-size:13px;color:var(--ink3)}
+
+/* 板块 */
+.sec{margin-top:38px}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.sh .n{font-size:19px;font-weight:800;letter-spacing:2px}
+.sh .c{font-size:11.5px;color:var(--ink3)}
+.sh .rule{flex:1;height:1px;background:var(--line)}
+
+.it{margin-bottom:34px}
+.it h3{margin:0 0 6px;font-size:19.5px;line-height:1.5;font-weight:700;letter-spacing:.2px}
+.meta{font-size:11.5px;color:var(--ink3);margin-bottom:11px;letter-spacing:.3px}
+.meta a{color:var(--ink3);text-decoration:none;border-bottom:1px dotted var(--line)}
+.body{font-size:17px;line-height:1.9;color:var(--ink);text-align:justify}
+
+/* 可点词 */
+.term{
+  color:var(--accent);cursor:pointer;font-weight:600;
+  border-bottom:1.5px dotted var(--accent);
+  padding:0 1px;
+}
+.term:active{background:var(--accent-bg)}
+
+/* 跟你有什么关系 */
+.why{
+  margin-top:13px;padding:11px 14px;background:var(--sobg);
+  border-radius:10px;font-size:14px;line-height:1.75;color:var(--ink2);
+}
+.why b{color:var(--accent);font-weight:700}
+
+/* 顺带一提 */
+.aside{
+  margin-top:6px;padding:14px 16px;border-left:2px solid var(--line);
+  font-size:14px;line-height:1.8;color:var(--ink2);
+}
+.aside b{font-weight:700;color:var(--ink3);letter-spacing:1px;font-size:12px;display:block;margin-bottom:3px}
+
+/* 词卡 */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px;margin-bottom:14px;box-shadow:var(--shadow);
+}
+.card .w{font-size:20px;font-weight:800;letter-spacing:.3px}
+.card .ph{font-size:13px;color:var(--ink3);font-weight:400;margin-left:6px;letter-spacing:0}
+.card .pos{font-size:13px;color:var(--accent);margin-left:8px}
+.card .en{font-size:14.5px;line-height:1.8;color:var(--ink2);font-style:italic;margin:12px 0 8px;
+  padding-left:12px;border-left:2px solid var(--accent)}
+.card .cn{font-size:14.5px;line-height:1.8;color:var(--ink)}
+.card .tip{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink2);line-height:1.75}
+.card .tip b{color:var(--ink3);font-size:12px;letter-spacing:1px;display:block;margin-bottom:2px}
+
+/* 文末解读 */
+.epi{margin-top:40px;padding:26px 22px;background:var(--card);border-radius:16px;border:1px solid var(--line)}
+.epi .q{font-size:18px;line-height:1.8;font-weight:600;text-align:center}
+.epi .a{text-align:center;font-size:13px;color:var(--ink3);margin-top:8px;margin-bottom:20px}
+.epi h4{margin:18px 0 6px;font-size:13px;letter-spacing:2px;color:var(--accent);font-weight:700}
+.epi p{margin:0;font-size:15.5px;line-height:1.9;color:var(--ink2);text-align:justify}
+
+/* 浮层 */
+#mask{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .22s;z-index:90}
+#mask.on{opacity:1;pointer-events:auto}
+#sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:95;
+  background:var(--card);border-radius:20px 20px 0 0;
+  max-height:76vh;overflow-y:auto;
+  transform:translateY(102%);transition:transform .28s cubic-bezier(.22,.8,.3,1);
+  padding:20px 22px calc(28px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 30px rgba(0,0,0,.16);
+}
+#sheet.on{transform:translateY(0)}
+#sheet .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 16px}
+#sheet .sw{font-size:22px;font-weight:800;letter-spacing:.5px;margin-bottom:4px}
+#sheet .block{margin-top:18px}
+#sheet .block .k{font-size:11.5px;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:4px}
+#sheet .block .v{font-size:15.5px;line-height:1.85;color:var(--ink2)}
+#sheet .close{margin-top:24px;text-align:center;font-size:14px;color:var(--ink3)}
+
+/* 底部 */
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+  text-align:center;font-size:12px;color:var(--ink3);line-height:2}
+.toTop{display:inline-block;margin-top:14px;padding:8px 18px;border:1px solid var(--line);
+  border-radius:20px;font-size:13px;color:var(--ink2);cursor:pointer}
+</style>
+</head><body><div id="bar"></div><div class="wrap"><header><div class="htop"><div class="brand">皇帝请看报</div><div class="date">12月02日 · 周三</div></div><div class="sub">今日共 <b>18</b> 条 · 正文 5356 字 · 约 <b>14</b> 分钟</div></header><div class="quote-hero"><div class="q">我反抗，故我们存在。</div><div class="a">—— 加缪《反抗者》</div></div><div class="sec"><div class="sh"><span class="n">政治</span><span class="c">8 条</span><span class="rule"></span></div><div class="it"><h3>英伟达CEO黄仁勋国会作证：否认违法，但芯片流入中国公司</h3><div class="meta"><a href="https://cn.nytimes.com/business/20261202/nvidia-china-ai-chips/?utm_source=RSS" target="_blank" rel="noopener">纽约时报中文</a></div><div class="body">英伟达首席执行官黄仁勋在华盛顿国会山接受了超过8小时的<span class="term" data-i="0">闭门质询</span>。议员们追问的核心是：在美国限制先进芯片对华出口的背景下，为什么仍有大量英伟达芯片流入中国。黄仁勋表示公司没有违反任何法律，也不认为曾向黄乐泄露敏感信息。但《纽约时报》查阅企业登记文件发现，近400台搭载英伟达先进芯片的服务器最终流入与黄乐及其家人有关联的中国公司，这些公司还与中国的国防工业有广泛联系。黄仁勋承认在个人生活方面犯了错误。接下来，国会可能推动更严格的芯片出口管制立法，英伟达的对华业务将面临更大压力。</div><div class="why"><b>💡 跟你有什么关系</b>　美国若收紧芯片管制，可能影响全球AI芯片供应和价格，间接波及国内科技行业。</div></div><div class="it"><h3>中国将49国单方面免签延长至2028年底</h3><div class="meta"><a href="https://www.dw.com/zh/中国延长对49国单方面免签政策至2028年底/a-80107127?maca=chi-rss-chi-all-1127-rdf" target="_blank" rel="noopener">德国之声</a>　另有 人民网、新华网 报道</div><div class="body">中国宣布将对德国、法国等49个国家的单方面免签政策延长至2028年12月31日。这些国家的公民来华经商、旅游、探亲，只要停留不超过规定天数，无需提前申请签证。该政策原定试行期较短，此次延长3年多，给外国游客和商务人士更稳定的预期。对普通人来说，如果你有亲友在这些国家，他们来中国更方便，省去签证费和等待时间。对国内旅游、酒店、餐饮行业也是利好。接下来，中国可能继续扩大免签国家范围，或与更多国家互免签证。</div><div class="why"><b>💡 跟你有什么关系</b>　有海外亲友来华更省事，国内旅游和商务活动可能增多，带动相关消费。</div></div><div class="it"><h3>西班牙大选变天，对华政策或更强硬但经济现实制约</h3><div class="meta"><a href="https://www.dw.com/zh/西班牙大选变天：对华政策将更强硬还是延续务实路线？/a-80108129?maca=chi-rss-chi-all-1127-rdf" target="_blank" rel="noopener">德国之声</a></div><div class="body">西班牙大选后，保守派人民党有望上台，其对华措辞明显更加强硬。但分析认为，经济现实可能促使新政府延续<span class="term" data-i="1">务实路线</span>，甚至制约极右翼执政伙伴的反华立场。西班牙是中国在欧盟的重要贸易伙伴，中国是西班牙猪肉、葡萄酒等产品的大市场。新政府若对华强硬，可能影响双边贸易。接下来，关注西班牙是否调整对华投资审查或5G设备限制。对普通人来说，中西贸易关系变化可能影响进口商品价格和供应链。</div><div class="why"><b>💡 跟你有什么关系</b>　西班牙对华政策若变，可能影响中国进口猪肉、葡萄酒等商品的价格。</div></div><div class="it"><h3>美国防部称中国测试新型太空武器，可击中卫星</h3><div class="meta"><a href="https://www.bbc.com/zhongwen/articles/cw3dg0nl3ym0o/trad?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC中文</a>　另有 德国之声 报道</div><div class="body">美国国防部称中国测试了一种新型太空武器，可击中卫星。路透社引述匿名消息人士称，测试的是<span class="term" data-i="2">动能武器系统</span>，利用导弹或其他投射物直接撞击卫星。这类武器不爆炸，靠高速碰撞摧毁目标。目前中国官方未回应。太空武器竞赛可能加剧，影响卫星通信、导航等民用服务。对普通人来说，卫星服务支撑手机导航、天气预报、电视信号，若太空冲突风险上升，这些服务可能受干扰。接下来，关注美国是否出台新太空军备控制倡议。</div><div class="why"><b>💡 跟你有什么关系</b>　太空武器竞赛可能威胁卫星服务，影响导航、天气和通信的稳定性。</div></div><div class="it"><h3>金正恩国事访问中国，习近平给予大国领袖礼遇</h3><div class="meta"><a href="https://cn.nytimes.com/asia-pacific/20261202/kim-jong-un-beijing-status-xi-nuclear/?utm_source=RSS" target="_blank" rel="noopener">纽约时报中文</a>　另有 人民网 报道</div><div class="body">朝鲜领导人金正恩对中国进行<span class="term" data-i="3">国事访问</span>，与习近平举行会谈。金正恩一直渴望摆脱国际社会弃儿形象，试图将自己塑造为全球性大国领导人。随着平壤对中国和俄罗斯的战略价值增加，他比以往更接近实现这一目标。此次访问可能涉及经济合作、安全协调等议题。对普通人来说，中朝关系变化可能影响东北亚局势，进而波及边境贸易和地区稳定。接下来，关注朝鲜是否在核问题上做出让步，以及中国是否放松对朝制裁执行。</div><div class="why"><b>💡 跟你有什么关系</b>　中朝关系升温可能影响东北亚稳定，间接影响边境贸易和地区安全。</div></div><div class="it"><h3>巴菲特逝世，享年96岁</h3><div class="meta"><a href="https://cn.nytimes.com/obits/20261202/warren-buffett-dead/?utm_source=RSS" target="_blank" rel="noopener">纽约时报中文</a>　另有 BBC中文、华尔街见闻 报道</div><div class="body">沃伦·巴菲特逝世，享年96岁。他通过股票投资积累超过1600亿美元个人财富，被誉为“股神”。巴菲特以<span class="term" data-i="4">价值投资</span>理念闻名，长期持有可口可乐、美国运通等公司股票，并承诺捐出99%以上财富。他的逝世引发全球金融界哀悼。对普通人来说，巴菲特代表的长期投资、理性决策理念影响深远，他的股东信和年度大会是许多投资者的学习材料。接下来，伯克希尔·哈撒韦公司的接班计划将受关注，公司股价可能短期波动。</div><div class="why"><b>💡 跟你有什么关系</b>　巴菲特的投资理念影响全球股市，他的去世可能引发伯克希尔股价波动。</div></div><div class="it"><h3>国务院国资委组建中国特种化工集团</h3><div class="meta"><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE9BNVF2OXkyNVY5NGV2STVaekpGZER6VHlrX1pHZm0wdkVOakhSMWtrWmxrSGNTVDA4TjlIYnlQMk03RVAwa3FGUldxVG5TcmNMSG9QTlBYUzRDZnMyRXFYNGthal9MX1ZTcHN1RU9B?oc=5" target="_blank" rel="noopener">人民网</a>　另有 财新 报道</div><div class="body">国务院国资委公告组建中国<span class="term" data-i="5">特种化工</span>集团。特种化工指生产具有特殊性能的化学品，如用于航空航天、电子、军工等领域的高端材料。组建新央企旨在整合资源，提升关键领域自主可控能力。具体组建方式、涉及企业名单尚未公布。对普通人来说，这可能影响化工行业就业和产品价格，但短期直接感受不强。接下来，关注新集团是否整合现有央企资产，以及是否推动行业并购重组。</div><div class="why"><b>💡 跟你有什么关系</b>　新央企组建可能带动化工行业投资和就业，但普通人短期感受不明显。</div></div><div class="it"><h3>南水北调中线启动2026—2027年度冰期输水</h3><div class="meta"><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE55NmcwdHJvOHhEU2ROMXR1YUU2SHBwZGp5U0k5blZLa1EtYWNOMWlVTlhCU0JldGhsYUpsOFROalI4LTNxcTlOY3BlbVhoOEtxWUhBaml5MEJaaWRnckpQVmpCMmx0OVJTeXc?oc=5" target="_blank" rel="noopener">人民网</a>　另有 新华网 报道</div><div class="body">南水北调中线工程启动2026—2027年度<span class="term" data-i="6">冰期输水</span>。冰期输水指冬季渠道结冰时，通过控制水位和流量，防止冰凌堵塞、保障供水安全。中线工程从丹江口水库向北京、天津等地供水，冰期输水直接影响沿线城市冬季用水。对普通人来说，北京、天津等北方城市居民冬季自来水供应稳定与否与此相关。接下来，关注输水流量是否调整，以及是否出现冰凌灾害影响供水。</div><div class="why"><b>💡 跟你有什么关系</b>　北方城市冬季自来水供应稳定与冰期输水调度直接相关。</div></div><div class="aside"><b>顺带一提</b>巴菲特曾表示，他99%的财富是50岁后赚的，复利效应需要时间。</div></div><div class="sec"><div class="sh"><span class="n">经济</span><span class="c">5 条</span><span class="rule"></span></div><div class="it"><h3>美国数据中心建设支出10月首次突破1000亿美元年化规模</h3><div class="meta"><a href="https://wallstreetcn.com/articles/3787119" target="_blank" rel="noopener">华尔街见闻</a>　另有 财新 报道</div><div class="body">美国人口普查局12月2日公布的数据显示，10月美国数据中心建设支出按<span class="term" data-i="7">年化</span>计算达到1052亿美元，首次突破1000亿美元，环比增长8%，同比大增93.9%。所谓年化，就是把当月花掉的金额乘以12，换算成“如果全年都按这个速度花”的规模，方便和年度经济数据对比。数据中心就是放满服务器的大楼，AI训练和运行都要靠里面的<span class="term" data-i="8">算力</span>。这个数字的意义在于，AI投资已经不只是科技公司财报上的事，而是实打实变成了水泥、钢材、电力和建筑工人的订单，成为美国建筑投资中增长最突出的门类。对普通人的影响是间接的：数据中心密集的地区电价和土地价格会被推高，建筑和相关设备行业的就业会受益。但这轮投资能否持续，取决于AI公司能不能把巨额支出变成收入，目前这一点还没有定论。</div><div class="why"><b>💡 跟你有什么关系</b>　AI投资正在变成建筑和电力订单，数据中心集中地区的电价和地价会被推高。</div></div><div class="it"><h3>OpenAI今年现金消耗预计450亿美元，明年营收目标1050亿美元</h3><div class="meta"><a href="https://wallstreetcn.com/articles/3787121" target="_blank" rel="noopener">华尔街见闻</a>　另有 界面新闻 报道</div><div class="body">据科技媒体The Information 12月1日报道，OpenAI今年用于运营和扩张的现金支出预计达到450亿美元，也就是账上真金白银流出450亿美元，这里面包含买芯片、租数据中心、付电费和人员开支。同期公司预计2027年营收约1050亿美元，比2026年增长两倍。两个数字放在一起看：今年花掉的钱接近明年目标收入的一半，说明这是一门先巨额投入、再指望收入追上来的生意。另一面，公司新一轮融资遇冷，目前正寻求以1.25万亿美元的估值筹集200亿美元，低于此前设定的目标。对普通人的关系在于，ChatGPT等产品的定价和免费额度，取决于OpenAI能否把收入做上去；如果融资不顺，免费功能收缩或涨价的可能性会上升。</div><div class="why"><b>💡 跟你有什么关系</b>　OpenAI烧钱速度决定ChatGPT未来是继续免费还是涨价、限流。</div></div><div class="it"><h3>高盛推出新AI交易策略：买入SpaceX相关芯片债，卖出数据中心债</h3><div class="meta"><a href="https://wallstreetcn.com/articles/3787141" target="_blank" rel="noopener">华尔街见闻</a>　另有 财新 报道</div><div class="body">据彭博12月2日报道，高盛销售人员向基金经理推介一项策略：买入与SpaceX相关的芯片<span class="term" data-i="10">债券</span>，同时卖出数据中心债务。卖出的意思是押注这类债务表现会变差，属于<span class="term" data-i="11">做空</span>。高盛给出的理由是，芯片融资债券的本金还得更快，回报也不依赖AI数据中心建得多快；而数据中心债务要靠长期租金和建设进度来还，一旦AI投资放缓，风险更集中。这件事本身金额不大，信号意义更强：华尔街开始给“AI相关债务”分出三六九等，不再当成一个整体来买。对普通人的关系是，如果这类债券被大规模重新定价，养老基金、保险资金持有的固收产品收益会受影响；同时它也是AI投资热潮是否开始被质疑的一个观察点。</div><div class="why"><b>💡 跟你有什么关系</b>　华尔街开始区分AI相关债务的优劣，普通人的固收理财收益可能受牵连。</div></div><div class="it"><h3>中国11月RatingDog制造业PMI为51.6，连续12个月扩张</h3><div class="meta"><a href="https://wallstreetcn.com/articles/3787131" target="_blank" rel="noopener">华尔街见闻</a>　另有 人民网 报道</div><div class="body">11月中国RatingDog制造业PMI为51.6，连续12个月处在50以上。PMI是采购经理指数，做法是每月问卷问一批企业采购负责人：新订单、产量、用工比上月是增加还是减少，最后折算成一个数字，50是分水岭，高于50表示多数企业说情况在变好。51.6说明制造业整体仍在扩张，但离50不远，属于温和扩张，不是全面火热。同一份数据里，<span class="term" data-i="13">企业信心</span>升到七个月高点，意味着受访企业对未来半年的预期比前几个月乐观。对普通人的关系在于，制造业是吸纳就业最大的部门之一，PMI连续站在50以上，说明工厂订单没有塌，用工和加班需求相对稳定；但它不直接等于工资上涨，还要看具体行业和地区。</div><div class="why"><b>💡 跟你有什么关系</b>　制造业订单没有塌，工厂用工相对稳定，但不等于工资会马上涨。</div></div><div class="it"><h3>11月银行罚没2.07亿元，跨境违规罚单激增近三倍</h3><div class="meta"><a href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE92YkJOM0xLVDYxUUVDc3VXWkhUT1h3Ty1oS1RiZG1yZEJEVEFlV2ZTRGwxRGlvSmV1eDhaajRlZ2ZaQmFzMGtIYg?oc=5" target="_blank" rel="noopener">财联社</a></div><div class="body">11月银行机构合计被<span class="term" data-i="14">罚没</span>2.07亿元，环比增加52%。其中跨境业务违规罚单数量激增近三倍，大额罚单最多的是<span class="term" data-i="15">农商行</span>。罚没就是监管机构没收违法所得并处以罚款，钱进国库。跨境违规通常涉及外汇结算、跨境资金流动的真实性审核不到位，比如企业虚构贸易背景把资金转出去，银行没查出来。农商行拿到最多大额罚单，反映的是这类机构在合规人力和系统上相对薄弱，业务下沉、客户分散，审核难度更大。对普通人的关系是具体的：如果你在银行办理跨境汇款、购汇或外贸收付款，审核材料会比以前更细，到账时间可能变长；反过来，这也降低了资金被用于诈骗和地下钱庄的通道空间。</div><div class="why"><b>💡 跟你有什么关系</b>　个人跨境汇款和购汇的材料审核会变细，到账时间可能拉长。</div></div><div class="aside"><b>顺带一提</b>数据中心耗电惊人，美国部分新建园区为接入电网要排队数年，电力接入已成AI扩张的隐形瓶颈。</div></div><div class="sec"><div class="sh"><span class="n">AI</span><span class="c">5 条</span><span class="rule"></span></div><div class="it"><h3>英伟达GTC发布开源旗舰模型，主攻编程和智能体</h3><div class="meta"><a href="https://www.qbitai.com/2026/12/514331.html" target="_blank" rel="noopener">量子位</a>　另有 财新 报道</div><div class="body">英伟达在今年的GTC大会上更新了其<span class="term" data-i="16">开源</span>旗舰模型，重点方向是写代码和<span class="term" data-i="17">智能体</span>（能自己调用工具、分多步完成任务的一类AI程序）。黄仁勋本人没有到场，公司同时提到明年计划把72颗<span class="term" data-i="18">Rubin</span>芯片送入太空。具体参数和评测分数尚未完整公布。开源意味着任何人都能下载模型文件自行部署，不必通过英伟达的接口调用。写代码能力指的是模型能读懂一段程序、找出错误并给出修改后的完整代码；智能体则像一个会自己排工序的助手，你给一个目标，它自己决定先查资料、再写代码、再运行测试，中间不需要人一步步指挥。相比只做一问一答的聊天模型，智能体要额外解决“记住自己做到哪一步”“工具调用失败后怎么办”这类问题，所以厂商把它单列为攻关方向。英伟达此前的主业是卖训练和运行AI所需的显卡，开源模型本身不直接赚钱，目的是让更多开发者在它的芯片和软件工具上做开发。上一代同类开源模型在写代码任务上已能完成简单函数，但遇到跨多个文件的修改容易漏改；智能体方向此前多停留在演示阶段，长任务中途出错就整段作废。这次的不同在于厂商把资源和评测都压在这两个方向，而不是泛化的对话能力。对行业来说，卖算力的公司亲自下场做模型，会挤压纯模型公司的空间；对普通人，写代码类工具的价格和可用性可能继续变化，但短期内感受不明显。</div><div class="why"><b>💡 跟你有什么关系</b>　写代码类AI工具的供应方又多一家，企业采购时的选择和压价空间变大。</div></div><div class="it"><h3>某云计算厂商发布首个开源大模型，万亿参数、每秒2200个词元</h3><div class="meta"><a href="https://www.qbitai.com/2026/12/514404.html" target="_blank" rel="noopener">量子位</a></div><div class="body">一家被称为“云计算一哥”的厂商发布了自家第一个开源大模型，<span class="term" data-i="19">参数</span>规模达到万亿级，输出速度标称每秒2200个<span class="term" data-i="20">词元</span>。模型文件对外公开，可自行部署。参数可以理解为模型内部可调的旋钮数量，旋钮越多，能记住和处理的规律越复杂，但运行起来也越费算力；万亿级属于目前公开模型里的最大一档。词元是模型处理文字的最小单位，大致相当于一个词或半个词，每秒2200个词元意味着生成一段几百字的内容只需一两秒，比多数在线服务快一个量级。速度快主要靠<span class="term" data-i="21">推理</span>优化，即让同样的芯片在生成文字时少做无用计算，而不是靠换更强的芯片。开源则意味着企业可以把它装在自己的服务器上，数据不出内网。与同类的开源模型相比，它的差异点一是参数规模，二是速度指标；但参数大不等于效果好，实际能力要看评测。上一代开源模型的主流规模在千亿级，万亿级模型此前多为闭源，只通过接口提供。这个方向此前卡在两处：万亿参数模型运行需要大量显存，普通企业装不下；以及开源后容易被二次分发，厂商担心失去商业回报。这次的不同是厂商同时给出了速度数据和开源承诺，说明推理成本和商业模式的顾虑有所缓解。对行业，云厂商用开源模型吸引客户留在自己的云上，是常见打法；对普通人，可感知的是同类AI服务的响应速度和免费额度可能变化。</div><div class="why"><b>💡 跟你有什么关系</b>　企业可以自己部署大模型而不必按调用量付费，长期使用成本可能下降。</div></div><div class="it"><h3>九识称万台无人配送车接入世界模型与VLA</h3><div class="meta"><a href="https://www.qbitai.com/2026/12/514312.html" target="_blank" rel="noopener">量子位</a></div><div class="body">九识智能宣布其约1万台无人配送车接入自研的<span class="term" data-i="22">世界模型</span>和<span class="term" data-i="23">VLA</span>方案，重点解决“<span class="term" data-i="24">鬼探头</span>”这类突然窜出的行人或车辆。公司称造车已不是主要瓶颈。具体路测数据和事故率尚未公布。无人配送车指在园区、社区、城市道路上低速送货的小型车辆，多数没有驾驶座。世界模型指的是让系统在内部先模拟“如果我这样开，接下来几秒路上会变成什么样”，相当于在脑子里预演；VLA是把看到的画面、听到的指令和要做的动作放进同一个模型里处理，看到红灯和听到“靠边停”能统一理解，而不是各管一段。鬼探头指行人或非机动车从停着的车、墙角后面突然出现，摄像头在最后一刻才看到，靠刹车往往来不及。预演式的方法是想在遮挡物后面可能有人时提前减速，而不是等看到再反应。相比上一代主要靠规则和即时识别，这套方法把“猜接下来会发生什么”放进了决策环节。此前卡在两点：预演需要大量算力，车载设备装不下；以及模拟得不准反而添乱。这次的不同是公司称已在万台量级车辆上跑，规模数据能反过来修正模拟。对行业，无人配送的竞争点从造车转向软件；对普通人，小区和园区里这类小车会更常见，遇到突然窜出的情况刹停表现是直接感受。</div><div class="why"><b>💡 跟你有什么关系</b>　小区和园区里的无人配送车会更多，遇到突然窜出的行人时刹停是否可靠直接可感。</div></div><div class="it"><h3>影视飓风用调色题测试11个大模型，全部未通过</h3><div class="meta"><a href="https://www.infoq.cn/article/FcdHdIKS3efQBtf3Qjro?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ</a></div><div class="body">影视飓风团队给11个主流<span class="term" data-i="25">大模型</span>出了一道视频<span class="term" data-i="26">调色</span>任务，结果11个模型全部未能完成。具体测试方法和评分标准在其视频中公布。调色指调整画面的亮度、对比度、色温等参数，让画面看起来自然或符合某种风格，是影视后期的基础工序。这道题要求模型看懂画面并给出可执行的调色参数，而不只是描述画面好看不好看。大模型擅长处理文字，对图像和视频的理解依赖把画面切成小块再转成数字，这个过程会丢失精确的颜色和亮度信息，所以它能说出“画面偏冷”，却给不出准确的色温数值。这与模型在文字题上的表现形成反差：文字有标准答案可对照，调色这类任务既要求看懂，又要求输出精确数值，还要求结果符合人眼感受，三者叠加难度陡增。此前同类测试多集中在识别图片内容，比如图里有没有猫，这类任务对精度要求低。视频调色此前卡在缺少公开的评测标准，各家只能自说自话。这次的不同是有人把题目和结果公开，给出了可复现的对照。对行业，这说明<span class="term" data-i="27">多模态</span>模型在专业制作场景还替代不了人；对普通人，短视频和照片的自动调色功能短期内仍会出错，需要手动修正。</div><div class="why"><b>💡 跟你有什么关系</b>　手机和剪辑软件里的自动调色仍会出错，重要素材别完全交给它。</div></div><div class="it"><h3>OmAI联汇完成新一轮融资，做端侧多模态基础模型</h3><div class="meta"><a href="https://www.qbitai.com/2026/12/514400.html" target="_blank" rel="noopener">量子位</a></div><div class="body">OmAI联汇宣布完成新一轮融资，金额未披露，资金用于<span class="term" data-i="28">端侧</span>原生<span class="term" data-i="29">多模态</span><span class="term" data-i="30">基础模型</span>的研发和落地。公司称方向是让AI在真实物理世界中规模化使用。端侧指模型直接跑在手机、摄像头、机器人等设备上，不把数据传到远处的机房；原生多模态指模型从训练第一天起就同时处理图像、声音等信号，而不是先做文字模型再外挂一个看图模块。把模型放在设备上的好处是响应快、断网也能用、数据不出设备；代价是设备算力有限，模型必须做压缩，压缩过头会掉能力。这与云端大模型形成分工：复杂的推理放云上，需要即时反应和隐私保护的放端上。此前端侧模型多为文字或单一图像任务，多模态端侧受限于芯片算力和内存。这次的不同是公司把“原生多模态”和“端侧”放在一起作为主打，说明压缩和芯片适配有进展，但具体模型规模和设备名单尚未公布。对行业，端侧是芯片厂和设备厂争夺的下一个入口；对普通人，可感知的是手机和家用摄像头上的识别功能更快、更少依赖网络。</div><div class="why"><b>💡 跟你有什么关系</b>　手机和家用摄像头上的识别会更快、断网也能用，隐私数据不必上传。</div></div><div class="aside"><b>顺带一提</b>模型处理文字前要先把句子切成词元，中文一个汉字常被切成1到2个词元，所以同样长度的中英文，计费并不对等。</div></div><div class="sec"><div class="sh"><span class="n">今日英文</span><span class="c">5 词</span><span class="rule"></span></div><div class="card"><div><span class="w">opposition</span><span class="ph">/ˌɒpəˈzɪʃn/</span><span class="pos">n.</span></div><div class="en">Israeli opposition leader on the verge of forming new government</div><div class="cn">以色列反对派领导人即将组建新政府。</div><div class="tip"><b>值得记的点</b>指“反对派、反对党”，常与leader/party连用；注意与objection（反对意见）区分，opposition强调对立的一方或阵营。</div></div><div class="card"><div><span class="w">divisive</span><span class="ph">/dɪˈvaɪsɪv/</span><span class="pos">adj.</span></div><div class="en">India’s lower house passes divisive bill to increase number of MPs and redraw political map</div><div class="cn">印度下议院通过了一项引发分歧的法案，旨在增加议员人数并重新划分政治版图。</div><div class="tip"><b>值得记的点</b>意为“引起分歧的、造成不和的”，常修饰issue/bote/policy；由divide变来，阅读中常与controversial近义替换。</div></div><div class="card"><div><span class="w">sanction</span><span class="ph">/ˈsæŋkʃn/</span><span class="pos">n.</span></div><div class="en">UK targets Russia&#x27;s attempts to &#x27;weaponise&#x27; space with new sanctions</div><div class="cn">英国以新制裁措施针对俄罗斯将太空“武器化”的企图。</div><div class="tip"><b>值得记的点</b>常用复数sanctions表示“制裁”，搭配impose/lift sanctions on；作动词还可表“批准”，一词两义，阅读中需据语境判断。</div></div><div class="card"><div><span class="w">parameter</span><span class="ph">/pəˈræmɪtə(r)/</span><span class="pos">n.</span></div><div class="en">Amazon announces Amazon Ergo, its very own open-weight AI model with 1.1 trillion parameters</div><div class="cn">亚马逊发布了自己的开放权重AI模型Amazon Ergo，拥有1.1万亿个参数。</div><div class="tip"><b>值得记的点</b>技术语境指模型“参数”，一般义为“界限、范围”，常用复数parameters；注意与perimeter（周长、周边）拼写混淆。</div></div><div class="card"><div><span class="w">postpone</span><span class="ph">/pəˈspəʊn/</span><span class="pos">v.</span></div><div class="en">Anthropic postpones next AI model release to focus on safety work</div><div class="cn">Anthropic推迟了下一代AI模型的发布，以专注于安全方面的工作。</div><div class="tip"><b>值得记的点</b>意为“推迟、延期”，搭配postpone sth until/to；与delay近义，但postpone更强调主动改期，后接动名词而非不定式。</div></div></div><div class="epi"><div class="q">我反抗，故我们存在。</div><div class="a">—— 加缪《反抗者》</div><h4>这句话在说什么</h4><p>加缪把笛卡尔那句“我思故我在”给改了。他的意思是：光靠自己闷头想，想不出自己是谁；人是在说“不”的时候，才第一次站到别人中间——你反抗的那件事，往往也压着别人。所以反抗不是一个人的事，“我”一开口就成了“我们”。</p><h4>出处与背景</h4><p>他改写了笛卡尔的“我思故我在”。加缪想说：一个人反抗的时候，他不是一个人在反抗，他代表了一群人。</p><h4>落回今天</h4><p>早上闹钟响第三遍，你还是爬起来了，不是因为想通了什么，是今天那堆数据不核对完，下游同事就得白跑。地铁上被客户电话误解，你压着嗓子解释两遍，挂了电话盯着车窗里自己的脸。晚上出租屋一个人吃饭，筷子停在半空，你忽然想起白天没认的那个错——其实不认，也没人替你认。</p></div><footer>皇帝请看报 · 每日自动生成<br>2026年12月02日 · 共 18 条<br><span class="toTop" onclick="scrollTo({top:0,behavior:'smooth'})">回到顶部</span></footer></div><div id="mask" onclick="closeSheet()"></div><div id="sheet"><div class="grab"></div><div class="sw" id="sw"></div><div class="block"><div class="k">什么意思</div><div class="v" id="sg"></div></div><div class="block"><div class="k">背景</div><div class="v" id="sb"></div></div><div class="block"><div class="k">延伸</div><div class="v" id="se"></div></div><div class="close" onclick="closeSheet()">点空白处关闭</div></div><script>var T=[{"word": "闭门质询", "gloss": "不对外公开的当面追问，只有议员和当事人参加。", "background": "美国国会常用闭门形式问话，内容不实时公开，事后可能发布纪要。", "extend": "闭门意味着外界只能靠事后披露拼凑真相，信息可能不完整。", "_key": "politics-1-0"}, {"word": "务实路线", "gloss": "以实际经济利益为重，不搞意识形态对抗。", "background": "欧洲多国对华政策在人权关切与经济合作间摇摆，常以务实收场。", "extend": "若西班牙转向强硬，中国对欧贸易可能多一个摩擦点。", "_key": "politics-3-1"}, {"word": "动能武器系统", "gloss": "靠高速撞击摧毁目标、不装炸药的武器。", "background": "冷战时期美苏曾研究动能武器，近年太空竞争使其重回视野。", "extend": "这类武器试验会产生太空碎片，可能威胁其他卫星，包括民用卫星。", "_key": "politics-4-2"}, {"word": "国事访问", "gloss": "国家元首以最高规格进行的正式访问，通常有红毯和仪仗队。", "background": "国事访问是外交礼遇的最高级别，象征双边关系紧密。", "extend": "给予国事访问礼遇，意味着中国在公开场合提升朝鲜的国际地位。", "_key": "politics-5-3"}, {"word": "价值投资", "gloss": "买被低估的好公司股票，长期持有，不追涨杀跌。", "background": "巴菲特师从格雷厄姆，将价值投资发扬光大，成为主流投资策略之一。", "extend": "普通投资者可借鉴其理念，但需注意市场环境差异，避免盲目模仿。", "_key": "politics-6-4"}, {"word": "特种化工", "gloss": "生产有特殊用途的高端化学品，如耐高温材料、电子化学品。", "background": "特种化工技术门槛高，中国部分产品依赖进口，近年推动国产化。", "extend": "整合成新央企可能加快技术攻关，但也可能改变行业竞争格局。", "_key": "politics-7-5"}, {"word": "冰期输水", "gloss": "冬季渠道结冰时，用调度手段防止冰堵、保证供水的操作。", "background": "北方调水工程冬季面临结冰问题，需专门调度，否则渠道可能堵塞。", "extend": "冰期输水保障北方城市冬季用水，若出问题可能影响居民生活。", "_key": "politics-8-6"}, {"word": "年化", "gloss": "把某个月的花钱速度乘以12，换算成一整年的规模", "background": "月度数据波动大，直接比较容易失真，统计部门常用年化处理，让月度数字能和年度GDP等指标放在一起看。", "extend": "看到“年化”要留意：它描述的是速度，不是已经花掉的钱，如果下个月速度降下来，年化数字也会跟着降。", "_key": "economy-1-7"}, {"word": "算力", "gloss": "计算机做计算的能力，可以理解成机器的“体力”", "background": "AI模型训练需要同时调动成千上万块芯片运算，算力大小决定了能训练多大的模型、多快出结果。", "extend": "算力紧张会推高AI服务价格，也会影响哪些公司能用得起大模型，最终传导到普通人使用的AI产品收费上。", "_key": "economy-1-8"}, {"word": "现金消耗", "gloss": "公司在一段时间里实际花出去、收不回来的钱", "background": "它和会计上的亏损不同，更接近钱包里流出的现金，创业公司常用它衡量还能撑多久。", "extend": "现金消耗快的公司对融资依赖高，一旦融资遇冷，就可能削减补贴、提高价格或收缩免费服务。", "_key": "economy-2-9"}, {"word": "债券", "gloss": "把钱借给别人，对方承诺到期还本并付利息的凭证", "background": "政府和企业都靠发债借钱，债券可以在市场上买卖，价格随利率和违约风险变化。", "extend": "债券价格下跌意味着持有人账面亏损，很多理财和保险产品的底层资产就是债券。", "_key": "economy-3-10"}, {"word": "做空", "gloss": "押注某个东西价格会跌，跌了才赚钱", "background": "常见做法是先借来卖出，等价格跌了再买回来还回去，赚差价，风险是价格涨了会亏更多。", "extend": "机构做空某类资产时，往往意味着他们认为这类资产的风险被低估了。", "_key": "economy-3-11"}, {"word": "扩张区间", "gloss": "PMI高于50，表示多数受访企业说生意比上月好", "background": "50是增减相抵的中性线，连续多月高于50通常被看作经济景气的信号。", "extend": "扩张区间不等于所有行业都好，上游原材料和出口型工厂的感受可能差别很大。", "_key": "economy-4-12"}, {"word": "企业信心", "gloss": "问卷里企业对未来半年经营前景的乐观程度", "background": "它和当前订单分开统计，反映的是预期，往往领先于实际投资和招工行为。", "extend": "信心回升若持续，企业更可能增加招工和资本开支，才会传导到就业和收入。", "_key": "economy-4-13"}, {"word": "罚没", "gloss": "监管没收违法所得，再额外罚款，两笔钱合起来", "background": "金融监管处罚通常同时包含没收和罚款两部分，公开披露时合并统计为罚没金额。", "extend": "罚单集中在某类机构，往往意味着下一轮检查重点就在那里，相关业务审核会收紧。", "_key": "economy-5-14"}, {"word": "农商行", "gloss": "以县域和农村为主要市场的商业银行", "background": "这类银行网点多、客户分散，服务小微和农户，合规系统投入通常少于大行。", "extend": "农商行被重罚后，当地企业和个人办跨境业务时提交的材料会更严格。", "_key": "economy-5-15"}, {"word": "开源", "gloss": "把模型的程序文件公开，谁都能下载到自己机器上运行和修改。", "background": "早期AI模型多为公司内部资产，2018年后多家机构陆续公开模型文件，形成开源一派。", "extend": "开源模型可以离线运行，数据不出本地，这是不少企业选它的主要原因。", "_key": "ai-1-16"}, {"word": "智能体", "gloss": "能自己拆解任务、调用工具、分多步完成目标的AI程序。", "background": "2023年起从“一问一答”转向“自己干活”，代表形态是自动写代码、自动查资料。", "extend": "它出错时往往错在中间某一步，所以需要能回看每一步的记录。", "_key": "ai-1-17"}, {"word": "Rubin", "gloss": "英伟达下一代用于AI计算的芯片型号。", "background": "英伟达按人名给芯片架构命名，Rubin接在此前的Blackwell之后。", "extend": "把芯片送上天指的是在卫星上做计算，减少数据传回地面的延迟。", "_key": "ai-1-18"}, {"word": "参数", "gloss": "模型内部可调的数值，数量越多模型能容纳的规律越复杂。", "background": "从早期几千万个增长到如今的万亿级，规模一直是衡量模型能力的粗略指标。", "extend": "参数多不等于好用，还要看训练数据和调优，就像书多不等于学问好。", "_key": "ai-2-19"}, {"word": "词元", "gloss": "模型处理文字的最小单位，大约相当于一个词或半个词。", "background": "模型不直接认字，先把文字切成词元再计算，计费和速度都按词元算。", "extend": "看到“每秒多少词元”可以换算成“每秒能写多少字”，方便比较服务快慢。", "_key": "ai-2-20"}, {"word": "推理", "gloss": "模型训练完成后实际生成回答的过程。", "background": "训练是一次性的重活，推理是每天反复发生的轻活，成本主要花在推理上。", "extend": "推理优化做得好，同样的芯片能服务更多用户，服务价格就有下降空间。", "_key": "ai-2-21"}, {"word": "世界模型", "gloss": "让AI在内部预演“接下来几秒会发生什么”的模拟能力。", "background": "源自自动驾驶研究，2024年后被多家公司用作决策模块，替代纯规则判断。", "extend": "预演不准会误导刹车，所以它必须和真实路测数据反复校准。", "_key": "ai-3-22"}, {"word": "VLA", "gloss": "把看到的画面、语言指令和动作放在同一个模型里处理的技术。", "background": "此前视觉、语言、控制各自独立，2023年起研究者尝试合并成一个模型。", "extend": "合并后可以用一句话指挥机器，比如“绕过那辆停着的车”。", "_key": "ai-3-23"}, {"word": "鬼探头", "gloss": "行人或车辆从遮挡物后突然出现，留给反应的时间极短。", "background": "城市交通事故的常见类型，也是自动驾驶长期难处理的场景。", "extend": "这类场景靠事后刹车不够，只能靠提前减速预防。", "_key": "ai-3-24"}, {"word": "大模型", "gloss": "用海量文字和图片训练出的通用AI程序，能对话、写作、识图。", "background": "2022年后成为主流形态，能力来自规模，弱点是精确数值和专业知识。", "extend": "它在“说得好”上强，在“算得准”上弱，专业场景要留意这个差别。", "_key": "ai-4-25"}, {"word": "调色", "gloss": "调整画面的亮度、对比度和色温，让画面自然或形成风格。", "background": "影视后期的固定工序，过去靠专业软件和人工经验完成。", "extend": "自动调色功能在手机剪辑软件里已有，但复杂画面仍需人工兜底。", "_key": "ai-4-26"}, {"word": "多模态", "gloss": "同一个模型能同时处理文字、图片、声音等多种信息。", "background": "早期模型只处理文字，2023年起图片和声音被逐步并入同一模型。", "extend": "能看懂不等于能精确操作，涉及数值输出时要多验证。", "_key": "ai-4-27"}, {"word": "端侧", "gloss": "模型直接运行在手机、摄像头等设备上，不把数据传到远端机房。", "background": "早期AI几乎都在云端运行，2023年起芯片算力提升，端侧部署变可行。", "extend": "端侧运行的数据不出设备，对隐私敏感的场景更合适。", "_key": "ai-5-28"}, {"word": "多模态", "gloss": "同一个模型能同时处理文字、图片、声音等多种信息。", "background": "早期模型只处理文字，2023年起图像和声音被逐步并入同一模型。", "extend": "原生多模态指训练时就混合多种信号，效果通常好于事后拼接。", "_key": "ai-5-29"}, {"word": "基础模型", "gloss": "在大规模数据上训练出的通用模型，可再针对具体任务调整。", "background": "区别于为单一任务定制的模型，基础模型一次训练可多处复用。", "extend": "基础模型能力决定上层应用的天花板，选型时值得关注。", "_key": "ai-5-30"}];
+function openSheet(i){var t=T[i];if(!t)return;
+ document.getElementById('sw').textContent=t.word||'';
+ document.getElementById('sg').textContent=t.gloss||'';
+ document.getElementById('sb').textContent=t.background||'';
+ document.getElementById('se').textContent=t.extend||'—';
+ document.getElementById('mask').classList.add('on');
+ document.getElementById('sheet').classList.add('on');
+ document.body.style.overflow='hidden';}
+function closeSheet(){
+ document.getElementById('mask').classList.remove('on');
+ document.getElementById('sheet').classList.remove('on');
+ document.body.style.overflow='';}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('.term');
+ if(el){e.preventDefault();openSheet(+el.getAttribute('data-i'));}
+});
+window.addEventListener('scroll',function(){
+ var h=document.documentElement;
+ var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+ document.getElementById('bar').style.width=(p*100)+'%';
+},{passive:true});
+</script></body></html>
