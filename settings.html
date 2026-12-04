@@ -92,6 +92,19 @@ color:#fff;padding:11px 18px;border-radius:22px;font-size:14px;opacity:0;transit
   </div>
 
   <div class="grp">
+    <h2>系统学到了什么</h2>
+    <div class="note">
+      日报会记录你点开过哪些词。见过的次数多、却从来不点的词，判定为已掌握，以后不再标注；
+      反复点开的词，解释会写得更细。全部存在你自己的账号里，不上传任何第三方。
+    </div>
+    <div id="learnBox" class="note" style="line-height:2">读取中…</div>
+    <div class="row">
+      <div class="lb">操作</div>
+      <button class="ghost" onclick="resetLearn()">清空学习记录</button>
+    </div>
+  </div>
+
+  <div class="grp">
     <h2>其他</h2>
     <div class="row"><div class="lb">每天英文词卡数量</div>
       <input type="number" id="vcount" min="0" max="10"></div>
@@ -133,6 +146,46 @@ function saveToken(){
 }
 function clearToken(){localStorage.removeItem(TK);location.reload();}
 
+var LURL="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/data/vocab_stats.json";
+async function loadLearn(){
+  var box=document.getElementById('learnBox');
+  try{
+    var r=await fetch(LURL,{headers:{'Authorization':'Bearer '+tok()}});
+    if(!r.ok){box.textContent='还没有学习记录。读过几期日报后这里会有数据。';return}
+    var d=await r.json();
+    var stats=JSON.parse(decodeURIComponent(escape(atob(d.content.replace(/\n/g,'')))));
+    var known=[],focus=[],rows=[];
+    for(var w in stats){
+      var v=stats[w].v||0,c=stats[w].c||0;
+      if(v<1)continue;
+      rows.push([w,v,c]);
+      if(v>=4&&c/v<0.12)known.push(w);
+      else if(c>=2&&c/v>=0.45)focus.push(w);
+    }
+    rows.sort(function(a,b){return b[1]-a[1]});
+    var h='累计记录 <b>'+rows.length+'</b> 个词，共点开 '+
+          rows.reduce(function(a,x){return a+x[2]},0)+' 次。<br>';
+    h+='已判定掌握（以后不再标注）：<b>'+(known.length?known.slice(0,24).join('、'):'暂无')+'</b><br>';
+    h+='重点关注（解释写细）：<b>'+(focus.length?focus.slice(0,24).join('、'):'暂无')+'</b><br>';
+    h+='<span style="opacity:.65">见得最多的：'+
+       rows.slice(0,10).map(function(x){return x[0]+'('+x[1]+'次/'+x[2]+'点)'}).join('、')+'</span>';
+    box.innerHTML=h;
+  }catch(e){box.textContent='读取失败：'+(e.message||e)}
+}
+async function resetLearn(){
+  if(!confirm('清空后，系统会重新开始学习你点过哪些词。确定吗？'))return;
+  try{
+    var r=await fetch(LURL,{headers:{'Authorization':'Bearer '+tok()}});
+    var sha=r.ok?(await r.json()).sha:null;
+    var body={message:'reset vocab stats',content:btoa('{}')};
+    if(sha)body.sha=sha;
+    await fetch(LURL,{method:'PUT',headers:{'Authorization':'Bearer '+tok(),
+      'Content-Type':'application/json'},body:JSON.stringify(body)});
+    localStorage.removeItem('kb_vocab_v1');
+    loadLearn();
+  }catch(e){alert('清空失败：'+(e.message||e))}
+}
+
 async function load(){
   var t=tok();
   if(!t){document.getElementById('tokenBox').style.display='block';return;}
@@ -144,6 +197,7 @@ async function load(){
     var j=await r.json(); sha=j.sha;
     cfg=JSON.parse(b64d(j.content));
     fill();
+    loadLearn();
   }catch(e){toast('网络不通：'+e.message);document.getElementById('tokenBox').style.display='block';}
 }
 
