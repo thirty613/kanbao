@@ -7,11 +7,36 @@
     "missed_run_grace_minutes": 180
   },
   "sections": {
-    "politics": { "enabled": true, "name": "政治", "count": 9, "terms": 1 },
-    "economy":  { "enabled": true, "name": "经济", "count": 6, "terms": 2 },
-    "tech":     { "enabled": true, "name": "科技", "count": 4, "terms": 2 },
-    "ai":       { "enabled": true, "name": "AI",   "count": 5, "terms": 3 },
-    "telecom":  { "enabled": true, "name": "通信", "count": 3, "terms": 2 }
+    "politics": {
+      "enabled": true,
+      "name": "政治",
+      "count": 9,
+      "terms": 1
+    },
+    "economy": {
+      "enabled": true,
+      "name": "经济",
+      "count": 6,
+      "terms": 2
+    },
+    "tech": {
+      "enabled": true,
+      "name": "科技",
+      "count": 4,
+      "terms": 2
+    },
+    "ai": {
+      "enabled": true,
+      "name": "AI",
+      "count": 5,
+      "terms": 3
+    },
+    "telecom": {
+      "enabled": true,
+      "name": "通信",
+      "count": 3,
+      "terms": 2
+    }
   },
   "vocab": {
     "enabled": true,
@@ -19,22 +44,95 @@
     "include_kaoyan": true,
     "_known说明": "这些词读者已经懂了，不要再当生词标注。想加就在后面继续追加。",
     "known_terms": [
-      "免签", "签证", "落地签", "护照", "入境", "出境", "过境", "非法滞留", "滞留",
-      "政策", "法规", "条例", "草案", "征求意见稿", "国务院", "常委会", "人大", "政协",
-      "外交部", "商务部", "工信部", "财政部", "央行", "监管", "处罚", "立案",
-      "关税", "加征", "出口", "进口", "贸易顺差", "逆差", "供应链", "产能",
-      "GDP", "CPI", "PPI", "PMI", "同比", "环比", "通胀", "通缩", "利率", "汇率",
-      "降息", "降准", "LPR", "财政", "货币政策", "补贴", "退税", "国债", "专项债",
-      "IPO", "融资", "估值", "市值", "并购", "反垄断", "裁员", "破产", "违约",
-      "5G", "6G", "基站", "频谱", "运营商", "宽带", "光纤", "卫星通信"
+      "免签",
+      "签证",
+      "落地签",
+      "护照",
+      "入境",
+      "出境",
+      "过境",
+      "非法滞留",
+      "滞留",
+      "政策",
+      "法规",
+      "条例",
+      "草案",
+      "征求意见稿",
+      "国务院",
+      "常委会",
+      "人大",
+      "政协",
+      "外交部",
+      "商务部",
+      "工信部",
+      "财政部",
+      "央行",
+      "监管",
+      "处罚",
+      "立案",
+      "关税",
+      "加征",
+      "出口",
+      "进口",
+      "贸易顺差",
+      "逆差",
+      "供应链",
+      "产能",
+      "GDP",
+      "CPI",
+      "PPI",
+      "PMI",
+      "同比",
+      "环比",
+      "通胀",
+      "通缩",
+      "利率",
+      "汇率",
+      "降息",
+      "降准",
+      "LPR",
+      "财政",
+      "货币政策",
+      "补贴",
+      "退税",
+      "国债",
+      "专项债",
+      "IPO",
+      "融资",
+      "估值",
+      "市值",
+      "并购",
+      "反垄断",
+      "裁员",
+      "破产",
+      "违约",
+      "5G",
+      "6G",
+      "基站",
+      "频谱",
+      "运营商",
+      "宽带",
+      "光纤",
+      "卫星通信"
     ],
     "_must说明": "这些领域的词必须解释，哪怕读者没标出来。"
   },
-  "quote": { "enabled": true, "count": 1 },
-  "alert": {
-    "enabled": true, "max_per_day": 2,
-    "window_start": "08:00", "window_end": "22:00", "min_sources": 3
+  "quote": {
+    "enabled": true,
+    "count": 1
   },
-  "budget": { "balance_alert_threshold": 10 },
-  "reading": { "max_terms_per_article": 2, "max_terms_total": 40 }
+  "alert": {
+    "enabled": true,
+    "max_per_day": 2,
+    "window_start": "08:00",
+    "window_end": "22:00",
+    "min_sources": 3
+  },
+  "budget": {
+    "balance_alert_threshold": 10
+  },
+  "reading": {
+    "max_terms_per_article": 2,
+    "max_terms_total": 40
+  }
 }
