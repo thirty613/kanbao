@@ -10,32 +10,32 @@
     "politics": {
       "enabled": true,
       "name": "政治",
-      "count": 8,
-      "terms": 6
+      "count": 9,
+      "terms": 10
     },
     "economy": {
       "enabled": true,
       "name": "经济",
-      "count": 6,
-      "terms": 6
+      "count": 7,
+      "terms": 10
     },
     "tech": {
       "enabled": true,
       "name": "科技",
-      "count": 4,
-      "terms": 6
+      "count": 5,
+      "terms": 10
     },
     "ai": {
       "enabled": true,
       "name": "AI",
       "count": 5,
-      "terms": 8
+      "terms": 12
     },
     "telecom": {
       "enabled": true,
       "name": "通信",
       "count": 3,
-      "terms": 6
+      "terms": 10
     }
   },
   "vocab": {
