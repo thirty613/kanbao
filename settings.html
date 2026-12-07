@@ -92,6 +92,19 @@ color:#fff;padding:11px 18px;border-radius:22px;font-size:14px;opacity:0;transit
   </div>
 
   <div class="grp">
+    <h2>手机遥控</h2>
+    <div class="note">
+      电脑每 10 分钟醒一次看有没有活儿。点完这里，最多等 10 分钟它就会动手。
+      前提是电脑开着、没睡死——电脑睡了就先叫醒它。
+    </div>
+    <div class="row"><div class="lb">重新发布<small>稿子写好了、只是网页没传上去时用。不花钱。</small></div>
+      <button class="ghost" onclick="sendReq('republish')">重发</button></div>
+    <div class="row"><div class="lb">重新生成<small>今天压根没出稿子时用。重新抓取写稿，约 ¥0.3，20 分钟。</small></div>
+      <button class="ghost" onclick="sendReq('regen')">重做</button></div>
+    <div class="note" id="reqState" style="padding:8px 2px 6px">—</div>
+  </div>
+
+  <div class="grp">
     <h2>系统学到了什么</h2>
     <div class="note">
       日报会记录你点开过哪些词。见过的次数多、却从来不点的词，判定为已掌握，以后不再标注；
@@ -147,6 +160,65 @@ function saveToken(){
 function clearToken(){localStorage.removeItem(TK);location.reload();}
 
 var LURL="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/data/vocab_stats.json";
+
+/* ---------- 手机遥控：往仓库投一张纸条，电脑每 10 分钟来取 ---------- */
+var RURL="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/data/request.json";
+var DURL="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/data/request_done.json";
+var _waitAt=null,_timer=null;
+
+function nowStr(){function p(n){return(n<10?'0':'')+n}var d=new Date();
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '
+    +p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
+
+function reqState(html){document.getElementById('reqState').innerHTML=html;}
+
+async function sendReq(action){
+  if(!tok()){toast('先授权');return;}
+  if(action==='regen'&&!confirm('重新生成会重新抓取新闻并调用模型，约花 ¥0.3，20 分钟。确定吗？'))return;
+  reqState('投递中…');
+  try{
+    var at=nowStr();
+    var sha=null;
+    var g=await fetch(RURL+'?ref=main',{headers:{Authorization:'Bearer '+tok(),
+      Accept:'application/vnd.github+json'}});
+    if(g.ok)sha=(await g.json()).sha;
+    var body={message:'手机指令 '+action,branch:'main',
+      content:b64e(JSON.stringify({action:action,at:at}))};
+    if(sha)body.sha=sha;
+    var r=await fetch(RURL,{method:'PUT',headers:{Authorization:'Bearer '+tok(),
+      Accept:'application/vnd.github+json','Content-Type':'application/json'},
+      body:JSON.stringify(body)});
+    if(!r.ok){reqState('❌ 投递失败：'+r.status);return;}
+    _waitAt=at;
+    localStorage.setItem('kb_req_at',at);
+    reqState('已投递（'+at+'）<br><span style="opacity:.7">等电脑接手，最多 10 分钟…</span>');
+    startPoll();
+  }catch(e){reqState('❌ 网络不通：'+(e.message||e));}
+}
+
+function startPoll(){
+  if(_timer)clearInterval(_timer);
+  pollDone();
+  _timer=setInterval(pollDone,15000);
+  setTimeout(function(){if(_timer){clearInterval(_timer);_timer=null;
+    reqState('等了 15 分钟没回音。电脑可能睡着了，或者指令没送达，去看一眼电脑。');}},900000);
+}
+
+async function pollDone(){
+  if(!_waitAt)return;
+  try{
+    var r=await fetch(DURL+'?ref=main',{headers:{Authorization:'Bearer '+tok(),
+      Accept:'application/vnd.github+json'}});
+    if(!r.ok)return;
+    var d=JSON.parse(b64d((await r.json()).content));
+    if(d.at!==_waitAt)return;
+    if(_timer){clearInterval(_timer);_timer=null;}
+    reqState((d.ok?'✅ ':'❌ ')+d.msg+'<br><span style="opacity:.6">完成于 '+d.finished_at+'</span>');
+    localStorage.removeItem('kb_req_at');
+    _waitAt=null;
+  }catch(e){}
+}
+
 async function loadLearn(){
   var box=document.getElementById('learnBox');
   try{
@@ -198,6 +270,8 @@ async function load(){
     cfg=JSON.parse(b64d(j.content));
     fill();
     loadLearn();
+    var pending=localStorage.getItem('kb_req_at');
+    if(pending){_waitAt=pending;reqState('已投递（'+pending+'）<br>等电脑接手…');startPoll();}
   }catch(e){toast('网络不通：'+e.message);document.getElementById('tokenBox').style.display='block';}
 }
 
