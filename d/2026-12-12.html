@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf8f4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>皇帝请看报 · 12月12日</title><style>
+:root{
+  --paper:#faf8f4; --ink:#1a1a18; --ink2:#4a4a46; --ink3:#8a8a82;
+  --line:#e6e1d7; --accent:#9c3d24; --accent-bg:#f4ebe4;
+  --sobg:#f2efe7; --card:#ffffff; --shadow:0 2px 14px rgba(40,30,20,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#16151a; --ink:#e8e6e1; --ink2:#b8b5ae; --ink3:#7d7a74;
+    --line:#2e2c33; --accent:#e08a6a; --accent-bg:#2b2020;
+    --sobg:#1e1d23; --card:#1c1b21; --shadow:0 2px 14px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:17px;line-height:1.85;
+  padding-bottom:60px;
+  font-feature-settings:"kern" 1;
+}
+#bar{position:fixed;top:0;left:0;height:2.5px;width:0;background:var(--accent);z-index:80;transition:width .1s}
+.wrap{max-width:700px;margin:0 auto;padding:0 20px}
+
+/* 顶部 */
+header{padding:26px 0 6px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.htop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:22px;font-weight:800;letter-spacing:1px}
+.hright{display:flex;align-items:center;gap:8px}
+/* 抬头的入口做成胶囊按钮：以前是纯灰字，看不出能点 */
+.hright .ic{font-size:12.5px;color:var(--ink2);text-decoration:none;letter-spacing:.5px;
+  padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+  display:inline-flex;align-items:center;justify-content:center;line-height:1.2;
+  box-shadow:0 1px 2px rgba(40,30,20,.04);transition:background .15s,color .15s,border-color .15s;
+  font-family:inherit;cursor:pointer}
+.hright .ic:active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hright .ic.gear{padding:6px 9px;font-size:14px}
+.date{font-size:12.5px;color:var(--ink3);letter-spacing:.5px}
+.sub{font-size:12px;color:var(--ink3);margin-top:6px;padding-bottom:14px}
+.sub b{color:var(--accent);font-weight:600}
+
+/* 今日一句 顶部 */
+.quote-hero{padding:26px 0 22px;text-align:center;border-bottom:1px solid var(--line)}
+.quote-hero .q{font-size:19px;line-height:1.75;font-weight:500;letter-spacing:.3px}
+.quote-hero .q::before,.quote-hero .q::after{color:var(--accent);font-size:22px;font-weight:700}
+.quote-hero .a{margin-top:10px;font-size:13px;color:var(--ink3)}
+
+/* 板块 */
+.sec{margin-top:38px}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.sh .n{font-size:19px;font-weight:800;letter-spacing:2px}
+.sh .c{font-size:11.5px;color:var(--ink3)}
+.sh .rule{flex:1;height:1px;background:var(--line)}
+
+.it{margin-bottom:34px}
+.it h3{margin:0 0 6px;font-size:19.5px;line-height:1.5;font-weight:700;letter-spacing:.2px}
+.meta{font-size:11.5px;color:var(--ink3);margin-bottom:11px;letter-spacing:.3px}
+.meta a{color:var(--ink3);text-decoration:none;border-bottom:1px dotted var(--line)}
+.body{font-size:17px;line-height:1.9;color:var(--ink);text-align:justify}
+
+/* 可点词 */
+.term{
+  color:var(--accent);cursor:pointer;font-weight:600;
+  border-bottom:1.5px dotted var(--accent);
+  padding:0 1px;
+}
+.term:active{background:var(--accent-bg)}
+
+/* 新闻分析 */
+.why{
+  margin-top:14px;padding:0 0 0 12px;border-left:2.5px solid var(--accent);
+  font-size:14px;line-height:1.8;color:var(--ink2);
+}
+.why b{
+  display:block;font-size:11.5px;letter-spacing:1.5px;
+  color:var(--accent);font-weight:700;margin-bottom:4px;
+}
+
+/* 顺带一提 */
+.aside{
+  margin-top:6px;padding:14px 16px;border-left:2px solid var(--line);
+  font-size:14px;line-height:1.8;color:var(--ink2);
+}
+.aside b{font-weight:700;color:var(--ink3);letter-spacing:1px;font-size:12px;display:block;margin-bottom:3px}
+
+/* 词卡 */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px;margin-bottom:14px;box-shadow:var(--shadow);
+}
+.card .wline{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 2px}
+.card .w{font-size:20px;font-weight:800;letter-spacing:.3px}
+.card .ph{font-size:13px;color:var(--ink3);font-weight:400;margin-left:6px;letter-spacing:0}
+/* 音标后面直接跟中文，背词时一眼对上 */
+.card .mn{font-size:14.5px;font-weight:600;color:var(--accent);margin-left:9px;
+  padding:1px 8px;background:var(--accent-bg);border-radius:6px;line-height:1.5}
+.card .pos{font-size:13px;color:var(--ink3);margin-left:8px}
+.card .en{font-size:14.5px;line-height:1.8;color:var(--ink2);font-style:italic;margin:12px 0 8px;
+  padding-left:12px;border-left:2px solid var(--accent)}
+.card .cn{font-size:14.5px;line-height:1.8;color:var(--ink)}
+.card .tip{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink2);line-height:1.75}
+.card .tip b{color:var(--ink3);font-size:12px;letter-spacing:1px;display:block;margin-bottom:2px}
+
+/* 文末解读 */
+.epi{margin-top:40px;padding:26px 22px;background:var(--card);border-radius:16px;border:1px solid var(--line)}
+.epi .q{font-size:18px;line-height:1.8;font-weight:600;text-align:center}
+.epi .a{text-align:center;font-size:13px;color:var(--ink3);margin-top:8px;margin-bottom:20px}
+.epi h4{margin:18px 0 6px;font-size:13px;letter-spacing:2px;color:var(--accent);font-weight:700}
+.epi p{margin:0;font-size:15.5px;line-height:1.9;color:var(--ink2);text-align:justify}
+
+/* 浮层 */
+#mask{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .22s;z-index:90}
+#mask.on{opacity:1;pointer-events:auto}
+#sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:95;
+  background:var(--card);border-radius:20px 20px 0 0;
+  max-height:76vh;overflow-y:auto;
+  transform:translateY(102%);transition:transform .28s cubic-bezier(.22,.8,.3,1);
+  padding:20px 22px calc(28px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 30px rgba(0,0,0,.16);
+}
+#sheet.on{transform:translateY(0)}
+#sheet .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 16px}
+#sheet .sw{font-size:22px;font-weight:800;letter-spacing:.5px;margin-bottom:4px}
+#sheet .block{margin-top:18px}
+#sheet .block .k{font-size:11.5px;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:4px}
+#sheet .block .v{font-size:15.5px;line-height:1.85;color:var(--ink2)}
+#sheet .close{margin-top:24px;text-align:center;font-size:14px;color:var(--ink3)}
+
+/* 检索浮层 */
+#sbox{position:fixed;inset:0;height:100dvh;z-index:120;background:var(--paper);display:none;
+  flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px 0}
+#sbox.on{display:flex}
+.shead{display:flex;align-items:center;gap:10px;flex:none;padding-bottom:12px;
+  border-bottom:1px solid var(--line)}
+#sq{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:11px 16px;font-size:16px;font-family:inherit;outline:none;
+  line-height:1.4;-webkit-appearance:none}
+#sq:focus{border-color:var(--accent)}
+#scancel{flex:none;color:var(--accent);font-size:15px;padding:8px 2px;cursor:pointer;letter-spacing:.5px}
+#sres{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 0 60px}
+.sr{display:block;padding:14px 2px;border-bottom:1px solid var(--line);
+  text-decoration:none;color:var(--ink)}
+.sr:active{background:var(--accent-bg)}
+.sr .m{font-size:11.5px;color:var(--ink3);letter-spacing:1px;margin-bottom:3px}
+.sr .t{font-size:16px;font-weight:600;line-height:1.55}
+.sr .x{font-size:13.5px;color:var(--ink2);line-height:1.7;margin-top:4px}
+.sr mark{background:var(--accent-bg);color:var(--accent);border-radius:3px;padding:0 2px;font-weight:600}
+.sempty{color:var(--ink3);font-size:14px;text-align:center;padding:48px 20px;line-height:1.9}
+.stip{font-size:12.5px;color:var(--ink3);padding:10px 2px 4px;letter-spacing:.5px}
+/* 从检索结果跳过来，闪一下让人看见是哪条 */
+.it:target{animation:flash 1.8s ease-out}
+@keyframes flash{0%{background:var(--accent-bg)}70%{background:var(--accent-bg)}100%{background:transparent}}
+
+/* 底部 */
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+  text-align:center;font-size:12px;color:var(--ink3);line-height:2}
+.fnav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fbtn{display:inline-block;padding:8px 18px;border:1px solid var(--line);
+  border-radius:20px;font-size:13px;color:var(--ink2);cursor:pointer;text-decoration:none;
+  background:var(--card);line-height:1.4}
+.fbtn:active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sub .bt{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);
+  padding-bottom:1px}
+
+/* 阅读进度浮条 */
+#resume{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px);z-index:70;display:flex;align-items:center;gap:12px;
+  background:var(--ink);color:var(--paper);font-size:13px;padding:9px 8px 9px 16px;
+  border-radius:22px;box-shadow:0 6px 22px rgba(0,0,0,.24);opacity:0;
+  transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+#resume.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#resume b{font-weight:700}
+#resume .go{color:inherit;text-decoration:underline;text-underline-offset:2px;
+  margin-left:2px;opacity:.92}
+#resume .x{opacity:.55;padding:2px 8px;font-size:15px;line-height:1}
+</style>
+</head><body><div id="bar"></div><div class="wrap"><header><div class="htop"><div class="brand">皇帝请看报</div><div class="hright"><button class="ic" onclick="openSearch()">搜索</button><a class="ic" href="../archive.html">往期</a><a class="ic gear" href="../settings.html">&#9881;</a></div></div><div class="sub">12月12日 周六 · 今日共 <b>28</b> 条 · 正文 9157 字 · 约 <b>24</b> 分钟</div></header><div class="quote-hero"><div class="q">我将来要当一名麦田里的守望者。</div><div class="a">—— 塞林格《麦田里的守望者》</div></div><div class="sec"><div class="sh"><span class="n">政治</span><span class="c">8 条</span><span class="rule"></span></div><div class="it" id="n1"><h3>中央经济工作会议首提“加强对人工智能就业影响的监测评估和有效应对”</h3><div class="meta"><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxNblVwUmdDQVNvc2U4M3dyWUpzdVdzdDI5ZVVvbGoyZW54Sy1vbHN5cURza2luYjdMeW9tcERidGV6YjBJYTNSaWVkNng0RzlMSU9SNGlmVGQxUWtVU3dvR21VX2ZVSkVkVUtKV2lmSEhoZGxCbTZ1NzA2ZUh6TDBqNWFn?oc=5" target="_blank" rel="noopener">新浪网</a>　另有 新华网、Sohu 报道</div><div class="body"><span class="term" data-i="0">中央经济工作会议</span>12月9日至10日在北京举行。会议对2027年经济工作的部署中，“人工智能”一词被三次提及，分别涉及就业政策、产业转型、统筹发展和安全三个领域。在“强化就业优先政策”部分，会议明确要加强对人工智能就业影响的监测评估和有效应对；在“推动经济转型发展”部分，提出深入推进“<span class="term" data-i="1">人工智能+</span>”行动；在“统筹发展和安全”部分，要求建立完善<span class="term" data-i="4">人工智能治理和风险防范处置体系</span>，确保网络和数据安全。与2025年会议仅一次提及人工智能相比，此次新增了<span class="term" data-i="2">就业影响监测评估</span>的表述。今年10月发布的《国务院办公厅关于适应人工智能技术发展助力构建就业友好型发展方式的意见》已提出强化人工智能应用就业风险监测预警，加强相关产业、就业数据跨部门共享，共建区域性、行业性就业数据智能监测分析模型。会议还指出，要引导金融机构加大对科技创新等领域的支持力度，因地制宜发展<span class="term" data-i="3">新质生产力</span>，加快建设现代化产业体系。</div><div class="why"><b>新闻分析</b>将AI就业影响纳入宏观政策框架，意味着后续可能出台行业性就业监测指标和预警机制，对劳动密集型服务业和制造业的用工政策产生直接影响。同时，“人工智能+”行动持续推进将加速产业投资向AI融合领域倾斜，但治理体系的完善也可能增加合规成本。</div></div><div class="it" id="n2"><h3>“稳市机制”首次写入中央经济工作会议部署</h3><div class="meta"><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTFBKQl94RkVJT0RMWUU2NE13SmZOWWstUGZfYnAxYl80TkZGT0NFbGwtbk5fT0tPSWd5bmFwbUluVlZjZEJ1WXA3VWxWcDRxLWxINTRJWVk0UHFiZlNqZElzUTE0MmpjTkhIM3djN25WUEtLejlKcE85YmJlcXQ?oc=5" target="_blank" rel="noopener">央视网</a>　另有 21财经、财联社电报 报道</div><div class="body">12月9日至10日举行的<span class="term" data-i="8">中央经济工作会议</span>指出，完善资本市场稳市机制，促进资本市场平稳健康发展。这是“稳市机制”首次被写入中央经济工作会议的工作部署。此前，11月<span class="term" data-i="9">国务院常务会议</span>两次提出完善资本市场稳市机制，并首次在国常会新闻稿中提及“<span class="term" data-i="5">国家队</span>”，提出加力发挥“国家队”稳市作用，进一步优化中央汇金公司的类“<span class="term" data-i="6">平准基金</span>”功能。12月召开的中央政治局会议也强调完善资本市场稳市机制。此次会议将稳市机制置于“<span class="term" data-i="7">统筹发展和安全</span>”框架下，与化解地方政府债务风险、推进中小金融机构改革化险并列部署。多家机构分析认为，这意味着稳市安排正在走向制度化、常态化。中欧基金指出，未来政策将进一步发挥战略性力量稳市作用，完善流动性支持、风险监测和政策工具储备机制。</div><div class="why"><b>新闻分析</b>稳市机制制度化可能降低市场极端波动频率，增强中长期资金入市意愿，但政策托底不等于指数单边上涨。对券商和机构投资者而言，需关注后续配套工具如平准基金的具体设计，以及风险监测指标对交易行为的影响。</div></div><div class="it" id="n3"><h3>李强主持召开国务院常务会议，部署落实中央经济工作会议决策</h3><div class="meta"><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE5OWnFUdkdJVzI2NmRUYlN2RXlxaWVGUXlsZVphSzdTa1FSMmRmbVZRN3BHYTM2WHRlWTdKWGRIT1RodF91d0FCdnpLUTZrb3dZTWNNaGN3NnNid0RQUVBZc2NmRDI1enU2N3VZZ2Nhdmdld09aa1FfYW5WSXVQbHc?oc=5" target="_blank" rel="noopener">人民日报</a>　另有 CCTV节目官网、香港電台 报道</div><div class="body">国务院总理李强12月11日主持召开<span class="term" data-i="14">国务院常务会议</span>，深入学习贯彻习近平总书记在中央经济工作会议上的重要讲话精神，对贯彻落实中央经济工作会议决策部署作出安排。会议强调，国务院各部门要准确把握经济工作中的重大问题，结合自身职责，找准工作切口，围绕突出矛盾、卡点堵点谋划政策举措，把党中央部署转化为本领域具体工作清单。要靠前发力保持明年经济平稳运行，对已经明确的举措抓紧推动实施，能往前赶的尽量往前赶，做好各项政策<span class="term" data-i="11">跨年度衔接</span>。会议听取<span class="term" data-i="10">要素市场化配置综合改革试点</span>进展情况汇报，指出一年多来有关部门和地方结合实际开展差异化探索，取得阶段性成效，要求及时总结经验，加快形成一批可复制可推广的制度成果，适时向全国推广。会议决定，对《<span class="term" data-i="13">防止拆船污染环境管理条例</span>》等12部<span class="term" data-i="12">行政法规</span>的部分条款予以修改，废止《建设项目环境保护管理条例》。</div><div class="why"><b>新闻分析</b>国常会强调“能往前赶的尽量往前赶”，预示明年一季度政策靠前发力，基建投资和要素改革试点推广可能提速。废止《建设项目环境保护管理条例》若涉及环评简化，将影响项目开工节奏，但需关注后续替代性监管安排。</div></div><div class="it" id="n4"><h3>公安部公布4起涉敏感化学品典型案件，抓获26人</h3><div class="meta"><a href="https://www.chinanews.com.cn/gn/2026/12-12/10747323.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">公安部12日公布4起涉<span class="term" data-i="15">敏感化学品</span>典型案件。近日，公安部指挥河北、湖北两省公安机关侦破4起案件，抓获犯罪嫌疑人26名，涉案金额450万元人民币。湖北武汉公安机关侦破1起非法经营案，查明孙某某2021年注册成立公司从事化学品外贸，销售未列管<span class="term" data-i="16">新精神活性物质</span>、<span class="term" data-i="19">兴奋剂</span>等上百种敏感化学品，2023年4月至2026年4月向境外销售兴奋剂等敏感化学品，涉案总额约170万元人民币，2026年8月被批准逮捕并移送审查起诉。武汉另一起案件中，魏某、毛某某名下2家公司通过互联网化学品销售平台发布<span class="term" data-i="17">芬太尼前体化学品</span>等广告，向境外非法销售123笔，金额220余万元，7人于2026年7月被逮捕并移送审查起诉。河北石家庄破获武某某、李某某向境外非法销售兴奋剂类产品案，涉案60余万元，扣押产品2400余盒，2人于7月29日被采取<span class="term" data-i="20">刑事强制措施</span>。另一起案件中，王某某等12人通过化工平台发布虚假销售信息，将客户引流至境外通联软件，以销售违禁品为幌子骗取货款，5人因涉嫌诈骗罪被批准逮捕。</div><div class="why"><b>新闻分析</b>案件显示境外需求通过互联网平台和加密通信形成隐蔽交易链，执法重点正从列管物质向未列管敏感化学品延伸。化工贸易企业需强化客户尽职调查，平台方也可能被要求加强广告审核，增加合规成本。</div></div><div class="it" id="n5"><h3>加迪·艾森科特取代内塔尼亚胡出任以色列总理</h3><div class="meta"><a href="https://www.bbc.com/zhongwen/articles/cq1k9y90we1ro/trad?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">BBC中文</a>　另有 德国之声 报道</div><div class="body">加迪·艾森科特（Gadi Eisenkot）已取代本雅明·内塔尼亚胡（Benjamin Netanyahu）出任以色列总理。他领导的新<span class="term" data-i="23">少数派政府</span>于12月10日在<span class="term" data-i="21">国会（Knesset）</span>赢得<span class="term" data-i="22">信任投票</span>，以58票获得通过。该政府由右翼、极端正统派犹太教、中间派和左翼政党组成。美国总统特朗普已向艾森科特表示祝贺，并邀请其访问白宫，日期尚未确定。就职数小时后，艾森科特主持首次内阁会议，表示将为所有以色列公民服务。此前，以色列总统赫尔佐格授权艾森科特组建政府。艾森科特现年66岁，2022年正式从政，曾担任<span class="term" data-i="24">国家团结联盟</span>国会议员，后退出并成立中间派<span class="term" data-i="25">正直党</span>。他在竞选中承诺追究内塔尼亚胡及其内阁对2023年10月7日袭击事件的责任，并称若当选将在18个月内终结相关调查。内塔尼亚胡否认相关指控。</div><div class="why"><b>新闻分析</b>艾森科特上台后，以色列对加沙军事行动的决策风格可能调整，其承诺追究10月7日袭击责任或引发国内政治清算。少数派政府依赖右翼和极端正统派支持，在巴勒斯坦问题上难有重大让步，但美以关系可能因特朗普的祝贺而升温。</div></div><div class="it" id="n6"><h3>18部门联合印发《家庭教育发展“十五五”规划》</h3><div class="meta"><a href="https://www.chinanews.com.cn/gn/2026/12-12/10747321.shtml" target="_blank" rel="noopener">中新网</a>　另有 中国政府网 报道</div><div class="body">全国妇联等18部门近日联合印发《家庭教育发展“十五五”规划》，对“十五五”时期家庭教育工作高质量发展作出系统安排。规划部署了4项行动、8个计划。针对品德教育筑基，规划强调以党的创新理论铸魂育人、以家庭美德启智润心、以法治宣传明责促行，配套家庭教育宣传周计划和家庭亲子阅读计划。实施阵地联动赋能，规划要求推动<span class="term" data-i="27">家长学校</span>建设实现有场所、有制度、有队伍、有计划、有活动、有评估，积极稳妥推进人工智能赋能家庭教育，配套优质项目资源直达基层计划和家庭教育<span class="term" data-i="28">数智化</span>水平提升计划。加强专业化队伍培育，规划要求畅通专业人才培养路径，配套<span class="term" data-i="26">家庭教育指导师</span>培训计划和家庭教育社会组织培育计划。着眼指导服务提质，规划提出丰富服务供给、关注重点人群、推进精准指导，配套儿童早期发展家庭支持计划和家庭教育指导<span class="term" data-i="30">分类干预</span>计划。规划明确，到2030年，覆盖城乡的家庭教育指导服务体系更加完善，专业化指导服务队伍更加充实，学校家庭社会<span class="term" data-i="29">协同育人机制</span>更加健全。</div><div class="why"><b>新闻分析</b>规划将AI赋能家庭教育纳入官方框架，可能催生相关教育科技产品和服务采购，但需防范数据滥用。家长学校“六有”标准若纳入督导考核，将增加学校和社区的工作量，也可能带动家庭教育指导师培训市场规范化。</div></div><div class="it" id="n7"><h3>中国装备打通东南亚最长铁路隧道</h3><div class="meta"><a href="https://www.chinanews.com.cn/gn/2026/12-11/10747252.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">从突发涌水、<span class="term" data-i="32">岩爆</span>到高温高湿，中国自主研制的两台大型掘进机在马来西亚半岛的群山中打通了东南亚最长的铁路隧道——云顶隧道。该隧道全长16.39公里，连接文冬与雪兰莪州鹅唛，是全长665公里的马来西亚东海岸铁路（马东铁）的关键控制性工程。隧道沿线分布6条<span class="term" data-i="33">断层破碎带</span>及长达1.5公里的<span class="term" data-i="34">绿泥石片岩</span>段，施工面临塌方、涌水、岩爆等多重风险。参与施工的中交马东铁项目七分部项目经理冯英表示，在岩爆严重地段，飞落岩块曾将掘进机油箱厚钢板砸出窟窿。建设过程中遭遇20多次软弱围岩施工难题和90多次岩爆。承担掘进任务的是中国中交天和自主研制的“云顶一号”和“云顶二号”<span class="term" data-i="35">敞开式硬岩掘进机</span>，刀盘直径8.98米，主机长25米、重约900吨。掘进机曾实现单日掘进40米、单月掘进630米。隧道施工废水经沉淀、酸碱度监测等处理后才排放。通过优化线路设计，马东铁涉及的森林保护区由35处减少至13处，受影响面积缩减近90%。</div><div class="why"><b>新闻分析</b>云顶隧道贯通为马东铁全线开通扫清关键障碍，中国TBM在高温高湿和复杂地质下的表现可作为装备出口案例。铁路开通后，文冬至吉隆坡通勤时间缩短至约20分钟，可能带动沿线房地产和旅游投资，但需关注运营维护成本。</div></div><div class="it" id="n8"><h3>特朗普称将延长与中国的贸易“休战”，外交部回应</h3><div class="meta"><a href="https://news.google.com/rss/articles/CBMickFVX3lxTFAxUk1XWXFlbXNxRVdtQ3lWZUdhYUd6SGJaU1lsb3RscWtIZ2JldjRJUkszTmRjVl9ybVcxbURmbnVGamhCWVZncXRBeE43OU93TFJHNkEyRmVMRElGdDBIa3RVc1NZQXZDLV9Uc2NtbjkwQQ?oc=5" target="_blank" rel="noopener">京报网</a>　另有 ThePaper.cn、凤凰网 报道</div><div class="body">12月11日，外交部发言人毛宁主持例行记者会。有记者提问，美国总统特朗普称将延长美国与中国的贸易“休战”，请问中方可否证实并提供更多细节。毛宁表示，具体问题建议向中方的<span class="term" data-i="40">主管部门</span>了解。中美双方应当共同落实好两国元首达成的重要共识，维护中美经贸关系的稳定发展态势。特朗普未说明延长的具体期限和范围。中美两国元首此前在会晤中达成共识，同意暂停部分<span class="term" data-i="37">加征关税</span>和<span class="term" data-i="38">反制措施</span>，为期一年。该休战安排原定于2027年初到期。</div><div class="why"><b>新闻分析</b>休战延长避免了2027年初关税自动恢复，为出口企业提供短期确定性，但特朗普未说明期限，政策仍存变数。若延长与元首共识挂钩，后续谈判可能涉及采购承诺和产业补贴等议题，影响农业和能源贸易。</div></div><div class="aside"><b>顺带一提</b>中央经济工作会议通稿中“就业”一词出现12次，为近三年最高，2025年仅为4次。</div></div><div class="sec"><div class="sh"><span class="n">经济</span><span class="c">7 条</span><span class="rule"></span></div><div class="it" id="n9"><h3>内地与澳门“跨境支付通”12月14日上线，支持双向即时跨境转账</h3><div class="meta"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10747269.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">澳门金融管理局与中国人民银行12月11日联合宣布，“<span class="term" data-i="41">跨境支付通</span>”服务将于12月14日上线，提供澳门与内地之间澳门元及人民币的双向即时跨境转账，资金实时到账。首阶段共有12家澳门银行与10家内地银行参与，客户可通过手机银行、网上银行等渠道办理，支持个人对个人、个人对企业及企业对个人的民生相关跨境资金划转。澳门客户由澳门转账至内地的“北向”场景7×24小时提供服务，每名用户通过每家参与银行每日累计转账上限为等值1万元人民币，每年上限为20万元人民币，个人对个人转账豁免手续费。内地客户由内地转账至澳门的“南向”场景服务时间为每日7时至23时，转账额度纳入现行<span class="term" data-i="43">个人年度便利化外汇管理</span>，每年上限为等值5万美元。澳门金管局表示，该服务打通跨境支付通道，具备双向流通、双币选择与<span class="term" data-i="45">智慧汇率匹配</span>等特色，为中小企业、跨境工作者及家庭提供资金管理渠道。</div><div class="why"><b>新闻分析</b>该服务将澳门居民每日1万元人民币的汇款需求从传统电汇转移到即时通道，对澳门本地银行的手续费收入形成替代，也便利在横琴、珠海就业的澳门居民发薪和赡家。内地一侧受5万美元年度额度约束，短期不会成为资金外流通道，但为后续扩大人民币在澳门零售场景使用留出接口。</div></div><div class="it" id="n10"><h3>证监会查处晶华微财务造假，拟罚款1.1亿元并启动强制退市</h3><div class="meta"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10747226.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">中国证监会12月11日披露，对杭州晶华微电子股份有限公司财务造假案作出<span class="term" data-i="46">行政处罚事先告知</span>。经查，晶华微2022年相关披露文件虚增收入和利润，涉嫌<span class="term" data-i="47">欺诈发行</span>及定期报告信息披露违法违规。证监会拟对上市公司罚款1.1亿元，对5名责任人员合计罚款4200万元，并采取3至10年<span class="term" data-i="50">证券市场禁入</span>措施。晶华微涉嫌触及<span class="term" data-i="48">重大违法强制退市</span>情形，上交所将依法启动退市程序。证监会已冻结晶华微募集资金相关账户，对可能涉及的犯罪线索将按<span class="term" data-i="51">应移尽移</span>原则移送公安机关，同时正在对中介机构执业情况开展核查。国泰海通证券、天健会计师事务所、德恒律师事务所已声明将对遭受损失的适格投资者<span class="term" data-i="49">先行赔付</span>，并委托投资者保护机构做好支持服务工作。</div><div class="why"><b>新闻分析</b>本案罚款总额1.52亿元，对5名责任人禁入3至10年，且同步启动退市，显示监管对欺诈发行采取“退市+罚款+刑责+中介赔付”组合。中介机构先行赔付可减少投资者维权成本，但赔付资金来源和覆盖比例将影响后续诉讼规模，也为其他造假案的处理提供参照。</div></div><div class="it" id="n11"><h3>欧盟公布“多元化欧盟”方案，941项产品被列为高度外部依赖</h3><div class="meta"></div><div class="body">12月9日，欧盟委员会公布“<span class="term" data-i="52">多元化欧盟</span>”一揽子方案，计划加快识别和应对欧洲经济对外部供应商的依赖。根据欧盟委员会截至今年11月的统计，欧盟有941项产品高度依赖外部供应商且在内部缺乏替代来源，占欧盟进口产品总数的17%，占自欧盟以外进口总额的17.5%。其中441项涉及能源密集型产业、数字技术、航空航天与国防、医疗健康和可再生能源五个战略领域，中国是209项产品的主要供应来源，占47%；美国为60项，占14%。方案将赋予欧盟委员会更广泛的权力，无需事先获得欧洲议会和成员国批准，只要没有多数成员国反对，即可实施关税或配额等贸易限制措施。中国商务部12月10日表示，该方案将干扰正常贸易投资秩序，中方将密切关注并坚决维护自身正当权益。相关立法预计2027年年中获批。</div><div class="why"><b>新闻分析</b>欧盟将209项中国为主要来源的产品纳入战略依赖清单，覆盖数字技术、国防和清洁能源，意味着相关出口企业面临关税或配额调查的概率上升。方案赋予欧盟委员会绕过议会和成员国的快速决策权，立法若在2027年获批，欧盟对单一来源的贸易限制将更易启动，中欧经贸摩擦点可能从个案转向清单化管理。</div></div><div class="it" id="n12"><h3>日本央行12月加息几成定局，终端利率预期升至2%</h3><div class="meta"><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSjkwU1NLbGY0VXd5eWRkcnAxc2VJZ2tLdzNFZ1FDaGNEYnFwUzg0VzFPMlhrb0lMNkwtck1ETFpPUEU2R0d3NnNFTEpDeWdlZEppRk4wSkwwbTcxYWdOU09aWnRWR2VkVHRIdS1VeEhLSWJFTlAtMGpDSWJUU005Tmh6am5PZEdv?oc=5" target="_blank" rel="noopener">Sohu</a>　另有 上海有色金属网、证券之星 报道</div><div class="body">彭博社季度调查显示，54名经济学家中有53人预计日本央行将在12月18日结束的会议上将政策利率从1.25%上调至1.5%，仅1人持不同判断。约四分之三的受访者预计日本央行将在2027年3月再次加息25个基点，本轮紧缩周期的<span class="term" data-i="58">终端利率</span>预期中值升至2%，为该调查三年前启动以来最高。日本央行行长植田和男12月9日在国会表示，当前<span class="term" data-i="61">潜在通胀率</span>已与2%目标基本一致，上调利率将有助于稳定达成该目标。日本央行12月11日发布的<span class="term" data-i="60">地区企业访谈报告</span>显示，许多地方企业预计在2027财年继续加薪，幅度与2026财年大致相当。今年6月和9月，日本央行分别加息25个基点至1.25%。德意志银行援引市场数据称，截至12月3日，12月<span class="term" data-i="59">隔夜指数掉期</span>隐含的加息概率为94%。约80%的经济学家预计，即便下周加息落地，至少仍有一名委员投反对票。</div><div class="why"><b>新闻分析</b>日本央行若在12月加息至1.5%，将是1993年以来最高基准利率，日元套息交易的利差收窄会促使部分资金回流日本，对全球债券和股票市场形成边际收紧。终端利率预期升至2%意味着日本央行可能每3个月加息一次，日本国债收益率上行将推高其财政付息成本，也给美国国债带来竞争性压力。</div></div><div class="it" id="n13"><h3>美联储理事沃勒称收到特朗普降息邮件后删除，鹰派点阵图促其支持加息25基点</h3><div class="meta"><a href="https://wallstreetcn.com/articles/3787940" target="_blank" rel="noopener">华尔街见闻</a>　另有 Sohu、中国经营网 报道</div><div class="body">美联储理事沃勒12月11日在迈阿密大西洋理事会论坛上表示，他收到了特朗普要求美联储降息的邮件，读完便将其删除，并警告若此时听从降息呼吁，反而会刺激需求并恶化通胀，最终推高美国国债收益率及抵押贷款等长期借贷成本。沃勒称，会前他曾考虑支持更大幅度加息，但最新鹰派<span class="term" data-i="66">点阵图</span>已释放进一步收紧信号，因此最终支持仅加息25个<span class="term" data-i="67">基点</span>。他指出，市场对明年1月加息的定价概率已升至约75%，12月和明年1月各加息25个基点，对<span class="term" data-i="64">金融环境</span>的收紧效应与12月一次性加息50个基点相同。同日，芝加哥联储行长Goolsbee表示服务价格涨势令人担忧，若通胀继续恶化加息路径将更陡峭；里士满联储主席Barkin指出企业面临广泛成本上涨压力，但倾向于缓慢而稳健的加息方式。最新点阵图显示，9名官员预计明年加息两次，8名预计加息三次。</div><div class="why"><b>新闻分析</b>沃勒删除邮件并公开表态，显示美联储在政治压力下仍以核心通胀数据为决策依据，短期降息可能性下降。市场对1月加息定价升至75%，意味着抵押贷款和信用卡利率将维持高位，美国财政部付息成本难以下降。点阵图鹰派分布若延续，美元可能维持强势，对新兴市场货币形成压力。</div></div><div class="it" id="n14"><h3>英伟达调整芯片销售为“以租代售”，Nscale暂停数据中心项目拖累戴尔</h3><div class="meta"><a href="https://wallstreetcn.com/articles/3787943" target="_blank" rel="noopener">华尔街见闻</a></div><div class="body">英伟达本周宣布，将对交付给区域云服务商的完整计算系统保留终身所有权，不再直接出售硬件，而是通过租赁方式提供，并利用<span class="term" data-i="69">Fleet Intelligence</span>系统持续核验GPU身份和位置，覆盖最新一代<span class="term" data-i="70">Vera Rubin平台</span>。消息引发相关股票抛售，Nebius Group盘中跌幅一度达7%，CoreWeave下跌逾7%，戴尔科技跌幅接近9%。StoneX分析师Cody Acree估算，约310亿美元的2028财年收入将从一次性销售转为租赁收入，当年收入可能减少约246亿美元，降幅3.3%，<span class="term" data-i="72">每股收益</span>下降约3.9%至16.22美元。同期，英国算力云公司Nscale宣布暂停西弗吉尼亚州Monarch Compute Campus项目以争取融资，该园区原计划为Anthropic提供算力，涉及价值446亿美元的AI协议。Jefferies分析师指出，Nscale是戴尔2027年<span class="term" data-i="73">订单</span>最大单一客户，暂停可能使戴尔2028财年约12%的预期收入面临风险。</div><div class="why"><b>新闻分析</b>英伟达以租代售将约310亿美元收入从一次性销售转为分期租赁，短期压低其2028财年收入和每股收益，但长期锁定云厂商使用周期。Nscale项目暂停使戴尔2028财年约12%收入面临风险，博通收紧新云合作条件，算力云行业从融资端到订单端的压力同步上升，设备供应商的收入确认节奏被打乱。</div></div><div class="it" id="n15"><h3>上海发布国际金融中心“十五五”规划，2030年基本建成人民币资产全球配置中心</h3><div class="meta"><a href="https://www.chinanews.com.cn/cj/2026/12-11/10747173.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">12月11日，《上海国际金融中心建设“十五五”规划》对外发布。规划提出，到2030年基本建成<span class="term" data-i="76">人民币资产全球配置中心</span>、<span class="term" data-i="77">风险管理中心</span>，<span class="term" data-i="78">金融高水平开放</span>稳步扩大，<span class="term" data-i="74">金融开放枢纽门户</span>功能不断强化，现代金融体系的适应性、竞争力、普惠性持续提高，金融营商环境与<span class="term" data-i="75">国际规则标准</span>加快相融相通，上海国际金融中心能级进一步提升，为2035年基本建成与中国综合国力和国际影响力相匹配的国际金融中心奠定坚实基础。规划由上海方面发布，具体任务和配套措施尚未在公开文本中逐项列明。</div><div class="why"><b>新闻分析</b>规划将2030年目标锁定在人民币资产全球配置和风险管理两个功能，意味着上海后续可能在跨境托管、衍生品开放和外资机构准入上推出细则。对境外投资者而言，配置人民币资产的通道和工具会增加；对境内金融机构，与国际规则接轨的合规成本上升，但跨境业务空间扩大。</div></div><div class="aside"><b>顺带一提</b>1993年日本基准利率为2.5%，若日本央行下周加息至1.5%，距上次达到该水平已过去三十余年，期间日本经历了零利率和负利率。</div></div><div class="sec"><div class="sh"><span class="n">科技</span><span class="c">5 条</span><span class="rule"></span></div><div class="it" id="n16"><h3>华为轮值董事长徐直军：2026年营收有望首破万亿元，昇腾芯片发货量突破百万</h3><div class="meta"><a href="https://www.ithome.com/1/040/831.htm" target="_blank" rel="noopener">IT之家</a>　另有 界面新闻 报道</div><div class="body">12月11日，华为<span class="term" data-i="80">轮值董事长</span>徐直军在“2026全球核心<span class="term" data-i="84">供应伙伴大会</span>”上表示，公司今年经营稳健，规模有望突破历史最高值，超过1万亿元人民币。2025年华为全球销售收入为8809亿元。徐直军同时披露，2026年<span class="term" data-i="79">昇腾</span>芯片发货量突破100万台，超出年初预期，未来5年有望取得10倍增长，昇腾将以几乎一年一代、算力翻倍的速度演进。他称制约发展的主要短板是供应不足。终端方面，<span class="term" data-i="83">鸿蒙终端</span>突破1亿，但存储大幅涨价及全球消费低迷，明后年可能遇到暂时困难。网络互联与交换、<span class="term" data-i="81">AIDC</span>供电被列为增长方向，华为将推进<span class="term" data-i="82">800V直流供电</span>方案。徐直军还提出供应资源、先进性、质量三项挑战，称中国半导体制造工艺将在相当长时间处于落后状态。</div><div class="why"><b>新闻分析</b>营收破万亿意味着华为在出口管制持续数年后恢复了规模增长，但结构已变：增长更多来自算力基础设施和智能汽车，而非手机。昇腾百万发货量若兑现，将缓解国内AI芯片短缺，但徐直军明确将供应列为短板，说明先进制程产能仍是瓶颈。800V直流供电和AIDC方案则显示华为正把数字能源业务嵌入算力建设链条，试图在数据中心配套市场占据位置。</div></div><div class="it" id="n17"><h3>英伟达CEO黄仁勋出席众议院情报委员会闭门听证，议员表态负面，调查范围扩大</h3><div class="meta"></div><div class="body">12月11日，英伟达CEO黄仁勋在华盛顿出席美国众议院情报委员会的<span class="term" data-i="85">闭门听证</span>会，就<span class="term" data-i="87">芯片走私</span>问题作证。听证内容涉密未公开，但会后议员表态负面。得克萨斯州共和党众议员帕特·法伦对记者称“不知道是犯罪活动还是严重疏忽”，另一名得州共和党议员丹·克伦肖称“希望出来后能少些担忧，但没有”。听证前英伟达曾提交迄今最详细的芯片<span class="term" data-i="86">防走私方案</span>。据《华尔街日报》报道，议员正以英伟达的<span class="term" data-i="88">Megaspeed</span>问题为契机，对特朗普政府商务部<span class="term" data-i="89">出口管制</span>的管理方式展开更广泛调查。英伟达股价当日收于125.57美元，跌5.5%，较黄仁勋11月23日回归CEO前仅高4美分。</div><div class="why"><b>新闻分析</b>议员表态负面且调查范围从英伟达扩大到商务部出口管制管理，意味着英伟达面临的不只是单项指控，而是国会对其商业模式和管制执行的整体审视。若调查推动立法，英伟达对华销售可能面临更明确的限制，其“保留所有权并追踪”的方案能否过关是关键。股价回吐全部涨幅，显示市场已把监管风险计入定价。</div></div><div class="it" id="n18"><h3>中国民航局就充电宝乘机新规征求意见：境内航班须有CCC认证，国际航班拟同样要求</h3><div class="meta"><a href="https://www.ithome.com/1/040/830.htm" target="_blank" rel="noopener">IT之家</a></div><div class="body">12月11日，中国民航局发布《关于旅客携带充电宝乘机的规定（<span class="term" data-i="94">征求意见稿</span>）》，向社会公开征求意见。新规要求，境内购买的列入<span class="term" data-i="90">CCC认证</span>范围的充电宝须取得CCC<span class="term" data-i="95">强制性产品认证</span>，禁止携带无CCC标识、标识不清晰、已被<span class="term" data-i="92">召回</span>型号批次或认证证书全被撤销品牌的充电宝乘坐境内航班或境内始发的国际（地区）航班。旧规发布于2014年。新规保留<span class="term" data-i="91">额定能量</span>不超过100Wh无需批准、100Wh至160Wh经批准可带、超过160Wh禁止、每人不超过两个等要求，但将“不得在飞行过程中使用充电宝给电子设备充电”改为“不得在机上使用充电宝”，并新增禁止携带漏液、鼓包、破损、变形等存在安全缺陷的充电宝。不符合要求的具体型号、批次和品牌将由民航局汇总发布并动态更新。</div><div class="why"><b>新闻分析</b>新规把CCC认证从市场准入延伸到乘机环节，等于用航空安全倒逼充电宝合规。2024年8月前生产的无CCC标识充电宝存量较大，新规实施后这部分产品将无法带上境内航班，可能引发更换需求。动态更新不合格型号批次清单，则把监管压力传导到生产商和销售平台，品牌需持续跟踪民航局公告。</div></div><div class="it" id="n19"><h3>欧洲三家廉价航司遭网络攻击，超57.5万名乘客个人资料被盗</h3><div class="meta"><a href="https://www.ithome.com/1/040/829.htm" target="_blank" rel="noopener">IT之家</a></div><div class="body">12月11日，欧洲三家廉价航空公司瑞安航空、<span class="term" data-i="99">维兹航空</span>和Jet2披露遭遇网络攻击，超过57.5万名乘客的个人资料被盗。瑞安航空称，数据泄露来自总部位于伦敦的第三方<span class="term" data-i="96">支付处理商</span>APEXX，被窃信息包括乘客姓名、联系方式和<span class="term" data-i="98">预订编号</span>，不涉及支付信息，瑞安航空自身IT系统未受影响，已通知受影响客户并通知<span class="term" data-i="97">数据保护监管机构</span>。据英国《金融时报》报道，APEXX泄露还波及Jet2，约7.5万名客户受影响，其中23人的支付信息遭到访问。维兹航空称12月10日发现多个客户账户遭未经授权访问，电子邮箱地址泄露，密码和支付卡信息未受影响，未公布受影响账户数量。瑞安航空称调查期间APEXX未处理其付款业务。</div><div class="why"><b>新闻分析</b>泄露源头集中在第三方支付和预订系统，而非航司自身，说明航空业数据安全的薄弱环节在外包链条。GDPR的72小时报告和最高4%营收罚款条款，会推动监管机构追究支付处理商责任，航司可能重新评估与第三方的合同条款。对旅客而言，预订编号和邮箱泄露足以支撑精准诈骗，航司的通知和补救措施是否到位将影响后续诉讼。</div></div><div class="it" id="n20"><h3>宝利国际拟3.142亿元收购创凯智能60.42%股权，从沥青切入光模块封装设备</h3><div class="meta"></div><div class="body">12月10日晚间，宝利国际（300135.SZ）披露公告，拟以<span class="term" data-i="105">受让股权</span>加增资方式，合计3.142亿元现金取得<span class="term" data-i="109">光模块封装设备</span>商创凯智能装备（无锡）有限公司60.4231%股权。其中受让张海军39.6667%股权作价1.666亿元，受让无锡创必晟11.3333%股权作价4760万元，合计51%股权作价2.142亿元；另以1亿元<span class="term" data-i="106">认购新增注册资本</span>238.0952万元。交易完成后创凯智能注册资本由1000万元增至1238.0952万元。<span class="term" data-i="107">评估基准日</span>为2026年6月30日，<span class="term" data-i="101">收益法</span>下创凯智能100%股权评估值4.501亿元，协商作价4.2亿元，较<span class="term" data-i="108">账面净资产</span>2136.10万元增值约1866%。<span class="term" data-i="102">业绩承诺</span>为2026年至2029年<span class="term" data-i="110">净利润</span>分别不低于2500万元、3500万元、4500万元和5800万元，累计不低于1.63亿元。创凯智能2026年上半年净利润758.87万元，下半年须完成1741.13万元。</div><div class="why"><b>新闻分析</b>宝利国际主业沥青盈利薄弱，借并购切入AI算力驱动的光模块设备赛道，属于典型跨界。1866%的增值率和4年累计1.63亿元的业绩承诺，把风险集中在创凯智能能否持续拿到头部光模块厂商订单。若800G扩产节奏放缓或标的回款恶化，商誉减值和补偿纠纷可能同时出现。对创凯智能而言，上市公司资金能否支撑其产能扩张是后续观察点。</div></div><div class="aside"><b>顺带一提</b>2014年民航局首次规定充电宝乘机要求时，充电宝刚在中国普及两年，当时的规定只限制额定能量，未涉及产品认证。</div></div><div class="sec"><div class="sh"><span class="n">AI</span><span class="c">5 条</span><span class="rule"></span></div><div class="it" id="n21"><h3>英伟达调整海外销售渠道，防止AI芯片流入中国</h3><div class="meta"></div><div class="body">英伟达于12月10日晚间宣布，将改革其海外AI系统销售方式，不再向<span class="term" data-i="112">中间商</span>出售芯片，改为直接向<span class="term" data-i="113">最终用户</span>供货，以防止技术被转运至中国。公司未披露具体成本增加金额。此前，美国商务部工业与安全局已多次收紧对华AI芯片出口限制，英伟达专供中国市场的<span class="term" data-i="115">H20</span>等型号均需<span class="term" data-i="111">许可证</span>。此次调整意味着英伟达将承担更多<span class="term" data-i="114">合规</span>与物流成本，部分电脑制造商可能面临供货渠道变化。英伟达股价在消息公布后的12月11日上涨，市场解读为合规风险下降。具体执行时间表和受影响客户名单尚未公布。</div><div class="why"><b>新闻分析</b>英伟达此举将合规成本内部化，短期增加运营开支，但降低被处罚风险。对依赖分销渠道采购的中小AI企业，供货周期可能拉长；对电脑制造商，预装英伟达芯片的系统成本或上升。美国商务部可能以此作为样板，推动其他芯片厂商跟进。</div></div><div class="it" id="n22"><h3>OpenAI被曝解散数学团队，成员转岗或降级</h3><div class="meta"><a href="https://www.qbitai.com/2026/12/516523.html" target="_blank" rel="noopener">量子位</a>　另有 华尔街见闻、InfoQ 报道</div><div class="body">12月11日，X平台博主@nihilunbounded爆料称，OpenAI已解散其数学团队，成员被通知转去做“对模型更有用的事”。该博主称消息来自多个信源，团队并非彻底清零，但已被大幅降级，仅留两三人维持运转。OpenAI官方尚未回应。此前，该团队核心成员Sébastien Bubeck于12月9日在个人YouTube频道发布26分钟回顾视频，被外界解读为阶段性收尾。团队规模约十几到二十人，包括清华姚班校友陈立杰等休假加盟学者。就在12月4日，OpenAI刚在GitHub发布177页<span class="term" data-i="116">预印本</span>，宣称反证四维光滑<span class="term" data-i="120">庞加莱猜想</span>。团队此前曾用通用<span class="term" data-i="118">强化学习</span>模型在<span class="term" data-i="119">IMO</span>测试中拿下35/42分。</div><div class="why"><b>新闻分析</b>数学团队降级反映OpenAI资源向通用模型训练倾斜，短期可能削弱其在形式化数学领域的产出。对依赖OpenAI模型进行数学研究的学者，合作渠道或收窄。Anthropic等竞争对手可能借此吸引数学人才，前沿数学AI的竞争格局或生变。</div></div><div class="it" id="n23"><h3>MiniMax向科研机构开放内部模型MIM，披露密码学成果</h3><div class="meta"><a href="https://www.qbitai.com/2026/12/516558.html" target="_blank" rel="noopener">量子位</a>　另有 华尔街见闻、界面新闻 报道</div><div class="body">12月11日，MiniMax宣布开启内部模型MIM的小范围内测，仅向受信任的科研机构、企业和研究人员开放。MIM在<span class="term" data-i="122">密码学</span>领域解出55个此前无公开解的国际挑战实例，部分数学难题求解速度较已有方案最高提升超4万倍。在NSA于2024年发布的16轮低延迟内存加密算法<span class="term" data-i="124">ARADI</span>上，MIM将实用级<span class="term" data-i="123">密钥恢复</span>研究从第5轮推进至第8轮。在<span class="term" data-i="125">TII McEliece</span>国际公开挑战赛中，MIM累计解决94个挑战实例，其中55个此前无公开解，底层方程组规模最高压缩6.59倍。相关推理轨迹、技术报告和验证代码已上传GitHub。MiniMax称上述研究不影响<span class="term" data-i="126">AES</span>、RSA、<span class="term" data-i="127">SHA-256</span>等现行主流密码标准。</div><div class="why"><b>新闻分析</b>MiniMax以密码分析作为能力展示，既证明模型在原创数学推理上的进展，也引发对AI被用于攻击加密系统的担忧。对密码学界，AI辅助分析可能加速算法评估；对监管机构，需关注AI在网络安全领域的双用途风险。</div></div><div class="it" id="n24"><h3>闲鱼规范AI相关交易，禁售境外大模型账号及API密钥</h3><div class="meta"><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQSm44ZFJEZG51Xy1heXVfUjUyQTVFZGxhTEFJbFVhZkxzN0hLZ2wxeXV0bGZXcnpVbWhhOTd4dWItSmFQMTh6NXZVRUNXSU1Md0V1T2Q4ZWNBRGM2bzl4djJ5eVJxZnllMml6RUMxSG9oQ1NYdzZSOUFVRGxhYW4taFRIV2RicVVD?oc=5" target="_blank" rel="noopener">Sohu</a></div><div class="body">12月11日，闲鱼社区发布关于规范AI相关商品及服务的治理公告，明确六类重点治理对象：境外大模型相关商品及服务、境内外大模型<span class="term" data-i="129">API密钥</span>及<span class="term" data-i="134">中转服务</span>、境内外大模型<span class="term" data-i="133">Token</span>相关商品、AI模型<span class="term" data-i="130">越狱</span>/破解、去除AI生成合成内容标识相关商品及服务、AI<span class="term" data-i="131">深度伪造</span>/滥用工具。公告依据《<span class="term" data-i="132">生成式人工智能服务管理暂行办法</span>》等法规制定，要求发布者对照检查并删除违规商品，不得继续发布或交易。平台核实后将删除违规商品或信息，视情节对账号采取限制发布、冻结账号等措施。具体执行时间未公布。</div><div class="why"><b>新闻分析</b>闲鱼此举将AI相关灰色交易纳入治理，短期减少境外模型账号和密钥的流通，依赖此类渠道的小型开发者和研究者受影响。对平台，合规成本上升但降低法律风险；对监管，交易环节的清理有助于封堵违规内容生成的源头。</div></div><div class="it" id="n25"><h3>谷歌发布两款语音转录模型及AlphaFold Kinome</h3><div class="meta"><a href="https://www.qbitai.com/2026/12/516661.html" target="_blank" rel="noopener">量子位</a></div><div class="body">12月11日，谷歌发布两款语音模型Gemini Transcribe 1和Gemini Transcribe Live 1，以及DeepMind的新分子生物学模型<span class="term" data-i="138">AlphaFold Kinome</span>。Gemini Transcribe 1单次最长支持8小时音频，每小时转录费用0.19美元，比上一代便宜近37%、速度快30%。Live 1主打实时流式音频，支持88种语言，在<span class="term" data-i="139">Voice Arena</span>流式榜排名第1，每小时费用约0.38美元。两款模型均原生支持普通话和粤语，普通话识别准确率约100字错7字。开发者可通过Gemini API和Google AI Studio调用，提供免费额度，但免费层数据可能用于改进产品。AlphaFold Kinome与欧洲生物信息研究所合作，公开超过1.5亿条预测数据，面向非商业科研免费开放。</div><div class="why"><b>新闻分析</b>谷歌将语音转录价格拉低并拆分实时与离线两条产品线，对Whisper、Deepgram等竞品形成价格压力。免费层数据用于改进产品的条款可能促使企业客户转向付费API。AlphaFold Kinome开放数据则利好非商业科研，但商业应用仍需授权。</div></div><div class="aside"><b>顺带一提</b>OpenAI数学团队解散前一周，其研究员刚发布反证四维光滑庞加莱猜想的预印本；该猜想的三维版本由佩雷尔曼于2003年证明，并因此拒领菲尔兹奖。</div></div><div class="sec"><div class="sh"><span class="n">通信</span><span class="c">3 条</span><span class="rule"></span></div><div class="it" id="n26"><h3>美国法官解除临时限制令，Cable One 4.8亿美元收购案障碍清除</h3><div class="meta"></div><div class="body">纽约南区联邦地区法院法官维克多·马雷罗于12月11日签署命令，解除自10月9日起限制Cable One以4.8亿美元收购Mega Broadband剩余55%股权的<span class="term" data-i="141">临时限制令</span>。该限制令由持有Cable One约11亿美元债务的贷款方CoBank申请，理由是担心Cable One<span class="term" data-i="145">资不抵债</span>、交易完成后无法收回贷款。法官认为CoBank未能证明交易完成会带来“具体的、迫在眉睫的无法收回贷款的风险”，因此不构成<span class="term" data-i="142">不可弥补的损害</span>。法官同时驳回了Mega Broadband及其<span class="term" data-i="144">私募股权</span>股东GTCR提出的<span class="term" data-i="143">介入案件动议</span>，指出二者从一开始就知晓自身的合同与财务利益，却迟延申请介入。Cable One此前主张，该限制令打乱了其<span class="term" data-i="146">融资安排</span>。截至发稿，Cable One未就裁决发表评论，也未公布完成交易的时间表。</div><div class="why"><b>新闻分析</b>裁决移除了交易的法律障碍，Cable One有望完成收购并获取关键融资，缓解其债务压力。对CoBank而言，贷款回收风险上升，可能推动其收紧对高杠杆运营商授信。美国中小运营商整合或加速。</div></div><div class="it" id="n27"><h3>Optimum 或下周申请破产保护，债务重组方案浮出水面</h3><div class="meta"></div><div class="body">据彭博社12月11日报道，负债沉重的美国运营商Optimum Communications可能最早于下周申请<span class="term" data-i="147">第11章破产保护</span>。该公司与一个由主要债权人组成的<span class="term" data-i="151">特别委员会</span>正在进行重组谈判，方案包括将债务削减至2027年预期收益的约2.75至3倍，并以溢价回购<span class="term" data-i="148">优先股</span>。Optimum前身为Altice USA，截至9月30日拥有现金及等价物11亿美元，但已跳过两笔利息支付，金额分别为7600万美元和1.02亿美元，若30天<span class="term" data-i="149">宽限期</span>过后仍未支付将构成<span class="term" data-i="152">违约</span>。该公司未来几年债务到期规模巨大：2027年63亿美元、2028年63亿美元、2029年38亿美元。上述特别委员会持有其绝大多数债务。彭博社称，重组方案可能让控股股东帕特里克·德拉希获得现金并保留部分股权。Optimum未对报道置评。</div><div class="why"><b>新闻分析</b>若Optimum申请破产保护，将成为美国电信业近年最大规模重组之一，可能引发债权人连锁反应，并迫使其他高杠杆运营商加快去杠杆。其网络投资和市场竞争策略将受制于重组进程。</div></div><div class="it" id="n28"><h3>Ciena 订单积压达110亿美元，供应链瓶颈制约交付</h3><div class="meta"></div><div class="body">光通信设备商Ciena在12月10日的财报电话会上表示，受AI热潮和网络投资不足影响，来自<span class="term" data-i="153">超大规模云厂商</span>和运营商的订单需求快速增长，但全行业供应链问题持续制约其交付能力。首席财务官马克·格拉夫称，公司<span class="term" data-i="154">订单积压</span>约110亿美元，与过去预期一致。第四季度Ciena投入约3.6亿美元以提升供应能力，包括签署更多长期供应协议和扩大长期客户承诺。首席战略官大卫·罗滕斯坦表示，未来三年决定因素不是需求，而是供应能力，整个行业面临同样局面。Ciena的努力主要集中在<span class="term" data-i="155">泵浦激光器</span>和<span class="term" data-i="156">增益模块</span>等专用光学组件上，同时寻求替代供应商并推进<span class="term" data-i="157">垂直整合</span>。罗滕斯坦称，公司正与最大客户锁定价格和数量，这在多数客户处是首次。他预计供需平衡要到2028年之后。</div><div class="why"><b>新闻分析</b>Ciena的供应瓶颈反映AI驱动的光通信需求与上游组件产能错配。若供应紧张持续至2028年，云厂商和运营商网络扩容进度将放缓，可能推高光设备价格，并加速设备商向上游整合。</div></div><div class="aside"><b>顺带一提</b>Cable One 前身为 Phoneix 的 Cable One，2020 年曾以 11 亿美元收购 Mega Broadband 45% 股权，此次拟收购剩余 55%。</div></div><div class="sec"><div class="sh"><span class="n">今日英文</span><span class="c">5 词</span><span class="rule"></span></div><div class="card"><div class="wline"><span class="w">credential</span><span class="ph">/krəˈdenʃl/</span><span class="mn">证书、凭证</span><span class="pos">n.</span></div><div class="en">Now Google&#x27;s SynthID Detector can also spot C2PA content credentials, to flag more instances of AI-generated or AI-edited media, and give background on how it was made.</div><div class="cn">现在，谷歌的 SynthID 检测器还能识别 C2PA 内容凭证，从而标记出更多由 AI 生成或编辑的媒体实例，并说明其制作背景。</div><div class="tip"><b>值得记的点</b>常用复数 credentials，指证明身份或资质的凭证；注意与 credential 作“资格”义时的抽象用法区分，考研阅读中常出现在技术认证语境。</div></div><div class="card"><div class="wline"><span class="w">bankruptcy</span><span class="ph">/ˈbæŋkrʌptsi/</span><span class="mn">破产</span><span class="pos">n.</span></div><div class="en">Electric motorcycle company LiveWire announced it has filed for Chapter 11 bankruptcy, after saying in October there was &quot;substantial doubt&quot; it could continue.</div><div class="cn">电动摩托车公司 LiveWire 宣布已申请第 11 章破产保护，此前该公司在 10 月表示其持续经营存在“重大疑虑”。</div><div class="tip"><b>值得记的点</b>常与 file for 搭配表示“申请破产”，Chapter 11 bankruptcy 指美国破产法第 11 章的重组程序；注意与 bankrupt（adj. 破产的）词性区分。</div></div><div class="card"><div class="wline"><span class="w">negligence</span><span class="ph">/ˈneɡlɪdʒəns/</span><span class="mn">疏忽、过失</span><span class="pos">n.</span></div><div class="en">I don&#x27;t know if it&#x27;s criminal activity or just incredible negligence,&quot; Rep.</div><div class="cn">我不知道这是犯罪行为，还是仅仅极其严重的疏忽，”众议员说。</div><div class="tip"><b>值得记的点</b>法律语境高频词，指未尽合理注意义务；形容词 negligent，注意与 negligible（微不足道的）形近易混，考研阅读常考法律与责任话题。</div></div><div class="card"><div class="wline"><span class="w">preemptive</span><span class="ph">/prɪˈemptɪv/</span><span class="mn">先发制人的</span><span class="pos">adj.</span></div><div class="en">This was a preemptive round that came together in under a week, according to Runlayer.</div><div class="cn">据 Runlayer 称，这是一轮先发制人的融资，不到一周就敲定了。</div><div class="tip"><b>值得记的点</b>源自动词 preempt（抢先占有），常见搭配 preemptive strike/action/round；注意与 preventive（预防性的）区分，前者强调抢先，后者强调预防。</div></div><div class="card"><div class="wline"><span class="w">restructuring</span><span class="ph">/ˌriːˈstrʌktʃərɪŋ/</span><span class="mn">重组、结构调整</span><span class="pos">n.</span></div><div class="en">Optimum may be days away from bankruptcy, Bloomberg reported, with creditors weighing a restructuring that could slash Optimum&#x27;s debt while still leaving Patrick Drahi with cash and equity.</div><div class="cn">彭博社报道，Optimum 可能再过几天就会破产，债权人正在权衡一项重组方案，该方案可能大幅削减 Optimum 的债务，同时仍让帕特里克·德拉希保留现金和股权。</div><div class="tip"><b>值得记的点</b>由 restructure 加 -ing 构成的名词，多用于企业、债务语境，如 debt restructuring（债务重组）；注意与 reconstruction（重建）区分，前者侧重结构安排。</div></div></div><div class="epi"><div class="q">我将来要当一名麦田里的守望者。</div><div class="a">—— 塞林格《麦田里的守望者》</div><h4>这句话在说什么</h4><p>一个十六岁、刚被开除、在街上晃了三天的少年，不谈前途，只想站在悬崖边接住跑偏的孩子。关键反差在这儿：他管这叫“守望”，其实是自己脚下没着落，却惦记着别人别掉下去。不是什么崇高理想，是一个没站稳的人先替别人看着路。</p><h4>出处与背景</h4><p>十六岁的霍尔顿被学校开除，在纽约街头晃了三天。他想的不是前途，是一群在麦田里跑的孩子别掉下悬崖。</p></div><footer>皇帝请看报 · 每日自动生成<br>2026年12月12日 · 共 28 条<br><div class="fnav"><span class="fbtn toTop" onclick="goTop()">回到顶部</span></div></footer></div><div id="mask" onclick="closeSheet()"></div><div id="sheet"><div class="grab"></div><div class="sw" id="sw"></div><div class="block"><div class="k">什么意思</div><div class="v" id="sg"></div></div><div class="block"><div class="k">背景</div><div class="v" id="sb"></div></div><div class="block"><div class="k">延伸</div><div class="v" id="se"></div></div><div class="close" onclick="closeSheet()">点空白处关闭</div></div><div id="sbox"><div class="shead"><input id="sq" type="text" enterkeyhint="search" placeholder="搜历史报纸，例如：伊朗" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span id="scancel" onclick="closeSearch()">取消</span></div><div id="sres"></div></div><div id="resume"><span class="txt"></span><span class="go" onclick="restart()">从头看</span><span class="x" onclick="hideResume()">&#10005;</span></div><script>var T=[{"word": "中央经济工作会议", "gloss": "中共中央每年年末召开的高层会议，为下一年经济政策定调。", "background": "该会议自1994年起每年举行，参会者包括政治局常委、各省市负责人及中央部委领导，会后发布通稿披露政策方向。", "extend": "会议通稿是观察来年财政、货币、产业政策的关键窗口，市场机构会逐字比对措辞变化。"}, {"word": "人工智能+", "gloss": "指推动人工智能技术与各行业深度融合的行动计划，类似“互联网+”。", "background": "2024年政府工作报告首次提出“人工智能+”行动，2025年中央经济工作会议要求深化拓展，今年进入持续推进阶段。", "extend": "该行动涉及制造、医疗、教育等领域，企业可关注后续部委配套细则和试点项目。"}, {"word": "就业影响监测评估", "gloss": "对人工智能应用可能造成的岗位增减进行数据跟踪和效果评价。", "background": "今年10月国办意见已要求建立就业风险监测预警，利用跨部门数据构建分析模型。", "extend": "若评估显示某些行业岗位流失加快，可能触发职业培训、社保补贴等应对措施。"}, {"word": "新质生产力", "gloss": "指以科技创新为主导、摆脱传统增长路径的先进生产力形态。", "background": "2023年9月首次提出，此后被写入多项中央文件，强调技术突破、要素配置和产业升级。", "extend": "各地正围绕新质生产力布局产业基金和园区，相关企业可关注地方配套政策。"}, {"word": "人工智能治理和风险防范处置体系", "gloss": "针对人工智能可能引发的安全、伦理、数据泄露等问题建立的监管和应对机制。", "background": "2023年以来中国已出台生成式人工智能服务管理暂行办法，并推进人工智能法立法研究。", "extend": "该体系可能涉及算法备案、内容审核、数据跨境等合规要求，影响AI服务提供商。"}, {"word": "国家队", "gloss": "指在股市中承担稳定市场功能的国有资金，如中央汇金公司、证金公司等。", "background": "2015年股市异常波动期间，“国家队”大规模入市买入股票稳定指数，此后成为市场对国有稳市资金的统称。", "extend": "“国家队”的动向被视为市场底部信号之一，其操作风格影响散户和机构投资者的策略。"}, {"word": "平准基金", "gloss": "指政府或央行设立的用于逆向操作、平抑市场异常波动的基金。", "background": "日本、韩国等曾设立平准基金应对股市危机。中国尚未正式设立，但汇金公司的操作被类比为此类功能。", "extend": "若平准基金正式推出，将提供更明确的托底预期，但需关注其资金来源和退出机制。"}, {"word": "统筹发展和安全", "gloss": "中央政策框架中的一对关系，强调在发展中保障安全，在安全中促进发展。", "background": "党的二十大报告专章论述，此后成为各项政策部署的常见框架，涵盖经济、金融、科技等领域。", "extend": "将稳市机制纳入此框架，意味着资本市场稳定被提升到国家安全层面，政策协调力度可能加大。"}, {"word": "中央经济工作会议", "gloss": "中共中央和国务院每年年底召开的会议，分析经济形势并部署下一年经济工作，是判断宏观政策方向的风向标。", "background": "会议通常于12月举行，由党中央和国务院共同召集，各省区市和中央部门负责人参加。会议形成的部署会写入次年政府工作报告，并影响财政、货币、产业等具体政策制定。", "extend": "会议公报的措辞变化常被市场用来预判政策力度，例如“稳中求进”总基调的表述调整、对特定领域的强调等，都会成为后续部委落实文件的依据。"}, {"word": "国务院常务会议", "gloss": "国务院每周召开的例行决策会议，由总理主持，讨论行政法规、重要政策并部署跨部门工作。", "background": "国常会通常每周一次，议题涵盖经济、民生、改革等。会议新闻稿会披露议定事项，其中出现的表述往往被视为政策信号，例如本次提及“国家队”即属首次。", "extend": "国常会决定的事项一般由相关部委在数周至数月内出台实施细则，市场机构会跟踪后续部委文件来验证政策落地节奏。"}, {"word": "要素市场化配置综合改革试点", "gloss": "指在土地、劳动力、资本、技术、数据等生产要素领域推进市场化配置的改革试验。", "background": "2020年中共中央、国务院发文部署，此后在多地开展试点，探索要素价格市场决定、流动自主有序的机制。", "extend": "试点经验若全国推广，可能影响土地出让、户籍管理、数据交易等具体制度。"}, {"word": "跨年度衔接", "gloss": "指政策安排在不同年度之间保持连续性和协调性，避免出现断档或冲突。", "background": "在经济工作会议后，部分政策需跨年实施，如财政资金拨付、项目审批等，需做好时序衔接。", "extend": "企业可关注跨年度政策清单，提前规划投资和申报节奏。"}, {"word": "行政法规", "gloss": "国务院根据宪法和法律制定的规范性文件，效力低于法律、高于部门规章。", "background": "行政法规的制定和修改需经国务院常务会议审议通过，以国务院令形式公布。", "extend": "修改或废止行政法规直接影响相关行业的监管依据，企业需关注具体条款变化。"}, {"word": "防止拆船污染环境管理条例", "gloss": "规范拆船作业环境保护的行政法规，防止拆船过程中造成水域污染。", "background": "该条例于1988年发布，此后多次修订，对拆船厂选址、污染防治设施等提出要求。", "extend": "此次修改部分条款，可能涉及监管职责调整或与上位法衔接，影响拆船行业合规成本。"}, {"word": "国务院常务会议", "gloss": "国务院总理、副总理、国务委员等组成的例行会议，通常每周召开，讨论行政法规、政策部署等事项。", "background": "根据《国务院工作规则》，国务院常务会议是国务院决策的重要形式，由总理召集和主持，组成人员为总理、副总理、国务委员、秘书长。会议议题通常包括讨论法律草案、审议行政法规、听取部门汇报、部署重点工作等。", "extend": "国务院常务会议的决定具有行政约束力，其审议通过的行政法规草案将按程序报请国务院总理签署国务院令公布。会议纪要通常公开发布，是观察政策走向的重要窗口。"}, {"word": "敏感化学品", "gloss": "指可用于制造毒品、兴奋剂或化学武器的前体、中间体等物质，部分已被列管，部分尚未列管。", "background": "中国对易制毒化学品实行分类管理，但新精神活性物质等不断出现，监管名单持续更新。", "extend": "化工贸易企业需核对客户用途和最终目的地，避免无意中涉及未列管物质而触法。"}, {"word": "新精神活性物质", "gloss": "指未被国际禁毒公约列管，但具有类似毒品效果的化学物质，常被用作毒品替代品。", "background": "此类物质品种多、变种快，中国已列管多批，但境外需求催生非法出口。", "extend": "相关外贸企业应关注列管动态，避免因出口未列管物质被追究非法经营责任。"}, {"word": "芬太尼前体化学品", "gloss": "指用于合成芬太尼的化学原料，芬太尼是一种强效阿片类镇痛药，滥用可致死。", "background": "美国长期指责中国芬太尼前体流入，中美曾就此开展执法合作，中国已列管多种前体。", "extend": "此类化学品的出口受到严格管制，违规销售可能引发国际执法协作和刑事追诉。"}, {"word": "非法经营罪", "gloss": "指违反国家规定，未经许可经营专营、专卖物品或其他限制买卖物品，扰乱市场秩序的行为。", "background": "刑法第225条规定，情节严重者可处五年以上有期徒刑，并处罚金或没收财产。", "extend": "化学品贸易中，无资质经营管制物质或敏感化学品可能构成本罪，企业需取得相应许可。"}, {"word": "兴奋剂", "gloss": "一类刺激中枢神经系统或增强体能、被体育赛事和部分国家法律管制的物质，包括苯丙胺类、麻黄碱类等。", "background": "兴奋剂在医疗上有合法用途，但非医疗使用易成瘾并危害健康。中国将部分兴奋剂列入《精神药品品种目录》或《麻醉药品品种目录》管制，非法销售可能构成毒品犯罪或非法经营罪。", "extend": "兴奋剂与毒品界限有时重叠，列管与否决定罪名。未列管的类似物质常被滥用为“合法兴奋剂”，是反诈和禁毒监测的重点。"}, {"word": "刑事强制措施", "gloss": "公安机关、检察院或法院在刑事诉讼中依法对犯罪嫌疑人、被告人采取的限制人身自由的措施，包括拘传、取保候审、监视居住、拘留和逮捕。", "background": "刑事强制措施不是刑罚，而是保障诉讼进行的程序性手段。采取后案件继续侦查，期限届满可变更或解除。中国《刑事诉讼法》对每种措施的条件和期限有明确规定。", "extend": "逮捕是最严厉的强制措施，需检察院批准或法院决定。取保候审则要求提供保证人或交纳保证金，被取保人需遵守不得离开所居市县等规定。"}, {"word": "国会（Knesset）", "gloss": "以色列的一院制议会，共120个席位，负责立法和监督政府。", "background": "以色列实行议会制，总理需获得议会多数信任才能组阁，政府可被不信任投票推翻。", "extend": "议会席位分布决定联合政府稳定性，小党往往成为关键少数。"}, {"word": "信任投票", "gloss": "议会对新任政府是否支持的表决，通过则政府正式就职。", "background": "在以色列，组阁者需在授权期限内获得议会过半数（至少61票）支持，本次以58票通过少数派政府。", "extend": "少数派政府依赖外部支持，政策推行可能受制于联盟伙伴。"}, {"word": "少数派政府", "gloss": "指执政联盟在议会中不占过半席位的政府。", "background": "以色列历史上多次出现少数派政府，通常依靠其他党派的外部支持维持运转。", "extend": "此类政府稳定性较弱，重大立法需逐案争取支持。"}, {"word": "国家团结联盟", "gloss": "以色列中间派政党联盟，由前国防部长甘茨等人领导。", "background": "该联盟在2022年选举中成为议会第三大党，后因意识形态分歧出现分裂。", "extend": "艾森科特退出该联盟并另立新党，反映以色列中间派政治的分化重组。"}, {"word": "正直党", "gloss": "艾森科特于2025年成立的中间派政党。", "background": "该党以“正直”为名，主打清廉政治和安全议题，在本次选举中获得议会席位。", "extend": "新党崛起可能改变以色列政党格局，影响未来联合政府组建模式。"}, {"word": "家庭教育指导师", "gloss": "指从事家庭教育知识传授、问题咨询和指导服务的专业人员。", "background": "2022年家庭教育促进法实施后，家庭教育指导师被纳入职业目录，但认证和培训体系尚在规范中。", "extend": "该职业的培训市场存在乱象，规划提出培训计划可能推动标准化。"}, {"word": "家长学校", "gloss": "指为家长提供家庭教育知识和方法培训的机构，多设在中小学、幼儿园或社区。", "background": "全国妇联等部门长期推动家长学校建设，但城乡覆盖率和运行质量参差不齐。", "extend": "规划要求“六有”标准，可能带动社区和学校增加家庭教育服务投入。"}, {"word": "数智化", "gloss": "指数字化与智能化的结合，强调数据驱动和人工智能应用。", "background": "该词在“十五五”规划中频繁出现，区别于此前“数字化”的表述，更侧重智能决策。", "extend": "家庭教育数智化可能涉及在线课程、AI咨询工具，需关注数据隐私和内容合规。"}, {"word": "协同育人机制", "gloss": "指学校、家庭、社会三方合作共同促进未成年人成长的制度安排。", "background": "家庭教育促进法明确建立协同育人机制，但实践中存在责任边界不清等问题。", "extend": "机制健全可能要求学校定期组织家长活动，增加教师非教学负担。"}, {"word": "分类干预", "gloss": "指针对不同家庭需求提供差异化指导服务，如对困境儿童家庭重点帮扶。", "background": "规划提出家庭教育指导分类干预计划，意在精准识别和响应。", "extend": "干预措施可能涉及社工、心理咨询等资源调配，影响基层服务供给。"}, {"word": "硬岩掘进机（TBM）", "gloss": "指用于开挖硬岩隧道的大型机械，集掘进、支护、出渣于一体。", "background": "TBM比传统钻爆法效率高，但设备造价昂贵，需根据地质条件定制。中国近年来在TBM制造上实现国产化。", "extend": "TBM的国产化降低了海外基建项目成本，也带动了装备出口。"}, {"word": "岩爆", "gloss": "指地下工程开挖后，岩体内部应力突然释放导致岩石崩裂弹射的现象。", "background": "岩爆多发生在高地应力硬岩中，可能损坏设备、危及人员安全，需通过超前应力释放等措施防治。", "extend": "岩爆风险高的隧道项目需增加支护成本，工期不确定性大。"}, {"word": "断层破碎带", "gloss": "指地壳岩层断裂后形成的岩石破碎区域，岩体稳定性差。", "background": "隧道穿越断层破碎带易发生塌方、涌水，需提前进行地质预报和加固。", "extend": "云顶隧道穿越6条断层破碎带，增加了施工难度和成本。"}, {"word": "绿泥石片岩", "gloss": "一种变质岩，强度低、易风化，遇水易软化。", "background": "绿泥石片岩段在隧道施工中易导致围岩变形，需加强支护。", "extend": "此类地质条件对掘进参数和支护方案提出特殊要求。"}, {"word": "敞开式硬岩掘进机", "gloss": "TBM的一种类型，适用于围岩相对稳定的硬岩隧道，不设密闭舱。", "background": "敞开式TBM靠撑靴撑紧洞壁提供掘进推力，适合岩质较好的地层。", "extend": "在破碎地层中需配合超前支护，否则易卡机。"}, {"word": "贸易休战", "gloss": "指中美双方暂停相互加征新关税和采取新贸易限制措施的临时安排。", "background": "2025年中美经贸摩擦升级后，两国元首会晤同意暂停部分关税和出口管制，为期一年，被外界称为休战。", "extend": "休战延长可降低企业面临的关税不确定性，但并未解决结构性分歧。"}, {"word": "加征关税", "gloss": "指在原有进口关税基础上额外征收的关税。", "background": "美国依据301条款对数千亿美元中国商品加征关税，中国采取反制措施。", "extend": "加征关税直接影响进出口企业成本和终端商品价格。"}, {"word": "反制措施", "gloss": "指一国针对他国贸易限制采取的回应性措施，如加征关税、限制进口等。", "background": "中国在贸易摩擦中对美国农产品、能源等商品加征关税作为反制。", "extend": "反制措施与加征关税同步暂停或延长，影响相关商品的贸易流。"}, {"word": "元首共识", "gloss": "指两国领导人会晤达成的原则性一致意见，通常为后续谈判提供框架。", "background": "中美两国元首在2025年会晤中同意推动经贸关系稳定，并指示团队落实。", "extend": "共识的落实程度取决于后续磋商，企业需关注具体清单调整。"}, {"word": "主管部门", "gloss": "指负责特定领域行政管理的国务院组成部门或直属机构。", "background": "在中美经贸问题上，通常由商务部、财政部等主管部门负责具体磋商和执行。", "extend": "外交部建议向主管部门了解，意味着具体细节可能由商务部后续发布。"}, {"word": "跨境支付通", "gloss": "内地与澳门之间直接连接双方快速支付系统的跨境转账通道，用手机银行就能实时汇款到对方账户。", "background": "澳门金融管理局的快速支付系统（FPS）2023年上线，第三期优化成果即与内地支付系统互联，此前两地小额汇款多依赖传统电汇或第三方支付，到账慢、手续费高。", "extend": "首阶段仅限民生场景，投资、购房等资本项下资金仍受管制，后续若扩大用途会改变两地资金流动方式。"}, {"word": "快速支付系统", "gloss": "澳门金管局运营的本地零售支付清算平台，支持银行间即时转账，类似内地的网上支付跨行清算系统。", "background": "FPS于2023年推出，分三期建设，第一期实现本地跨行即时转账，第二期加入二维码支付，第三期即“跨境支付通”对接内地。", "extend": "FPS的参与银行数量决定跨境支付通的覆盖范围，目前12家澳门银行参与，后续可能扩容。"}, {"word": "个人年度便利化外汇管理", "gloss": "内地居民每人每年可凭身份证直接办理等值5万美元以内购汇和结汇的额度管理规则。", "background": "该额度自2007年起实施，用于满足个人旅游、留学等经常项目用汇需求，超过额度需提供真实性凭证。", "extend": "南向转账纳入此额度，意味着内地居民汇往澳门的资金会占用每年5万美元的便利化购汇额度。"}, {"word": "P2P、P2B、B2P", "gloss": "个人对个人、个人对企业、企业对个人的转账类型缩写，区分汇款人和收款人的身份组合。", "background": "跨境支付通首阶段仅覆盖民生相关场景，因此限定为这三种组合，暂不支持企业对企业的大额跨境转账。", "extend": "中小企业通过P2B、B2P可完成小额跨境货款或服务费收付，但单日1万元人民币上限限制了单笔金额。"}, {"word": "智慧汇率匹配", "gloss": "系统在转账时自动选择澳门元或人民币进行兑换并匹配汇率，减少客户手动换汇的环节。", "background": "跨境支付通支持双币种，汇款人可选择用澳门元或人民币汇出，系统按参与银行提供的汇率实时折算。", "extend": "汇率由参与银行报价，不同银行可能存在点差差异，用户实际到账金额会因选择银行而不同。"}, {"word": "行政处罚事先告知", "gloss": "监管机构在正式作出处罚决定前，把拟处罚的事实、理由和依据告知当事人，当事人可陈述申辩或要求听证的程序。", "background": "根据行政处罚法，事先告知是作出处罚前的法定环节，当事人可在收到告知书后5日内提出陈述申辩，监管机构需复核。", "extend": "事先告知不等于最终处罚，当事人申辩后罚款金额和责任人范围仍可能调整，但退市程序通常同步启动。"}, {"word": "欺诈发行", "gloss": "在发行股票、债券等证券时，通过虚增收入利润等虚假陈述骗取发行资格和投资者资金的行为。", "background": "证券法规定欺诈发行可处非法所募资金金额10%以上1倍以下罚款，相关责任人可被追究刑事责任，2024年以来监管对此类行为处罚力度明显加大。", "extend": "欺诈发行一旦认定，保荐机构、会计师事务所等中介若未勤勉尽责，也面临连带赔偿责任，本案三家机构已声明先行赔付。"}, {"word": "重大违法强制退市", "gloss": "上市公司因财务造假、欺诈发行等重大违法行为触及退市标准，交易所依法终止其股票上市交易的制度。", "background": "2020年退市新规将财务造假金额和比例量化，2024年进一步收紧标准，欺诈发行金额超过一定门槛即触发强制退市。", "extend": "退市后股票转入全国股转系统退市板块交易，投资者持有的股票流动性大幅下降，需通过先行赔付或诉讼索赔。"}, {"word": "先行赔付", "gloss": "在投资者索赔诉讼前，保荐机构、会计师事务所等责任主体先出资垫付投资者损失，再向造假公司追偿的安排。", "background": "2013年万福生科案首次实践先行赔付，此后成为中介机构化解欺诈发行风险的常用方式，赔付方案需经投资者保护机构认可。", "extend": "先行赔付可缩短投资者获赔时间，但赔付范围通常限于适格投资者，未接受方案的投资者仍可另行起诉。"}, {"word": "证券市场禁入", "gloss": "证监会禁止特定人员在一定期限内或终身担任上市公司董监高、从事证券业务或交易证券的处罚措施。", "background": "证券法规定禁入期限为3至10年或终身，禁入期间当事人不得在上市公司任职，也不得从事证券服务业务。", "extend": "5名责任人员被处3至10年禁入，意味着其职业生涯在禁入期内被排除在证券行业之外，但禁入不涉及刑事责任。"}, {"word": "应移尽移", "gloss": "监管机构对涉嫌犯罪的线索，只要符合移送标准就全部移送公安机关，不自行截留处理的原则。", "background": "证监会与公安部建立行刑衔接机制，财务造假涉及违规披露、不披露重要信息罪等罪名，移送后由公安机关立案侦查。", "extend": "移送公安意味着相关责任人可能面临刑事追诉，量刑依据虚增金额和情节，最高可处5年以上有期徒刑。"}, {"word": "多元化欧盟", "gloss": "欧盟委员会12月9日提出的一揽子供应链政策方案，目标是减少对单一外部供应来源的依赖，增强关键产业韧性。", "background": "该方案由供应链多元化工具、加强贸易防御和快速执法与威慑工具三部分构成，源于2023年欧盟经济安全战略，此前已对光伏、原材料等领域采取过类似措施。", "extend": "方案目前是立法建议，需欧洲议会和欧盟理事会审议，预计2027年年中批准，期间条款可能被修改或削弱。"}, {"word": "供应链多元化工具", "gloss": "欧盟拟设立的新机制，用于识别高风险依赖产品，并在现有政策工具不足时采取贸易限制或支持措施。", "background": "该工具允许欧盟委员会在认定某产品超过50%来自单一来源且替代不足时启动调查，可采取关税、配额或补贴等措施。", "extend": "工具启动门槛和认定标准将决定哪些产品被纳入，企业需关注自身产品是否被列入依赖清单。"}, {"word": "快速执法与威慑工具", "gloss": "欧盟拟设立的单边贸易限制机制，可不经世贸组织争端解决程序直接采取行动，用于威慑贸易伙伴。", "background": "该工具类似美国贸易法301条款，允许欧盟在认定对方存在市场扭曲时快速加征关税或限制进口，无需等待WTO裁决。", "extend": "该工具若启用，可能引发贸易伙伴反制，并面临在世贸组织被诉违反最惠国待遇和数量限制禁令的风险。"}, {"word": "最惠国条款", "gloss": "世贸组织规则要求成员对任一成员的贸易优惠必须立即无条件给予所有其他成员，不得歧视。", "background": "关贸总协定1994第1条规定最惠国待遇，是WTO非歧视原则的核心，欧盟若对特定国家产品加征关税需援引例外条款。", "extend": "中国已指出该方案违反最惠国条款，若欧盟实施，中方可在WTO争端解决机制下提起诉讼。"}, {"word": "约束关税条款", "gloss": "世贸组织成员承诺将关税税率限制在减让表所列水平以下，不得随意提高的规则。", "background": "关贸总协定第2条规定约束关税，欧盟对多数工业品关税已约束在较低水平，单方面提高需与贸易伙伴重新谈判或援引例外。", "extend": "若欧盟以供应链安全为由加征关税，可能被认定为突破约束税率，构成对WTO义务的违反。"}, {"word": "一般禁止数量限制条款", "gloss": "世贸组织规则禁止成员对进出口采取配额、许可证等数量限制措施，除非符合例外情形。", "background": "关贸总协定第11条规定除关税外不得使用数量限制，欧盟方案中的配额措施若实施，需证明符合安全例外或保障措施条件。", "extend": "配额措施对贸易的扭曲程度高于关税，若欧盟对特定产品设限，出口企业可能面临订单直接减少。"}, {"word": "终端利率", "gloss": "本轮加息周期中政策利率最终达到的最高水平，达到后央行可能停止加息甚至转向降息。", "background": "日本央行2024年3月结束负利率，此后逐步加息，市场对终端利率的预期从1.5%一路修正至2%，反映通胀粘性超预期。", "extend": "终端利率预期上升会推高日本国债收益率和日元汇率，影响全球套息交易的资金流向。"}, {"word": "隔夜指数掉期", "gloss": "以隔夜利率为标的的衍生品合约，交易双方交换固定利率和浮动利率，其价格隐含市场对未来政策利率的预期。", "background": "OIS市场是央行观察市场加息预期的主要指标，日本隔夜指数掉期以无担保隔夜拆借利率为基准，反映交易员对央行决策的押注。", "extend": "94%的隐含概率意味着市场已基本定价12月加息，若央行意外按兵不动，日元和日债将出现剧烈波动。"}, {"word": "地区企业访谈报告", "gloss": "日本央行分支机构每季度对辖区企业进行的访谈调查，汇总企业对薪资和价格前景的判断。", "background": "该报告是日本央行判断工资与物价循环是否成立的重要依据，植田和男多次引用其内容作为加息理由。", "extend": "报告显示地方企业加薪意愿维持，支持央行继续加息，但加薪幅度能否持续取决于企业盈利。"}, {"word": "潜在通胀率", "gloss": "剔除临时性因素后反映经济供需缺口和工资成本的中长期通胀趋势，央行以此判断物价是否可持续达标。", "background": "日本央行将潜在通胀率与2%目标比较，认为当前已基本一致，这是其区别于整体CPI的判断口径。", "extend": "潜在通胀率无法直接观测，央行依赖工资、产出缺口等指标估算，估算偏差会影响政策节奏。"}, {"word": "名义中性利率", "gloss": "使经济既不过热也不过冷的理论利率水平，央行据此判断政策利率是否仍具刺激性。", "background": "日本央行测算的名义中性利率区间为1.1%至2.5%，该利率无法直接观测，政策制定者难以精确判断加息终点。", "extend": "2%的终端利率预期落在中性利率区间内，意味着市场认为日本央行还有加息空间，但终点存在不确定性。"}, {"word": "核心通胀率", "gloss": "剔除能源和食品价格后的通胀指标，反映物价的中长期趋势，美联储将其作为政策参考。", "background": "美国核心CPI目前胶着在3%左右，距离美联储2%目标进展有限，是联储维持紧缩的主要理由。", "extend": "核心通胀不回落意味着美联储难以转向降息，抵押贷款利率和信用卡利率将维持高位。"}, {"word": "金融环境", "gloss": "衡量市场融资条件松紧的综合性指标，包括利率、汇率、股价和信贷利差等。", "background": "美联储通过加息和前瞻指引收紧金融环境，进而影响企业投资和居民消费，沃勒认为预期管理可提前实现收紧效果。", "extend": "若市场提前定价加息，金融环境会先行收紧，美联储可能因此减少实际加息次数。"}, {"word": "前瞻指引", "gloss": "央行通过公开表态向市场传递未来政策路径的信号，引导市场预期以实现政策目标。", "background": "美联储在利率接近零时大量使用前瞻指引，2022年后转向数据依赖，但沃勒仍强调信号释放对金融环境的即时影响。", "extend": "前瞻指引的有效性取决于央行信誉，若市场不相信，预期管理就难以替代实际加息。"}, {"word": "点阵图", "gloss": "美联储每位理事和地区联储行长对联邦基金利率未来几年合适水平的匿名预测汇总图，每点代表一人预测。", "background": "点阵图每季度随经济预测摘要发布一次，反映决策者对利率路径的集体判断，但无约束力。市场常将其视为政策信号，但点阵图与实际决策常存差异。", "extend": "点阵图有匿名性，无法直接对应到具体官员，但通过对比可推测立场变化。其预测中值常被用作市场沟通工具，但过度依赖可能引发预期波动。"}, {"word": "基点", "gloss": "利率变动的最小单位，1个基点等于0.01个百分点，25个基点即0.25%。", "background": "美联储调整利率通常以25个基点为步长，大幅变动时可能用50或75个基点。基点概念广泛用于债券收益率、贷款利率等金融指标。", "extend": "基点也用于衡量信用利差、费率等，如管理费0.5%即50个基点。在复利计算中，基点变动对长期收益影响显著。"}, {"word": "以租代售", "gloss": "英伟达不再把计算系统所有权卖给云服务商，而是保留所有权、按使用周期收取租金的销售模式。", "background": "英伟达此前以直接销售GPU服务器为主，新方案覆盖区域云服务商，大型云服务商约52%的收入不受影响，约41%来自AI专用数据中心的收入可能受影响。", "extend": "租赁模式降低云厂商前期资金压力，但英伟达保留所有权和检查权，限制云厂商转租套利，收入确认周期拉长。"}, {"word": "Fleet Intelligence", "gloss": "英伟达用于持续核验GPU身份和位置的系统，防止芯片被转售或转移到未授权区域。", "background": "该系统结合定期实地检查，确保租赁的GPU在合同约定地点使用，回应美国出口管制对芯片流向的关切。", "extend": "核验系统若发现芯片位置异常，英伟达可终止租赁，云厂商的转租和异地部署空间被压缩。"}, {"word": "Vera Rubin平台", "gloss": "英伟达正在量产的最新一代GPU计算平台，接替此前的Blackwell架构，用于AI训练和推理。", "background": "Vera Rubin是英伟达2026年主力产品，采用新一代制程和内存，以租代售方案首先覆盖该平台。", "extend": "新平台以租赁方式交付，云厂商无法通过转售旧卡回收资金，设备更新成本结构发生变化。"}, {"word": "新云", "gloss": "区别于亚马逊、微软等大型云服务商的新型算力租赁公司，主要提供GPU集群服务。", "background": "博通明确只在新云需求来自五大核心芯片客户时才合作，避免重复统计需求，CoreWeave、Nebius、IREN等面临订单来源审查。", "extend": "新云若无法证明终端客户需求，芯片供应和融资都会受阻，行业整合可能加速。"}, {"word": "每股收益", "gloss": "每股收益是公司净利润除以总股本，衡量普通股股东每股能分到的利润。", "background": "每股收益是上市公司财报的核心指标之一，常用于计算市盈率。分析师预测时通常会给出调整后每股收益，剔除一次性项目。", "extend": "每股收益下降可能影响股价，因为投资者用市盈率估值时，分母变小会压低估值。但需区分基本每股收益和稀释每股收益。"}, {"word": "订单", "gloss": "订单是客户向供应商发出的采购承诺，通常约定产品、数量、价格和交付时间。", "background": "在硬件行业，订单是营收的先行指标。戴尔等服务器厂商的订单积压（backlog）反映未来收入潜力，大客户订单变动会显著影响预期。", "extend": "订单可能被取消或推迟，因此不等于最终收入。分析师会关注订单转化率和客户集中度风险。"}, {"word": "金融开放枢纽门户", "gloss": "上海作为境外金融机构和资金进入中国市场的第一站，承担开放政策先行先试的功能。", "background": "上海自贸试验区2013年起试点负面清单、自由贸易账户等开放措施，金融开放枢纽门户是这些试点的升级定位。", "extend": "门户功能强化意味着更多外资金融机构可在上海设立控股或独资机构，跨境资金流动便利度提高。"}, {"word": "国际规则标准", "gloss": "国际金融市场上通行的监管、会计、披露和交易规则，如巴塞尔协议、国际财务报告准则等。", "background": "规划提出金融营商环境与国际规则标准加快相融相通，涉及会计审计、信用评级、绿色金融分类等领域的对接。", "extend": "规则对接可降低境外机构合规成本，但也会对境内金融机构的治理和信息披露提出更高要求。"}, {"word": "人民币资产全球配置中心", "gloss": "指境外投资者可集中买卖、持有人民币计价金融资产（股票、债券等）的市场枢纽。", "background": "人民币国际化推进多年，境外主体持有人民币后需要投资渠道。上海集聚了股票、债券、外汇等市场，规划提出到2030年基本建成这一中心，意在让全球资金更便利地配置人民币资产。", "extend": "类似概念有资产管理中心、跨境投融资中心。全球主要货币如美元、欧元均有对应的资产配置枢纽，如纽约、伦敦。"}, {"word": "风险管理中心", "gloss": "指集中提供汇率、利率等金融风险对冲工具和服务的市场区域。", "background": "随着人民币汇率弹性增加，企业管理外汇风险的需求上升。上海已推出人民币外汇衍生品等工具，规划将风险管理中心列为建设目标，以匹配国际金融中心功能。", "extend": "常见的风险管理工具包括远期、掉期、期权等衍生品。全球主要金融中心如新加坡、香港也注重发展风险管理业务。"}, {"word": "金融高水平开放", "gloss": "指在金融领域放宽外资准入、扩大跨境资金流动等开放措施。", "background": "近年来中国推出多项金融开放政策，如取消外资股比限制、扩大沪深港通额度。上海自贸区及临港新片区先行先试，规划强调稳步扩大高水平开放，以提升国际金融中心竞争力。", "extend": "金融开放涉及资本项目可兑换、跨境支付结算等。国际上常用“金融开放度”指标衡量，但具体标准各异。"}, {"word": "昇腾", "gloss": "华为自研的AI芯片产品线，用于训练和运行人工智能模型。", "background": "昇腾系列从2018年发布，包含训练和推理芯片，配套CANN软件栈。受美国出口管制影响，华为无法获得台积电先进制程代工，昇腾主要依靠国内制造产能。", "extend": "昇腾发货量是观察中国AI算力自给程度的关键指标，其产能直接决定国内大模型公司的训练规模。"}, {"word": "轮值董事长", "gloss": "华为特有的治理安排，由几位高管轮流担任董事长，每人任期6个月。", "background": "华为从2018年起实行轮值董事长制度，轮值期间是公司最高领袖，负责主持董事会和常务董事会。徐直军是三位轮值董事长之一。", "extend": "轮值董事长的公开讲话往往代表华为对下一阶段的战略判断，是解读华为业务重心的窗口。"}, {"word": "AIDC", "gloss": "人工智能数据中心，专门为AI训练和推理设计的高功率计算设施。", "background": "传统数据中心单机柜功率约5-10千瓦，AIDC因GPU集群密集，单机柜功率可达数十至上百千瓦，对供电和散热提出更高要求。", "extend": "AIDC建设带动供配电、液冷等配套产业，华为数字能源业务正切入这一环节。"}, {"word": "800V直流供电", "gloss": "数据中心采用800伏直流电直接供电的方案，减少转换环节损耗。", "background": "传统数据中心多用交流供电，经过多次交直流转换损耗较大。800V直流方案在AI高功率密度场景下可提升效率、降低铜材用量。", "extend": "供电方案的选择会影响数据中心建设成本和能耗指标，是算力基础设施竞争的一个技术分支。"}, {"word": "鸿蒙终端", "gloss": "搭载华为鸿蒙操作系统的设备，包括手机、平板、车机等。", "background": "鸿蒙系统2019年发布，2024年推出不再兼容安卓应用的“纯血鸿蒙”。华为称鸿蒙生态设备已超10亿台。", "extend": "鸿蒙终端规模决定华为应用生态的吸引力，也影响开发者的适配意愿。"}, {"word": "供应伙伴大会", "gloss": "华为面向核心供应商召开的年度会议，用于对齐战略和产能规划。", "background": "华为每年举办全球核心供应伙伴大会，向供应商通报经营情况和采购计划，是供应链管理的重要场合。", "extend": "会上释放的采购信号会影响上游元器件厂商的排产安排。"}, {"word": "闭门听证", "gloss": "不向公众开放的国会听证会，通常涉及机密信息。", "background": "美国国会听证分公开和闭门两种。闭门听证用于讨论涉密内容，议员和工作人员需有安全许可。会后议员可对外发表评论。", "extend": "闭门听证意味着外界只能通过议员表态判断情况，信息不对称会放大市场波动。"}, {"word": "防走私方案", "gloss": "英伟达提出的防止芯片被非法转运的追踪和管控措施。", "background": "英伟达此前表示将保留对AI系统的所有权并追踪芯片位置，以回应议员对其芯片流入受管制地区的质疑。", "extend": "方案能否被议员接受，决定英伟达能否避免更严格的立法约束。"}, {"word": "芯片走私", "gloss": "违反出口管制或海关法规，将芯片非法运输到受限制国家或地区的行为。", "background": "美国对华芯片出口管制自2022年起不断收紧，涉及先进制程芯片及制造设备。部分企业被指通过第三国转口等方式规避管制，美国国会与商务部正加强调查。", "extend": "走私手段包括伪报品名、经第三地转口、利用空壳公司采购等。美国商务部工业与安全局（BIA）负责出口执法，可处以民事罚款或刑事起诉。"}, {"word": "Megaspeed", "gloss": "英伟达在东南亚的主要客户之一，因芯片流向问题正被美国议员审查。", "background": "Megaspeed是一家注册在新加坡的数据中心运营商，被指采购英伟达芯片后可能转售至中国。英伟达称其遵守出口管制，但议员认为该案例暴露管制漏洞。", "extend": "美国出口管制采用“知悉”标准，若企业知晓芯片可能被转售至受限实体，需申请许可。Megaspeed案正成为检验管制执行力的试金石。"}, {"word": "出口管制", "gloss": "一国政府限制或禁止特定商品、技术出口到特定国家或实体的行政措施。", "background": "美国出口管制体系以《出口管制条例》（EAR）为核心，由商务部工业与安全局（BIA）执行。近年来对华半导体出口管制多次升级，涉及芯片、设备及技术。", "extend": "出口管制常通过实体清单、许可证要求等方式实施。违反者可能面临刑事处罚。企业需进行尽职调查，确保交易不违反管制规定。"}, {"word": "CCC认证", "gloss": "中国强制性产品认证，列入目录的产品须经认证并标注标志才能出厂销售。", "background": "CCC认证依据《认证认可条例》实施。2023年市场监管总局将锂离子电池和移动电源纳入CCC管理，2024年8月1日起未获认证的移动电源不得出厂销售。", "extend": "2024年8月前购买的充电宝可能没有CCC标识，新规实施后这部分产品将不能带上境内航班。"}, {"word": "额定能量", "gloss": "充电宝电池储存的能量，单位瓦时（Wh），决定能否带上飞机。", "background": "民航规定以额定能量而非容量（mAh）为判断标准，因为不同电压下容量不能直接比较。100Wh约相当于27000mAh（3.7V）。", "extend": "旅客需查看充电宝上标注的Wh数值，未标明额定能量的充电宝现行规定已禁止携带。"}, {"word": "召回", "gloss": "生产者对存在缺陷的产品采取收回、修理、更换等措施。", "background": "中国对缺陷产品实行召回制度，市场监管总局负责监督。充电宝召回信息会在总局网站公布。", "extend": "被召回型号批次的充电宝即使有CCC标识也不能带上飞机，旅客需核对召回公告。"}, {"word": "境内始发的国际航班", "gloss": "从中国境内机场起飞、目的地为境外国家或地区的航班。", "background": "此类航班同时受中国民航规章和目的地国规定约束。新规拟将CCC要求扩展到这类航班，此前旧规未明确。", "extend": "这意味着从国内飞往国外的旅客也须遵守CCC标识要求，影响出境旅客的行李准备。"}, {"word": "征求意见稿", "gloss": "法规或规章在正式通过前，由制定机关公布草案、向社会公开收集意见的文本。", "background": "中国民航局12月11日发布的《关于旅客携带充电宝乘机的规定（征求意见稿）》即属此类。公开征求意见是行政立法的必经程序，期限一般不少于30日，意见汇总后可能修改再发布正式稿。", "extend": "征求意见稿不具备法律效力，但反映监管方向。公众可通过民航局官网或信函提交意见，意见是否采纳及理由通常在正式稿说明中反馈。"}, {"word": "强制性产品认证", "gloss": "国家为保护安全、健康、环境等，规定某些产品必须经指定机构认证并加贴标志才能出厂、销售、进口的准入制度。", "background": "中国强制性产品认证即CCC认证，由市场监管总局主管。充电宝自2023年8月起被纳入CCC目录，2024年8月1日起未获认证不得出厂销售。民航新规将乘机要求与这一准入制度衔接。", "extend": "强制性认证与自愿性认证不同，前者是法定门槛。认证证书可被暂停或撤销，撤销后产品不得继续流通。民航局新规明确禁止携带认证证书全被撤销品牌的充电宝乘机。"}, {"word": "支付处理商", "gloss": "为商户处理银行卡和在线支付交易的公司，介于商户和银行之间。", "background": "支付处理商负责交易授权、清算和结算，掌握大量交易数据。航空公司常将支付环节外包给此类公司以降低成本。", "extend": "第三方支付处理商成为数据泄露的薄弱环节，航司虽自身系统未破，仍需承担通知和补救责任。"}, {"word": "数据保护监管机构", "gloss": "负责监督个人信息保护法规执行的政府机构。", "background": "欧盟《通用数据保护条例》（GDPR）要求数据泄露72小时内向监管机构报告。爱尔兰数据保护委员会是瑞安航空的主要监管机构。", "extend": "若认定违规，监管机构可处以最高全球营收4%的罚款，航司和支付商的责任划分将影响处罚对象。"}, {"word": "预订编号", "gloss": "航空公司为每笔预订生成的唯一代码，用于查询和管理行程。", "background": "预订编号（PNR记录）包含旅客姓名、联系方式、行程等信息。泄露后可能被用于诈骗或未经授权修改预订。", "extend": "瑞安航空称已采取措施防止他人未经授权修改预订，旅客需警惕以预订信息为幌子的诈骗。"}, {"word": "维兹航空", "gloss": "匈牙利低成本航空公司，主要运营中东欧航线。", "background": "维兹航空成立于2003年，是中东欧最大的低成本航司，在伦敦证券交易所上市。", "extend": "其客户账户遭访问说明攻击面不限于支付环节，航司自有账户系统同样存在风险。"}, {"word": "Amadeus", "gloss": "全球主要的航空预订系统供应商，为航司提供票务和分销软件。", "background": "Amadeus总部位于西班牙，其系统被全球多家航司使用。10月曾披露数据泄露，波及国泰航空、日本航空等。", "extend": "航空业数据泄露连续发生，说明分销和支付环节的第三方供应商是系统性风险点。"}, {"word": "收益法", "gloss": "资产评估方法，按未来预期收益折现计算企业价值。", "background": "资产评估常用收益法、资产基础法、市场法。收益法依赖对未来现金流的预测，对轻资产公司估值往往高于资产基础法。", "extend": "本次收益法评估值是资产基础法的4.06倍，高溢价依赖业绩承诺兑现，否则商誉减值风险上升。"}, {"word": "业绩承诺", "gloss": "并购交易中标的原股东对未来几年净利润作出的保证，未达标需补偿。", "background": "业绩承诺是A股并购重组的常见安排，补偿方式包括股权补偿和现金补偿。本案设4年承诺期和股权质押担保。", "extend": "创凯智能下半年须完成上半年2.29倍的净利润，承诺压力较大，补偿条款能否执行取决于质押股权价值。"}, {"word": "增值率", "gloss": "评估值或作价较账面净资产高出的比例。", "background": "增值率=（作价-净资产）/净资产。高增值率常见于轻资产的技术型公司，但也是商誉减值的来源。", "extend": "1866%的增值率意味着若业绩不达预期，宝利国际可能计提大额商誉减值，影响利润。"}, {"word": "应收账款", "gloss": "企业因销售商品或服务而尚未收回的款项。", "background": "应收账款余额和周转率反映客户回款情况。创凯智能6月末应收款项5261.91万元，高于同期净资产。", "extend": "应收账款高于净资产且经营现金流为负，说明标的回款压力大，可能影响业绩承诺的现金基础。"}, {"word": "受让股权", "gloss": "受让股权指一方从原股东手中买下其持有的公司股份，买方称受让方，卖方称转让方。", "background": "本案中宝利国际从张海军、无锡创必晟两方分别受让39.6667%和11.3333%股权，合计51%，作价2.142亿元。股权转让需办理工商变更登记，转让方还需就所得缴纳相应税费。", "extend": "受让与增资是两种不同路径：受让的钱进原股东口袋，增资的钱进公司账户。并购中常两者搭配，既让老股东套现，又给标的公司补充资金。"}, {"word": "认购新增注册资本", "gloss": "公司增发新的注册资本份额，由投资方出资买下，出资款计入公司而非给原股东。", "background": "宝利国际另以1亿元认购创凯智能新增注册资本238.0952万元，其余部分计入资本公积。完成后创凯智能注册资本由1000万元增至1238.0952万元，原股东持股比例被相应稀释。", "extend": "认购价格高于每元注册资本面额的部分称溢价，计入资本公积，不构成注册资本。增资会稀释原股东比例，故常与受让股权同步设计以锁定控制权。"}, {"word": "评估基准日", "gloss": "确定标的资产价值所对应的截止日期，标的的资产负债状况以该日为准进行清查和评估。", "background": "本案评估基准日为2026年6月30日，评估机构以该日财务数据为基础，用收益法得出创凯智能100%股权评估值4.501亿元，双方在此基础上协商作价4.2亿元。", "extend": "基准日与交割日之间往往相隔数月，期间标的经营成果归属需在协议中约定，常见做法是过渡期损益由原股东或新股东承担，直接影响实际成交价。"}, {"word": "账面净资产", "gloss": "公司总资产减去总负债后的余额，按会计账面价值计算，反映股东权益的账面金额。", "background": "创凯智能账面净资产为2136.10万元，而协商作价4.2亿元，增值约1866%。这一差距主要来自收益法对标的未来盈利能力的定价，而非现有资产的账面价值。", "extend": "账面净资产是资产评估的对照起点，增值率高低取决于标的的盈利能力与行业属性。轻资产的技术型公司增值率通常远高于重资产企业。"}, {"word": "光模块封装设备", "gloss": "用于把光芯片、电芯片、光纤等组装成光模块的专用生产设备，属光通信产业链上游装备。", "background": "创凯智能主营该类设备，宝利国际原以沥青业务为主，此次收购意味着跨界进入光通信设备制造。光模块是数据中心与电信网络中进行光电信号转换的核心器件。", "extend": "光模块封装涉及贴片、耦合、焊接、测试等环节，精度要求高。随着数据中心算力需求增长，封装设备的国产化程度和交付能力成为产业链关注点。"}, {"word": "净利润", "gloss": "公司在一定期间内扣除成本、费用和税金后的最终盈利，是衡量盈利能力的核心会计指标。", "background": "业绩承诺约定创凯智能2026年至2029年净利润分别不低于2500万元、3500万元、4500万元和5800万元，累计不低于1.63亿元。其2026年上半年净利润为758.87万元，下半年须完成1741.13万元。", "extend": "净利润受会计政策、非经常性损益影响，并购中常约定以扣除非经常性损益后的净利润作为考核口径，以避免标的通过一次性收益凑数达标。"}, {"word": "许可证", "gloss": "政府签发的允许从事特定出口活动的官方文件。", "background": "美国商务部对华AI芯片出口实行许可制，英伟达需逐笔申请，审批周期和结果不确定。", "extend": "许可制下，英伟达对华销售规模受限，转向其他市场并加强合规是必然选择。"}, {"word": "中间商", "gloss": "在芯片流通中，从英伟达采购后再转售给其他企业的分销商或代理商。", "background": "英伟达此前通过授权分销商向全球客户销售AI系统，中间商可批量采购再分销，但也增加了芯片被转运至受限地区的风险。", "extend": "直接销售模式可让英伟达追踪最终用户，但会改变现有渠道利益格局，部分电脑制造商需重新建立采购路径。"}, {"word": "最终用户", "gloss": "实际使用AI芯片进行生产或研发的企业或机构，而非转售芯片的中间环节。", "background": "美国出口管制要求企业了解客户最终用途，英伟达改为直供后需核实每个客户的真实使用场景，以降低转运风险。", "extend": "最终用户审查是出口合规的关键环节，企业需收集客户声明和用途证明，违规可能面临罚款或出口特权被取消。"}, {"word": "合规", "gloss": "企业遵守法律法规和监管要求的行为，此处特指遵守美国出口管制规定。", "background": "美国商务部工业与安全局对AI芯片出口有严格许可要求，英伟达需确保销售不违反规定，否则可能被处罚。", "extend": "合规成本包括法律审查、客户筛查和物流监控，企业常设专门合规团队，违规最高可被列入实体清单。"}, {"word": "H20", "gloss": "英伟达为中国市场特供的AI芯片型号，性能经过调整以符合美国出口管制标准。", "background": "美国多次收紧对华芯片出口限制后，英伟达推出H20等降规版芯片，但仍需申请许可证才能对华销售。", "extend": "H20基于Hopper架构，算力低于旗舰型号，但仍是AI训练的重要硬件，其销售受许可证审批进度影响。"}, {"word": "预印本", "gloss": "未经同行评审、提前公开在网上的学术论文草稿。", "background": "OpenAI于12月4日发布177页预印本，宣称反证四维光滑庞加莱猜想，尚未经期刊同行评审。", "extend": "预印本传播快但未经审核，结论需谨慎对待，后续评审结果将决定其可信度。"}, {"word": "形式化证明", "gloss": "用计算机可验证的逻辑语言写出的数学证明，每一步都可由机器检查。", "background": "Lean等证明助手要求证明过程严格形式化，OpenAI团队曾推动用AI生成此类证明。", "extend": "形式化证明可减少人为错误，但编写耗时，AI辅助可加速这一过程。"}, {"word": "强化学习", "gloss": "通过试错和奖励信号训练模型做出正确决策的机器学习方法。", "background": "OpenAI用强化学习训练模型解数学题，2025年7月其模型在IMO测试中获35/42分。", "extend": "强化学习依赖大量算力和精心设计的奖励，数学团队解散可能影响该方向投入。"}, {"word": "IMO", "gloss": "国际数学奥林匹克竞赛，全球中学生最高水平的数学竞赛。", "background": "2025年7月，OpenAI用通用强化学习模型在该竞赛测试中达到金牌水平，得35/42分。", "extend": "IMO成绩常被用作衡量AI数学推理能力的基准，但与实际科研能力仍有差距。"}, {"word": "庞加莱猜想", "gloss": "拓扑学中关于三维空间形状的著名猜想，已被证明。", "background": "庞加莱猜想是克雷数学研究所悬赏的千禧年难题之一，2003年被佩雷尔曼证明。四维光滑版本是另一问题。", "extend": "OpenAI宣称反证四维光滑庞加莱猜想，若成立将是拓扑学重大进展，但需同行评审确认。"}, {"word": "Lean", "gloss": "一种交互式定理证明器，用于形式化数学证明和程序验证。", "background": "Lean由微软研究院开发，数学家可用它编写机器可验证的证明，黎曼猜想的形式化即用此工具。", "extend": "Lean降低了形式化证明的门槛，AI生成Lean代码成为数学研究的新方向。"}, {"word": "密码学", "gloss": "研究信息加密、解密和认证的数学学科，是网络安全的基础。", "background": "现代密码学依赖数学难题（如大数分解、离散对数）保障安全，AI被用于寻找这些难题的弱点。", "extend": "AI若能在密码分析上取得突破，可能影响现有加密标准的安全性评估，但主流标准尚未被攻破。"}, {"word": "密钥恢复", "gloss": "在不知道密钥的情况下，通过分析算法或密文推算出密钥的过程。", "background": "密钥恢复是密码分析的常见目标，ARADI算法此前学界实用级研究最高推进至第5轮，MIM推进至第8轮。", "extend": "轮数越高越接近完整算法，但16轮全部攻破仍需更多研究，目前不影响实际使用。"}, {"word": "ARADI", "gloss": "美国国家安全局2024年发布的低延迟内存加密算法，共16轮。", "background": "ARADI用于内存加密，学界此前对其实用级密钥恢复研究最高到第5轮，MIM推进至第8轮。", "extend": "该算法尚未大规模部署，研究进展更多是学术意义，但显示AI在密码分析上的潜力。"}, {"word": "TII McEliece", "gloss": "基于McEliece密码体制的国际公开挑战赛，考验对纠错码密码的攻击能力。", "background": "McEliece是后量子密码候选方案之一，TII挑战赛提供具体参数供研究者尝试破解。", "extend": "MIM解决94个实例，其中55个此前无公开解，可能推动后量子密码参数调整。"}, {"word": "AES", "gloss": "高级加密标准，全球广泛使用的对称加密算法。", "background": "AES由美国标准与技术研究院发布，用于保护政府和商业数据，目前未被有效攻破。", "extend": "MiniMax明确称研究不影响AES等主流标准，用户日常加密通信暂不受威胁。"}, {"word": "SHA-256", "gloss": "一种密码散列函数，用于数据完整性校验和数字签名。", "background": "SHA-256是SHA-2家族成员，广泛用于区块链、TLS证书等，目前无实用攻击。", "extend": "MiniMax称研究不影响SHA-256，用户无需担心日常哈希校验被破解。"}, {"word": "后量子数字签名", "gloss": "能抵抗量子计算机攻击的数字签名方案，正在标准化过程中。", "background": "HAWK是后量子签名候选方案之一，Anthropic曾研究其数学难题，MiniMax进一步优化求解。", "extend": "后量子密码迁移是长期趋势，AI加速分析可能影响候选方案的选择和参数设定。"}, {"word": "API密钥", "gloss": "调用大模型接口时用于身份验证的一串字符，相当于账号密码。", "background": "开发者通过API密钥调用大模型服务，密钥泄露或转卖可能导致滥用和费用损失。", "extend": "闲鱼禁售API密钥，减少非法转卖和盗用，但个人开发者获取境外模型服务的渠道收窄。"}, {"word": "越狱", "gloss": "通过特殊提示词绕过AI模型的安全限制，使其输出被禁止的内容。", "background": "越狱教程和工具在二手平台流通，可能被用于生成违法信息或恶意内容。", "extend": "闲鱼禁售越狱相关商品，压缩了此类工具的传播渠道，但技术本身仍可通过其他途径获取。"}, {"word": "深度伪造", "gloss": "用AI生成逼真的虚假音视频，冒充真实人物。", "background": "深度伪造工具可被用于诈骗、诽谤，中国已出台规定要求AI生成内容添加标识。", "extend": "禁售深度伪造工具减少滥用风险，但个人仍可从境外获取，监管需持续跟进。"}, {"word": "生成式人工智能服务管理暂行办法", "gloss": "中国2023年施行的法规，要求生成式AI服务提供者履行内容安全、标识等义务。", "background": "该办法由国家网信办等七部门发布，是中国AI监管的基础性规章，闲鱼公告据此制定。", "extend": "平台依据该办法清理违规商品，显示监管压力正从服务提供者向交易渠道延伸。"}, {"word": "Token", "gloss": "大模型处理文本的基本单位，可理解为字或词的片段，API调用通常按Token数量计费。", "background": "大模型将输入文本切分为Token后计算，输出也以Token计量。不同模型对Token的切分方式不同，计费标准各异。闲鱼治理的Token商品指代充或转售Token额度的服务。", "extend": "Token数量直接影响API调用成本，例如GPT-4按每千Token收费。转售Token可能涉及账号共享或盗用，平台因此将其列为治理对象。"}, {"word": "中转服务", "gloss": "指通过第三方服务器转发API请求的服务，用户经此访问境外大模型，可绕过地域限制。", "background": "部分开发者或商家搭建中转服务器，将用户请求转发至境外大模型API，并收取费用。此类服务可能违反平台规则或相关法规，闲鱼公告明确将其列为治理对象。", "extend": "中转服务常隐藏数据泄露风险，且可能被用于非法内容生成。治理此类服务有助于切断违规AI服务的交易链条。"}, {"word": "流式转录", "gloss": "音频边输入边转文字，不需要等整段录音结束。", "background": "Live 1针对实时语音优化，支持电话音质和背景噪声，用于客服和实时字幕。", "extend": "流式转录延迟低，适合直播和会议场景，但准确率可能略低于离线批处理。"}, {"word": "词级时间戳", "gloss": "标注每个词在音频中出现和结束的具体时间点。", "background": "Transcribe 1可输出词级时间戳，方便字幕对齐和合规审查。", "extend": "时间戳精度影响字幕同步和搜索定位，对视频创作者和审查机构都有用。"}, {"word": "说话人区分", "gloss": "在转录文本中标记不同说话人，区分谁说了什么。", "background": "Transcribe 1最多分离8个说话人，但仅限15分钟以内录音，上一代支持30分钟。", "extend": "该限制影响长会议记录，用户需分段处理或等待后续更新。"}, {"word": "AlphaFold Kinome", "gloss": "DeepMind开发的蛋白质模型，预测激酶组相关蛋白质结构和信号网络。", "background": "AlphaFold此前预测蛋白质结构，Kinome版本进一步绘制细胞信号传导网络。", "extend": "公开1.5亿条预测数据，非商业科研可免费使用，加速药物靶点发现。"}, {"word": "Voice Arena", "gloss": "语音模型公开评测榜单，比较不同模型的转录准确率和速度。", "background": "Live 1在Voice Arena流式榜排名第1，错词率和实体准确率双料第一。", "extend": "榜单排名影响开发者选型，但实际场景表现仍需自行测试。"}, {"word": "错词率", "gloss": "转录文本中错误词数占总词数的比例，衡量语音识别准确度。", "background": "Transcribe 1错词率压到2.2%，优于Whisper和Deepgram等竞品。", "extend": "错词率越低，转录后人工校对成本越小，对会议记录和字幕制作影响直接。"}, {"word": "临时限制令", "gloss": "法院在诉讼初期发出的短期命令，要求一方暂时停止某项行为，通常有效期很短，可延长。", "background": "美国民事诉讼中的一种紧急救济措施，原告需证明若不立即制止将造成不可弥补的损害。法院可依申请单方发出，随后举行听证决定是否转为初步禁令。", "extend": "在此案中，CoBank通过临时限制令阻止了Cable One的交易，但法院最终认为证据不足。这类命令常用于并购、合同纠纷中争取时间。"}, {"word": "不可弥补的损害", "gloss": "法律术语，指无法用金钱赔偿弥补的损害，是法院发出禁令的关键条件。", "background": "美国联邦民事诉讼规则第65条要求申请禁令一方证明若不制止将遭受不可弥补的损害。CoBank需证明交易完成会导致贷款无法收回，但法官认为其证据不足。", "extend": "这一标准在并购诉讼中常见，债权人常以此阻止高杠杆交易。本案裁决强化了申请方需提供具体证据的要求。"}, {"word": "介入案件动议", "gloss": "诉讼外第三方请求加入正在进行的诉讼，以保护自身利益的程序。", "background": "美国联邦民事诉讼规则第24条规定，与案件结果有直接利害关系者可申请介入。Mega Broadband和GTCR作为交易标的方，申请介入但被法官驳回，理由是其迟延。", "extend": "介入被拒意味着它们无法在案件中直接抗辩，可能影响其在交易中的话语权。后续若交易受阻，它们需另寻法律途径。"}, {"word": "私募股权", "gloss": "以非公开方式募集资金，投资于未上市企业股权的基金。", "background": "GTCR是一家美国私募股权公司，它创立了Mega Broadband并持有股份。Cable One收购的正是GTCR等持有的55%股权。", "extend": "私募股权常通过杠杆收购控制企业，再寻求退出。此交易若完成，GTCR将实现退出，而Cable One则需承担更多债务。"}, {"word": "资不抵债", "gloss": "指个人或企业的全部资产不足以清偿全部债务，即净资产为负数的财务状态。", "background": "在破产法语境下，资不抵债是法院判断企业是否具备破产原因的标准之一。中国《企业破产法》规定，企业法人不能清偿到期债务，并且资产不足以清偿全部债务或者明显缺乏清偿能力的，可依法进行重整或破产清算。", "extend": "资不抵债与“不能清偿到期债务”常同时出现，但前者侧重资产与负债的对比，后者侧重现金流。美国破产法下，资不抵债也是破产申请的重要条件，但各州对具体认定标准有差异。"}, {"word": "融资安排", "gloss": "指企业为完成收购、项目建设等目的，对资金来源、结构、时间节点等作出的整体规划。", "background": "在并购交易中，融资安排通常包括自有资金、银行贷款、发行债券等方式。交易双方会在收购协议中约定融资条件，若融资受阻，可能触发交易终止或重新谈判。本案中Cable One主张限制令打乱了其融资安排。", "extend": "融资安排需考虑利率、期限、担保方式等因素。若融资安排被打乱，企业可能面临资金成本上升、交易延迟甚至违约风险。法院在审理临时限制令时，会权衡融资安排受阻是否构成不可弥补的损害。"}, {"word": "第11章破产保护", "gloss": "美国破产法第11章，允许企业在法院保护下继续运营并重组债务，而非直接清算。", "background": "企业申请第11章后，可暂停债权人追债，与债权人协商重组计划。常见于负债过高但仍有经营价值的企业。Optimum若申请，将在破产法院监督下进行债务重组。", "extend": "第11章程序可能持续数月甚至数年，期间企业可维持服务。对用户而言，短期服务不受影响，但长期网络投资可能受限。"}, {"word": "优先股", "gloss": "一种股权，持有者优先于普通股获得股息，但通常无投票权。", "background": "公司发行优先股融资，需定期支付固定股息。重组方案中“以溢价回购优先股”意味着公司将以高于面值的价格买回这些股份，以削减债务负担。", "extend": "优先股回购需大量现金，可能进一步消耗公司流动性。若回购完成，普通股股东权益可能被稀释。"}, {"word": "宽限期", "gloss": "合同约定的延迟履行期限，在此期限内补足款项可不构成违约。", "background": "债券或贷款合同通常规定，利息支付到期后有一定宽限期（如30天）。Optimum跳过两笔利息支付，若在宽限期内未付，将触发违约。", "extend": "宽限期是债权人给债务人的缓冲，但若多次使用，可能引发评级下调和债权人加速追偿。"}, {"word": "杠杆率", "gloss": "企业债务与收益的比率，衡量负债水平。", "background": "重组方案拟将债务降至2027年预期收益的2.75至3倍，即杠杆率降至该区间。当前Optimum债务超260亿美元，杠杆率远高于此。", "extend": "杠杆率下降可降低财务风险，但需通过债务减记或增资实现。若重组成功，Optimum的融资成本可能降低。"}, {"word": "特别委员会", "gloss": "在债务重组中，由持有大量债券的债权人组成的临时团体，代表其成员与公司谈判。", "background": "当公司面临债务危机时，债权人往往分散，难以统一行动。持有较多债务的机构会组成特别委员会，集中谈判力量，争取更有利的重组条件。该委员会通常聘请法律和财务顾问。", "extend": "特别委员会在破产重组中常见，其成员通常持有大量债务，对重组方案有较大影响力。委员会达成的协议往往需要多数债权人投票通过。"}, {"word": "违约", "gloss": "指债务人未能按合同约定支付利息或本金，构成法律上的违约事件。", "background": "在债券或贷款合同中，通常规定如果发行人未能在到期日支付利息，且超过宽限期仍未支付，即构成违约。违约可能触发交叉违约条款，导致其他债务也加速到期。", "extend": "违约可能导致债权人要求立即偿还全部债务，或申请强制破产。公司常与债权人协商豁免或重组，以避免正式违约。"}, {"word": "超大规模云厂商", "gloss": "指全球少数几家运营大规模数据中心的云计算公司，如亚马逊、微软、谷歌等。", "background": "这些公司对网络带宽需求巨大，是光通信设备的主要买家。AI训练和推理的爆发进一步推高其数据中心互联需求，导致光设备订单激增。", "extend": "它们的采购决策直接影响Ciena等设备商的营收。若云厂商资本开支放缓，设备商订单可能波动。"}, {"word": "订单积压", "gloss": "已签订但尚未交付的订单金额，反映未来收入潜力。", "background": "Ciena积压订单约110亿美元，意味着大量需求等待交付。积压过高可能因供应不足导致交付延迟，影响客户关系和收入确认。", "extend": "积压订单是双刃剑：既显示需求强劲，也暴露供应链风险。若积压持续，客户可能转向竞争对手。"}, {"word": "泵浦激光器", "gloss": "光放大器中的关键组件，为信号放大提供能量。", "background": "在长距离光传输中，泵浦激光器用于掺铒光纤放大器，补偿信号衰减。其供应短缺直接影响光网络设备的交付。Ciena正重点解决此类组件供应。", "extend": "泵浦激光器技术门槛高，全球供应商有限。供应瓶颈可能持续数年，制约整个光通信行业扩容。"}, {"word": "增益模块", "gloss": "光放大器中的模块，用于增强光信号功率。", "background": "增益模块与泵浦激光器配合，构成光放大器的核心。Ciena称供应问题主要集中在这些专用光学组件上，导致设备交付延迟。", "extend": "增益模块的短缺可能迫使设备商寻找替代设计，但认证周期长，短期内难以缓解。"}, {"word": "垂直整合", "gloss": "企业将供应链上下游环节纳入自身控制，以降低对外依赖。", "background": "Ciena正尝试通过垂直整合，自行生产部分关键组件，减少对外部供应商的依赖。这需要资本投入和技术积累，但可提升供应稳定性。", "extend": "垂直整合在半导体和光通信领域渐成趋势，但可能增加固定成本。若需求下滑，企业灵活性降低。"}];var SBASE="../";
+/* ===== 历史检索 =====
+ 纯静态站点没有后端，所以把全部历史新闻压成一个 search.json，
+ 打开搜索时下载一次，之后在本机做匹配。一个月也就三百多 KB，走浏览器缓存。 */
+var _idx=null,_loading=false,_st=null;
+function openSearch(){
+  document.getElementById('sbox').classList.add('on');
+  document.body.style.overflow='hidden';
+  var q=document.getElementById('sq');
+  setTimeout(function(){q.focus()},80);
+  loadIdx();
+}
+function closeSearch(){
+  document.getElementById('sbox').classList.remove('on');
+  document.body.style.overflow='';
+  var q=document.getElementById('sq'); q.blur();
+  if(history.replaceState)history.replaceState(null,'',location.pathname);
+}
+function loadIdx(){
+  if(_idx||_loading)return;
+  _loading=true;
+  var box=document.getElementById('sres');
+  box.innerHTML='<div class="sempty">翻找中…</div>';
+  fetch(SBASE+'search.json').then(function(r){return r.json()}).then(function(j){
+    _idx=j;_loading=false;runSearch();
+  }).catch(function(e){
+    _loading=false;
+    box.innerHTML='<div class="sempty">索引没加载出来<br>'
+      +'多半是网络，关掉再打开一次</div>';
+  });
+}
+function escH(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function markAll(text,qs){
+  var out=escH(text);
+  for(var i=0;i<qs.length;i++){
+    if(!qs[i])continue;
+    var eq=escH(qs[i]).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    try{out=out.replace(new RegExp(eq,'gi'),function(m){return '<mark>'+m+'</mark>'});}catch(e){}
+  }
+  return out;
+}
+function runSearch(){
+  var box=document.getElementById('sres');
+  if(!_idx)return;
+  var raw=document.getElementById('sq').value.trim();
+  if(!raw){
+    box.innerHTML='<div class="sempty">从 '+_idx.n+' 条历史新闻里找<br>'
+      +'<span style="opacity:.7">支持多个词，空格隔开（都要命中）</span></div>';
+    return;
+  }
+  var qs=raw.split(/\s+/).filter(Boolean).map(function(s){return s.toLowerCase()});
+  var hits=[];
+  for(var i=0;i<_idx.items.length;i++){
+    var it=_idx.items[i];
+    var title=(it.t||'').toLowerCase();
+    var body=(it.b||'').toLowerCase();
+    var ana=(it.a||'').toLowerCase();
+    var keys=(it.k||[]).join(' ').toLowerCase();
+    var hay=title+'\n'+body+'\n'+ana+'\n'+keys;
+    var all=true,score=0;
+    for(var j=0;j<qs.length;j++){
+      if(hay.indexOf(qs[j])<0){all=false;break;}
+      if(title.indexOf(qs[j])>=0)score+=10;
+      if(keys.indexOf(qs[j])>=0)score+=4;
+      if(body.indexOf(qs[j])>=0)score+=1;
+    }
+    if(!all)continue;
+    var src=body||ana||'';
+    var pos=src.indexOf(qs[0]);
+    var snip=src;
+    if(pos>34)snip='…'+src.slice(pos-28);
+    if(snip.length>92)snip=snip.slice(0,92)+'…';
+    hits.push({it:it,score:score,snip:snip});
+  }
+  hits.sort(function(a,b){
+    if(b.score!==a.score)return b.score-a.score;
+    return a.it.d<b.it.d?1:-1;
+  });
+  if(!hits.length){
+    box.innerHTML='<div class="sempty">没找到「'+escH(raw)+'」<br>'
+      +'换个说法，或者少打一个词试试</div>';
+    return;
+  }
+  var html='<div class="stip">共 '+hits.length+' 条'
+    +(hits.length>60?'，先显示前 60 条':'')+'</div>';
+  hits.slice(0,60).forEach(function(h){
+    var it=h.it;
+    html+='<a class="sr" href="'+SBASE+'d/'+it.d+'.html#n'+it.i+'">'
+      +'<div class="m">'+it.d.replace(/-/g,'.')+' · '+escH(it.s)+'</div>'
+      +'<div class="t">'+markAll(it.t,qs)+'</div>'
+      +(h.snip?'<div class="x">'+markAll(h.snip,qs)+'</div>':'')
+      +'</a>';
+  });
+  box.innerHTML=html;
+}
+(function(){
+  var q=document.getElementById('sq');
+  if(q){
+    q.addEventListener('input',function(){
+      clearTimeout(_st);_st=setTimeout(runSearch,160);
+    });
+    q.addEventListener('keydown',function(e){
+      if(e.key==='Escape')closeSearch();
+    });
+  }
+  /* 从往期页点「搜索」过来时带 #search */
+  if(location.hash==='#search'){openSearch();}
+})();
+var DAY="2026-12-12";var TOTAL=28;
+/* ===== 阅读进度 =====
+ 只记三件事：哪天、读到第几条、一共几条。
+ 下次打开同一天，自动滚回上次的位置；底部浮条点「从头看」回开头。 */
+var RK='kb_read_v1';
+var RS=(function(){try{return JSON.parse(localStorage.getItem(RK)||'{}')}catch(e){return {}}})();
+var _its=[],_rt=null,_maxSeen=1;
+function saveRead(i){
+  if(!i||i<1)return;
+  RS[DAY]={i:i,n:TOTAL,t:Date.now()};
+  try{localStorage.setItem(RK,JSON.stringify(RS))}catch(e){}
+}
+function curIdx(){
+  var best=1;
+  for(var k=0;k<_its.length;k++){
+    var r=_its[k].getBoundingClientRect();
+    if(r.top<=150)best=k+1;else break;
+  }
+  return best;
+}
+function showResume(i){
+  var d=document.getElementById('resume');
+  if(!d)return;
+  d.querySelector('.txt').innerHTML='上次读到第 <b>'+i+'</b> / '+TOTAL+' 条';
+  d.classList.add('on');
+  clearTimeout(window._rtm);
+  window._rtm=setTimeout(function(){d.classList.remove('on')},9000);
+}
+function hideResume(){
+  var d=document.getElementById('resume');
+  if(d)d.classList.remove('on');
+}
+function resumeRead(){
+  if(location.hash)return;            /* 从检索跳过来的，按锚点走，别抢位置 */
+  var rec=RS[DAY];
+  if(!rec||!rec.i||rec.i<2||rec.n!==TOTAL)return;
+  var el=document.getElementById('n'+rec.i);
+  if(!el)return;
+  setTimeout(function(){
+    var y=el.getBoundingClientRect().top+window.pageYOffset-70;
+    window.scrollTo(0,y>0?y:0);
+    showResume(rec.i);
+  },140);
+}
+function goTop(){
+  hideResume();
+  try{document.body.style.overflow='';document.documentElement.style.overflow=''}catch(e){}
+  try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
+  /* 某些 iOS 版本 smooth 不生效，650ms 后兜底硬跳 */
+  setTimeout(function(){
+    if(window.pageYOffset>4)window.scrollTo(0,0);
+    document.documentElement.scrollTop=0;
+    document.body.scrollTop=0;
+  },650);
+}
+function restart(){
+  saveRead(1);_maxSeen=1;goTop();
+}
+(function(){
+  _its=[].slice.call(document.querySelectorAll('.it'));
+  if(!_its.length)return;
+  resumeRead();
+  window.addEventListener('scroll',function(){
+    if(_rt)return;
+    _rt=setTimeout(function(){
+      _rt=null;
+      var i=curIdx();
+      if(i>=_maxSeen){_maxSeen=i;saveRead(i)}
+    },700);
+  },{passive:true});
+  window.addEventListener('pagehide',function(){saveRead(curIdx())});
+})();
+
+function openSheet(i){var t=T[i];if(!t)return;
+ document.getElementById('sw').textContent=t.word||'';
+ document.getElementById('sg').textContent=t.gloss||'';
+ document.getElementById('sb').textContent=t.background||'';
+ document.getElementById('se').textContent=t.extend||'—';
+ document.getElementById('mask').classList.add('on');
+ document.getElementById('sheet').classList.add('on');
+ document.body.style.overflow='hidden';}
+function closeSheet(){
+ document.getElementById('mask').classList.remove('on');
+ document.getElementById('sheet').classList.remove('on');
+ document.body.style.overflow='';}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('.term');
+ if(el){e.preventDefault();var i=+el.getAttribute('data-i');openSheet(i);noteClick(T[i]);}
+});
+window.addEventListener('scroll',function(){
+ var h=document.documentElement;
+ var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+ document.getElementById('bar').style.width=(p*100)+'%';
+ if(p>0.55)markSeen();
+},{passive:true});
+setTimeout(markSeen,90000);
+
+/* ===== 用词偏好学习 =====
+ 只记两件事：这个词出现过几次（v）、读者点开过几次（c）。
+ 全部存在本机，不上传任何第三方。同步到自己的仓库由 syncLearn() 负责。
+ 判定在服务端：v 够多且几乎不点 -> 认为已掌握，以后不再标注；
+                点开率高 -> 认为重要，解释写得更细。 */
+var LK='kb_vocab_v1',S=(function(){try{return JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){return {}}})();
+function saveS(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
+var seenDone=false;
+function markSeen(){
+  if(seenDone)return; seenDone=true;
+  var once={};
+  for(var i=0;i<T.length;i++){
+    var w=T[i].word; if(!w||once[w])continue; once[w]=1;
+    S[w]=S[w]||{v:0,c:0}; S[w].v++; S[w].t=Date.now();
+  }
+  saveS(); syncLearn();
+}
+function noteClick(t){
+  if(!t||!t.word)return;
+  var w=t.word; S[w]=S[w]||{v:1,c:0};
+  S[w].c=(S[w].c||0)+1; S[w].t=Date.now();
+  saveS(); syncLearn();
+}
+/* 合并远端统计再写回。没存过 token 就只留本地，等设置页同步。 */
+function syncLearn(){
+  var tk='';
+  try{tk=localStorage.getItem('kanbao_token')||''}catch(e){}
+  if(!tk)return;
+  var o="thirty613",r="kanbao";
+  var url='https://api.github.com/repos/'+o+'/'+r+'/contents/data/vocab_stats.json';
+  var H={'Authorization':'Bearer '+tk,'Accept':'application/vnd.github+json'};
+  fetch(url,{headers:H}).then(function(x){return x.ok?x.json():null}).then(function(d){
+    var remote={},sha=null;
+    if(d&&d.content){
+      sha=d.sha;
+      try{remote=JSON.parse(decodeURIComponent(escape(atob(d.content.replace(/\n/g,'')))))}catch(e){remote={}}
+    }
+    for(var k in S){
+      if(!remote[k]){remote[k]=S[k];continue}
+      remote[k].v=(remote[k].v||0)+(S[k].v||0);
+      remote[k].c=(remote[k].c||0)+(S[k].c||0);
+      remote[k].t=Math.max(remote[k].t||0,S[k].t||0);
+    }
+    var body={message:'vocab stats '+new Date().toISOString().slice(0,10),
+              content:btoa(unescape(encodeURIComponent(JSON.stringify(remote))))};
+    if(sha)body.sha=sha;
+    return fetch(url,{method:'PUT',headers:H,body:JSON.stringify(body)});
+  }).then(function(){S={};saveS();}).catch(function(){});
+}
+</script></body></html>
