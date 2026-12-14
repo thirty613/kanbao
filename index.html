@@ -368,6 +368,7 @@ function restart(){
 function openMenu(){
   var m=document.getElementById('menu'),k=document.getElementById('mmask');
   if(!m||!k)return;
+  window._mt=Date.now();            /* 刚打开时忽略细微滚动，见下 */
   k.classList.add('on');m.classList.add('on');
   hideResume();
 }
@@ -390,12 +391,12 @@ function toggleMenu(){
     var s=window.getSelection();
     if(s&&String(s).length>1)return;                     /* 正在选字，别插嘴 */
     var h=window.innerHeight,y=e.clientY;
-    if(y<h*0.22||y>h*0.84)return;                        /* 只认屏幕中段 */
+    if(y<h*0.22||y>h*0.88)return;                        /* 只认屏幕中段 */
     toggleMenu();
   },false);
   window.addEventListener('scroll',function(){
     var m=document.getElementById('menu');
-    if(m&&m.classList.contains('on'))closeMenu();
+    if(m&&m.classList.contains('on')&&Date.now()-(window._mt||0)>400)closeMenu();
   },{passive:true});
 })();
 (function(){
