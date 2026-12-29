@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf8f4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>皇帝请看报 · 12月29日</title><style>
+:root{
+  --paper:#faf8f4; --ink:#1a1a18; --ink2:#4a4a46; --ink3:#8a8a82;
+  --line:#e6e1d7; --accent:#9c3d24; --accent-bg:#f4ebe4;
+  --sobg:#f2efe7; --card:#ffffff; --shadow:0 2px 14px rgba(40,30,20,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#16151a; --ink:#e8e6e1; --ink2:#b8b5ae; --ink3:#7d7a74;
+    --line:#2e2c33; --accent:#e08a6a; --accent-bg:#2b2020;
+    --sobg:#1e1d23; --card:#1c1b21; --shadow:0 2px 14px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:17px;line-height:1.85;
+  padding-bottom:60px;
+  font-feature-settings:"kern" 1;
+}
+#bar{position:fixed;top:0;left:0;height:2.5px;width:0;background:var(--accent);z-index:80;transition:width .1s}
+.wrap{max-width:700px;margin:0 auto;padding:0 20px}
+
+/* 顶部 */
+header{padding:26px 0 6px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.htop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:22px;font-weight:800;letter-spacing:1px}
+.hright{display:flex;align-items:center;gap:8px}
+/* 抬头的入口做成胶囊按钮：以前是纯灰字，看不出能点 */
+.hright .ic{font-size:12.5px;color:var(--ink2);text-decoration:none;letter-spacing:.5px;
+  padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+  display:inline-flex;align-items:center;justify-content:center;line-height:1.2;
+  box-shadow:0 1px 2px rgba(40,30,20,.04);transition:background .15s,color .15s,border-color .15s;
+  font-family:inherit;cursor:pointer}
+.hright .ic:active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hright .ic.gear{padding:6px 9px;font-size:14px}
+.date{font-size:12.5px;color:var(--ink3);letter-spacing:.5px}
+.sub{font-size:12px;color:var(--ink3);margin-top:6px;padding-bottom:14px}
+.sub b{color:var(--accent);font-weight:600}
+
+/* 今日一句 顶部 */
+.quote-hero{padding:26px 0 22px;text-align:center;border-bottom:1px solid var(--line)}
+.quote-hero .q{font-size:19px;line-height:1.75;font-weight:500;letter-spacing:.3px}
+.quote-hero .q::before,.quote-hero .q::after{color:var(--accent);font-size:22px;font-weight:700}
+.quote-hero .a{margin-top:10px;font-size:13px;color:var(--ink3)}
+
+/* 板块 */
+.sec{margin-top:38px}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.sh .n{font-size:19px;font-weight:800;letter-spacing:2px}
+.sh .c{font-size:11.5px;color:var(--ink3)}
+.sh .rule{flex:1;height:1px;background:var(--line)}
+
+.it{margin-bottom:34px}
+.it h3{margin:0 0 6px;font-size:19.5px;line-height:1.5;font-weight:700;letter-spacing:.2px}
+.meta{font-size:11.5px;color:var(--ink3);margin-bottom:11px;letter-spacing:.3px}
+.meta a{color:var(--ink3);text-decoration:none;border-bottom:1px dotted var(--line)}
+.body{font-size:17px;line-height:1.9;color:var(--ink);text-align:justify}
+
+/* 可点词 */
+.term{
+  color:var(--accent);cursor:pointer;font-weight:600;
+  border-bottom:1.5px dotted var(--accent);
+  padding:0 1px;
+}
+.term:active{background:var(--accent-bg)}
+
+/* 新闻分析 */
+.why{
+  margin-top:14px;padding:0 0 0 12px;border-left:2.5px solid var(--accent);
+  font-size:14px;line-height:1.8;color:var(--ink2);
+}
+.why b{
+  display:block;font-size:11.5px;letter-spacing:1.5px;
+  color:var(--accent);font-weight:700;margin-bottom:4px;
+}
+
+/* 顺带一提 */
+.aside{
+  margin-top:6px;padding:14px 16px;border-left:2px solid var(--line);
+  font-size:14px;line-height:1.8;color:var(--ink2);
+}
+.aside b{font-weight:700;color:var(--ink3);letter-spacing:1px;font-size:12px;display:block;margin-bottom:3px}
+
+/* 词卡 */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px;margin-bottom:14px;box-shadow:var(--shadow);
+}
+.card .wline{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 2px}
+.card .w{font-size:20px;font-weight:800;letter-spacing:.3px}
+.card .ph{font-size:13px;color:var(--ink3);font-weight:400;margin-left:6px;letter-spacing:0}
+/* 音标后面直接跟中文，背词时一眼对上 */
+.card .mn{font-size:14.5px;font-weight:600;color:var(--accent);margin-left:9px;
+  padding:1px 8px;background:var(--accent-bg);border-radius:6px;line-height:1.5}
+.card .pos{font-size:13px;color:var(--ink3);margin-left:8px}
+.card .en{font-size:14.5px;line-height:1.8;color:var(--ink2);font-style:italic;margin:12px 0 8px;
+  padding-left:12px;border-left:2px solid var(--accent)}
+.card .cn{font-size:14.5px;line-height:1.8;color:var(--ink)}
+.card .tip{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink2);line-height:1.75}
+.card .tip b{color:var(--ink3);font-size:12px;letter-spacing:1px;display:block;margin-bottom:2px}
+
+/* 文末解读 */
+.epi{margin-top:40px;padding:26px 22px;background:var(--card);border-radius:16px;border:1px solid var(--line)}
+.epi .q{font-size:18px;line-height:1.8;font-weight:600;text-align:center}
+.epi .a{text-align:center;font-size:13px;color:var(--ink3);margin-top:8px;margin-bottom:20px}
+.epi h4{margin:18px 0 6px;font-size:13px;letter-spacing:2px;color:var(--accent);font-weight:700}
+.epi p{margin:0;font-size:15.5px;line-height:1.9;color:var(--ink2);text-align:justify}
+
+/* 浮层 */
+#mask{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .22s;z-index:90}
+#mask.on{opacity:1;pointer-events:auto}
+#sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:95;
+  background:var(--card);border-radius:20px 20px 0 0;
+  max-height:76vh;overflow-y:auto;
+  transform:translateY(102%);transition:transform .28s cubic-bezier(.22,.8,.3,1);
+  padding:20px 22px calc(28px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 30px rgba(0,0,0,.16);
+}
+#sheet.on{transform:translateY(0)}
+#sheet .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 16px}
+#sheet .sw{font-size:22px;font-weight:800;letter-spacing:.5px;margin-bottom:4px}
+#sheet .block{margin-top:18px}
+#sheet .block .k{font-size:11.5px;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:4px}
+#sheet .block .v{font-size:15.5px;line-height:1.85;color:var(--ink2)}
+#sheet .close{margin-top:24px;text-align:center;font-size:14px;color:var(--ink3)}
+
+/* 检索浮层 */
+#sbox{position:fixed;inset:0;height:100dvh;z-index:120;background:var(--paper);display:none;
+  flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px 0}
+#sbox.on{display:flex}
+.shead{display:flex;align-items:center;gap:10px;flex:none;padding-bottom:12px;
+  border-bottom:1px solid var(--line)}
+#sq{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:11px 16px;font-size:16px;font-family:inherit;outline:none;
+  line-height:1.4;-webkit-appearance:none}
+#sq:focus{border-color:var(--accent)}
+#scancel{flex:none;color:var(--accent);font-size:15px;padding:8px 2px;cursor:pointer;letter-spacing:.5px}
+#sres{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 0 60px}
+.sr{display:block;padding:14px 2px;border-bottom:1px solid var(--line);
+  text-decoration:none;color:var(--ink)}
+.sr:active{background:var(--accent-bg)}
+.sr .m{font-size:11.5px;color:var(--ink3);letter-spacing:1px;margin-bottom:3px}
+.sr .t{font-size:16px;font-weight:600;line-height:1.55}
+.sr .x{font-size:13.5px;color:var(--ink2);line-height:1.7;margin-top:4px}
+.sr mark{background:var(--accent-bg);color:var(--accent);border-radius:3px;padding:0 2px;font-weight:600}
+.sempty{color:var(--ink3);font-size:14px;text-align:center;padding:48px 20px;line-height:1.9}
+.stip{font-size:12.5px;color:var(--ink3);padding:10px 2px 4px;letter-spacing:.5px}
+/* 从检索结果跳过来，闪一下让人看见是哪条 */
+.it:target{animation:flash 1.8s ease-out}
+@keyframes flash{0%{background:var(--accent-bg)}70%{background:var(--accent-bg)}100%{background:transparent}}
+
+/* 底部 */
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+  text-align:center;font-size:12px;color:var(--ink3);line-height:2}
+.fnav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fbtn{display:inline-block;padding:8px 18px;border:1px solid var(--line);
+  border-radius:20px;font-size:13px;color:var(--ink2);cursor:pointer;text-decoration:none;
+  background:var(--card);line-height:1.4}
+.fbtn:active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sub .bt{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);
+  padding-bottom:1px}
+
+/* 阅读进度浮条 */
+#resume{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px);z-index:70;display:flex;align-items:center;gap:12px;
+  background:var(--ink);color:var(--paper);font-size:13px;padding:9px 8px 9px 16px;
+  border-radius:22px;box-shadow:0 6px 22px rgba(0,0,0,.24);opacity:0;
+  transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+#resume.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#resume b{font-weight:700}
+#resume .go{color:inherit;text-decoration:underline;text-underline-offset:2px;
+  margin-left:2px;opacity:.92}
+#resume .x{opacity:.55;padding:2px 8px;font-size:15px;line-height:1}
+
+/* 悬浮菜单：读到一半想翻往期或搜一下，点屏幕中段就出来，不用滑回顶部 */
+#mmask{position:fixed;inset:0;z-index:74;display:none;background:transparent}
+#mmask.on{display:block}
+#menu{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));
+  transform:translate(-50%,30px) scale(.96);z-index:76;display:flex;gap:6px;padding:7px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 12px 34px rgba(20,12,6,.22);opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .22s cubic-bezier(.2,.9,.3,1);white-space:nowrap}
+#menu.on{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+#menu .mb{-webkit-appearance:none;appearance:none;border:1px solid var(--line);
+  background:var(--sobg);color:var(--ink2);font-family:inherit;font-size:13.5px;
+  letter-spacing:.5px;padding:9px 16px;border-radius:999px;display:inline-flex;
+  align-items:center;gap:5px;text-decoration:none;cursor:pointer;line-height:1.2;
+  transition:background .12s,color .12s,border-color .12s}
+#menu .mb:active{background:var(--accent);color:#fff;border-color:var(--accent)}
+#menu .mb .g{font-size:14px;opacity:.85}
+</style>
+</head><body><div id="bar"></div><div class="wrap"><header><div class="htop"><div class="brand">皇帝请看报</div><div class="hright"><button class="ic" onclick="openSearch()">搜索</button><a class="ic" href="../archive.html">往期</a><a class="ic gear" href="../settings.html">&#9881;</a></div></div><div class="sub">12月29日 周二 · 今日共 <b>26</b> 条 · 正文 9784 字 · 约 <b>26</b> 分钟</div></header><div class="quote-hero"><div class="q">我偏爱写诗的荒谬，胜过不写诗的荒谬。</div><div class="a">—— 辛波斯卡《种种可能》</div></div><div class="sec"><div class="sh"><span class="n">政治</span><span class="c">9 条</span><span class="rule"></span></div><div class="it" id="n1"><h3>十四届全国人大常委会第二十六次会议审议多部法律草案，人工智能法草案首次提请审议</h3><div class="meta"><a href="https://www.chinanews.com.cn/gn/2026/12-28/10756305.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">十四届全国人大常委会第二十六次会议12月28日上午在北京人民大会堂举行第一次全体会议，赵乐际主持，常委会组成人员151人出席。会议听取了国有资产法草案修改情况汇报，草案<span class="term" data-i="0">三审稿</span>充实境外国有资产管理、<span class="term" data-i="3">数据资产开发利用</span>内容，并增加上级政府对下级政府国有资产管理情况的监督规定，宪法和法律委员会建议经审议后提请十四届全国人大五次会议审议。会议还听取了刑事诉讼法修正草案二审稿、金融法草案三审稿、银行业监督管理法修订草案三审稿、中国人民银行法<span class="term" data-i="1">修改决定</span>草案、国家消防救援人员法草案三审稿、托育服务法草案二审稿、招标投标法修订草案二审稿的汇报。国务院提请审议<span class="term" data-i="8">人工智能法草案</span>，司法部部长贺荣作说明；同时提请审议<span class="term" data-i="7">价格法修正草案</span>、教师法修订草案，分别由司法部、教育部负责人说明。全国人大社会建设委员会提出<span class="term" data-i="6">产业工人队伍建设法</span>草案议案。会议还审议了十五届全国人大代表名额和选举问题的决定草案，以及香港、澳门特别行政区选举十五届全国人大代表的办法草案。</div><div class="why"><b>新闻分析</b>一次会议集中审议十余部法律草案，立法节奏明显加快。人工智能法首次入法、价格法修正直指低价竞争，意味着平台与大模型企业的合规成本将上升；国有资产法三审稿加入数据资产条款，为国企数据入表后的监管留下接口。</div></div><div class="it" id="n2"><h3>李强在桂林会见老挝总理沙伦赛，双方提出深化电力、人工智能、绿色矿产合作</h3><div class="meta"><a href="https://www.chinanews.com.cn/gn/2026/12-28/10756284.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">12月28日，国务院总理李强在广西桂林会见来华出席<span class="term" data-i="9">澜沧江－湄公河合作</span>第五次领导人会议的老挝总理沙伦赛。李强表示，今年是中老建交65周年暨“中老友好年”，中方愿同老方用好<span class="term" data-i="10">“3+3”战略对话</span>等机制平台，推动两国贸易扩容提质，深化产业投资、电力、人工智能、绿色矿产等领域合作。李强提出，欢迎老方继续用好中方<span class="term" data-i="14">零关税政策</span>以及进博会、东博会等平台，双方要确保<span class="term" data-i="11">中老铁路</span>运营安全顺畅，早日启动沿线综合开发，加快推进<span class="term" data-i="12">澜湄电网互联互通</span>。中方支持老方明年办好<span class="term" data-i="13">大湄公河次区域经济合作</span>领导人会议。沙伦赛表示，老方视中方为最重要战略伙伴，愿同中方加快<span class="term" data-i="16">老中经济走廊</span>建设，深化经贸、矿产、农业、减贫等领域合作，欢迎更多中国企业赴老投资兴业。双方表示要继续密切合作，共同打击<span class="term" data-i="15">网赌电诈</span>。</div><div class="why"><b>新闻分析</b>中老合作重心从铁路建设转向运营与沿线开发，电力、矿产、人工智能被列入合作清单，说明老挝希望借中国技术和资本延伸产业链。网赌电诈联合打击继续写入双边共识，跨境执法协作将维持高压。</div></div><div class="it" id="n3"><h3>民营经济促进法施行后，发改委再推30项举措并公开推介46个投资项目</h3><div class="meta"></div><div class="body">中央经济工作会议提出“支持民营企业参与<span class="term" data-i="18">国家重大项目</span>”“开展民营经济发展环境优化行动”。国家发展改革委等部门近日发布《关于完善民营企业参与国家重大项目建设长效机制的实施方案》，提出30项针对性务实举措，并向民营企业公开推介46个投资项目。2025年5月20日，<span class="term" data-i="17">民营经济促进法</span>正式施行；“十五五”规划纲要提出落实该法、完善配套法规政策制度体系。数据显示，民营企业数量从2012年的1085.7万户增加到2026年4月的6102.2万户。2026中国民营企业500强榜单显示，制造业企业数量占比达70.6%，连续多年稳步提升。相关举措还包括完善民营企业融资支持政策制度、解决拖欠民企账款问题、强化<span class="term" data-i="21">涉企收费</span>长效监管、加强知识产权保护，以及放宽市场准入、破除<span class="term" data-i="19">隐性壁垒</span>。</div><div class="why"><b>新闻分析</b>30项举措与46个项目推介的组合，指向把民企从政策表态层面推向实际投资。真正的变量在招标条件和账款清理，若隐性壁垒不除，项目清单可能仍以国企配套为主。制造业占比70.6%显示民企结构在向实业集中。</div></div><div class="it" id="n4"><h3>陕西前三季度GDP增长4.1%，城乡收入比降至2.56，西安榆林占全省近六成</h3><div class="meta"></div><div class="body">陕西今年前三季度实现地区生产总值27119.27亿元，同比增长4.1%；<span class="term" data-i="24">城乡居民人均可支配收入比值</span>降至2.56，城乡收入相对差距进一步缩小。西安、榆林的经济总量占全省总量的近六成。陕西实施“<span class="term" data-i="31">双极带动、多点支撑、三区协同</span>”区域发展战略，推动关中、陕北、陕南错位发展。陕北神木市依托煤炭资源向下游延伸，<span class="term" data-i="26">聚酰亚胺类单体材料</span>项目一期已投产，高端材料年产能3000余吨。关中武功县承接西安制造配套和杨凌农科资源，陕南镇坪县在安康高新区建设<span class="term" data-i="25">飞地园区</span>，做秦巴中药和富硒食品精深加工。眉县作为<span class="term" data-i="27">农村产权流转交易</span>规范化试点县，累计完成53宗规范化交易，成交金额突破1400万元。西安城乡融合要素交易平台累计成交量超过5万宗，成交金额94.18亿元，带动村集体创收52.22亿元、农民增收约28亿元。截至2026年3月，全省83个县（市、区）共建设<span class="term" data-i="28">医共体</span>99个，其中75个自评达到<span class="term" data-i="29">紧密型标准</span>。</div><div class="why"><b>新闻分析</b>陕西的县域路径分化清晰：陕北做煤化工延伸，关中承接西安配套，陕南靠飞地园区突破用地限制。西安、榆林占全省近六成，说明增长极集中度高，县域能否接住外溢取决于交易平台和医共体等制度通道是否真正运转。</div></div><div class="it" id="n5"><h3>习近平出席中央经济工作会议，提出支持民企参与国家重大项目</h3><div class="meta"></div><div class="body">习近平总书记出席<span class="term" data-i="32">中央经济工作会议</span>并发表重要讲话。会议提出“支持民营企业参与国家重大项目”“开展民营经济发展环境优化行动”。此前，2025年2月，习近平总书记出席<span class="term" data-i="33">民营企业座谈会</span>，强调“要统一思想、坚定信心，促进民营经济健康发展、高质量发展”。2018年11月，习近平总书记亲自提议并主持召开民营企业座谈会，针对当时社会上一些否定、怀疑民营经济的言论，指出“我国<span class="term" data-i="34">基本经济制度</span>写入了宪法、党章，这是不会变的，也是不能变的”。在浙江工作期间，习近平同志先后11次到义乌调研，指导总结推广“<span class="term" data-i="35">义乌发展经验</span>”；在福建，七下晋江，总结推广“<span class="term" data-i="36">晋江经验</span>”。2026年是“十五五”开局之年，习近平总书记作出重要指示，强调“把‘义乌发展经验’进一步总结好、运用好”。</div><div class="why"><b>新闻分析</b>会议把民企参与国家重大项目与营商环境优化行动并列，说明政策重心从表态转向准入。2018年和2025年两次座谈会的节点都出现在信心波动期，此次会议表述将影响地方在招标和账款清理上的执行力度。</div></div><div class="it" id="n6"><h3>陕西83个县建成99个医共体，75个自评达紧密型标准</h3><div class="meta"></div><div class="body">截至2026年3月，陕西纳入<span class="term" data-i="40">县域经济发展统计口径</span>的83个县（市、区）共建设<span class="term" data-i="38">医共体</span>99个，其中75个县（市、区）自评达到<span class="term" data-i="39">紧密型标准</span>。县级专家定期到乡镇卫生院坐诊、带教，群众就近看病的路子顺了。医疗之外，教育、养老等供给也在向县城和中心镇集中。陕西城乡融合的推进中，公共服务均等化被视为稳定器。同期，眉县作为全省<span class="term" data-i="41">农村产权流转交易</span>规范化试点县，累计完成53宗规范化交易，成交金额突破1400万元；商洛市商州区与西安城乡融合要素交易市场合作共建交易平台，登记入库208处<span class="term" data-i="43">闲置门面商铺</span>、11处区属国企老旧厂房、3所闲置公办校舍，摸排可流转集体土地1.2万余亩，72个<span class="term" data-i="44">村级站点</span>正在搭建。西安城乡融合要素交易平台累计成交量超过5万宗，成交金额94.18亿元。</div><div class="why"><b>新闻分析</b>医共体自评达标率超过九成，说明基层医疗资源整合已覆盖多数县域，但自评口径与第三方评估的差距决定实际效果。农村产权交易平台成交额94.18亿元，显示要素流转已有规模，下一步看村级站点能否把零散资产接入。</div></div><div class="it" id="n7"><h3>全国人大常委会审议十五届全国人大代表名额和选举问题决定草案</h3><div class="meta"><a href="https://www.chinanews.com.cn/gn/2026/12-28/10756305.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">受委员长会议委托，全国人大常委会代表工作委员会主任郭振华作了关于十四届全国人大五次会议关于十五届全国人大<span class="term" data-i="45">代表名额和选举问题的决定</span>草案的说明；全国人大常委会法制工作委员会主任沈春耀作了关于香港特别行政区选举十五届全国人大代表的办法草案和澳门特别行政区选举十五届全国人大代表的办法草案的说明。会议还听取了全国人大社会建设委员会主任委员杨振武关于<span class="term" data-i="47">产业工人队伍建设法草案</span>议案的说明；受国务院委托，司法部部长贺荣作了关于<span class="term" data-i="49">价格法修正草案</span>的说明，教育部部长怀进鹏作了关于<span class="term" data-i="48">教师法修订草案</span>的说明，贺荣还作了关于人工智能法草案的说明。会议听取了宪法和法律委员会副主任委员王洪祥关于国有资产法草案修改情况的汇报，草案三审稿建议经审议后提请十四届全国人大五次会议审议。</div><div class="why"><b>新闻分析</b>换届选举办法与名额决定草案进入审议，意味着十五届全国人大的代表结构将在本次会议后定型。港澳选举办法单独制定，说明两地代表产生方式继续与内地选举法分离，名额和资格条件将随草案公布。</div></div><div class="it" id="n8"><h3>习近平2026年考察足迹覆盖科创园区、雄安、粮食主产区、老旧小区和深中通道</h3><div class="meta"></div><div class="body">2026年是中国共产党成立105周年、中国工农红军长征胜利90周年，也是“十五五”开局之年。这一年，习近平总书记的考察足迹遍及大江南北：在科技创新园区，强调<span class="term" data-i="50">高水平科技自立自强</span>；在“未来之城”，主持召开深入推进<span class="term" data-i="51">雄安新区</span>高质量建设和发展座谈会；在<span class="term" data-i="55">粮食主产区</span>，察农情、听农声、问农计；深入社区，调研<span class="term" data-i="54">城市更新</span>中的老旧小区改造；来到祖国北疆，看生态保护治理、了解<span class="term" data-i="52">绿色算力</span>发展；登上<span class="term" data-i="53">深中通道</span>西人工岛，擘画大湾区发展蓝图。报道称，今年以来，习近平总书记一次次来到人民群众中间，问民生冷暖、听百姓心声，从托幼养老到教育就业，从医疗健康到居民住房。2026年，中国迎来密集访华潮，习近平主席的出访足迹跨越山海。</div><div class="why"><b>新闻分析</b>考察点覆盖科技、雄安、粮食、城市更新、绿色算力和大湾区，对应“十五五”开局的重点领域。雄安座谈会和大湾区通道调研，指向区域协调和疏解非首都功能的推进节奏，后续政策资源将向这些节点集中。</div></div><div class="it" id="n9"><h3>陕西神木煤化工转向高端材料，聚酰亚胺单体项目一期投产年产能3000余吨</h3><div class="meta"></div><div class="body">在陕北神木市，煤炭过去主要作为燃料。如今，依托本地煤炭资源向下游产业链延伸，<span class="term" data-i="56">聚酰亚胺类单体材料</span>项目一期已投产，高端材料年产能3000余吨。<span class="term" data-i="57">煤化工</span>从卖燃料转向做材料，县域不再停留在<span class="term" data-i="62">原料输出环节</span>。关中的武功县离西安、杨凌都不远，把区位优势变成产业优势，以<span class="term" data-i="58">秦创原</span>科技成果转化先行区建设为抓手，接入西安的制造配套需求和杨凌的农科资源。陕南的镇坪县山多地少，工业空间有限，在安康高新区建设<span class="term" data-i="59">飞地园区</span>，重点做秦巴中药和<span class="term" data-i="60">富硒食品</span>精深加工，形成“飞地做加工、县域建基地”的链条。3种路径背后是县域发展逻辑的转变：陕北做深转化，关中做优配套，陕南做精特色，分层布局、<span class="term" data-i="61">错位发展</span>。陕西前三季度地区生产总值27119.27亿元，同比增长4.1%。</div><div class="why"><b>新闻分析</b>神木的煤化工延伸和镇坪的飞地园区，都是资源型县域突破原料输出定位的尝试。聚酰亚胺单体3000余吨产能规模有限，能否形成集群取决于后续二期投资和下游客户认证；武功承接西安配套则依赖秦创原的成果转化效率。</div></div><div class="aside"><b>顺带一提</b>全国人大常委会会议通常先开第一次全体会议听取说明，再分组审议，最后开第二次全体会议表决，一部法律草案从提请到通过往往跨越两到三次常委会会议。</div></div><div class="sec"><div class="sh"><span class="n">经济</span><span class="c">7 条</span><span class="rule"></span></div><div class="it" id="n10"><h3>国务院关税税则委员会发布2027年关税调整方案，936项商品实施进口暂定税率</h3><div class="meta"></div><div class="body">国务院关税税则委员会12月28日发布公告，自2027年1月1日起对部分商品进口关税税率和税目进行调整。方案对936项商品实施低于<span class="term" data-i="64">最惠国税率</span>的进口<span class="term" data-i="63">暂定税率</span>，降低燃料电池用<span class="term" data-i="66">气体扩散层</span>等关键零部件关税；继续对部分癌症、罕见病治疗药品及原料药实施零关税，下调<span class="term" data-i="67">镥-177</span>及镥-177盐等原料药进口关税；降低非奈利酮、<span class="term" data-i="68">人工晶状体</span>等医疗产品关税，高端人工晶状体税率由4%降至2%，单焦产品税率不变。同时降低饲料用虾粉、柠檬油、粗甘油等原料进口关税。对国内产业成熟、产能充足的高速针刺机、液晶玻璃基板、硝酸钡等商品取消进口暂定税率，恢复最惠国税率。2027年增列钠离子蓄电池、抹茶、一体式智能坐便器等<span class="term" data-i="65">本国子目</span>，调整后税则共包括本国子目8982项。2024年降低气体扩散层关税后，其进口额在2025年增至1877万美元，占国内总需求70%以上。</div><div class="why"><b>新闻分析</b>降税集中在燃料电池零部件、抗癌原料药和高端人工晶状体，指向降低下游制造成本与患者负担；取消高速针刺机、液晶玻璃基板等成熟品类优惠，则是在进口替代已具备条件后回收政策空间。税目细化也为后续差别化监管留了口子。</div></div><div class="it" id="n11"><h3>工信部通报41款APP及SDK侵害用户权益，上批34款中8款复测仍存在问题</h3><div class="meta"><a href="https://www.jiemian.com/article/15498589.html" target="_blank" rel="noopener">界面新闻</a></div><div class="body">工业和信息化部信息通信管理局12月29日发布2026年第9批、总第62批侵害用户权益行为APP（<span class="term" data-i="69">SDK</span>）通报。依据中央网信办、工信部、公安部联合发布的2026年<span class="term" data-i="73">个人信息保护系列专项行动</span>公告，以及《个人信息保护法》《网络安全法》《电信条例》《电信和互联网用户个人信息保护规定》等法规，工信部对APP、SDK违法违规收集使用个人信息等问题开展治理。近期经组织<span class="term" data-i="70">第三方检测机构</span>抽查，共发现41款APP及SDK存在侵害用户权益行为，名单随通报附件公布。通报要求上述APP及SDK按规定整改，整改落实不到位的，工信部将依法依规组织开展相关处置工作。上一批通报的34款APP（SDK）中，经<span class="term" data-i="71">复测</span>仍有8款存在问题，相关移动<span class="term" data-i="72">应用分发平台</span>已予以下架。</div><div class="why"><b>新闻分析</b>通报覆盖APP与SDK两类主体，且对复测未通过者执行下架，压力会传导至应用分发平台和SDK提供方。对依赖第三方组件的开发者而言，合规成本上升，接入前审查和整改响应速度将成为上架的前置条件。</div></div><div class="it" id="n12"><h3>化妆品标签强制性国家标准发布，2029年1月起实施</h3><div class="meta"></div><div class="body">国家药监局组织修订、国家标准委发布的化妆品通用标签<span class="term" data-i="74">强制性国家标准</span>12月29日正式出台，将于2029年1月开始实施。新国标对化妆品标签的<span class="term" data-i="78">标注逻辑</span>提出新要求，突出企业主体责任，明确标签要“看得明白、查有依据、责任可追”。针对使用风险不在配方而在用法的情形，新国标对标注内容新增相应要求，并对儿童化妆品标签专门新增标注要求，包括<span class="term" data-i="77">儿童化妆品标志</span>和必须标注的安全警示用语。我国现行化妆品标签国标为2008年发布；2021年《<span class="term" data-i="75">化妆品监督管理条例</span>》实施，同年国家药监局出台《化妆品标签管理办法》；2026年我国发布首个化妆品安全强制性国标《化妆品安全通用要求》和新修订的标签新国标。据统计，我国化妆品生产企业从1980年的70多家增至2026年超过6100家，2025年市场规模突破1.1万亿元，同比增长2.8%，截至2026年11月<span class="term" data-i="76">注册备案</span>品种超过275万个。</div><div class="why"><b>新闻分析</b>新国标2029年实施，给企业留出约两年过渡期，包装和标签改造将集中在这段时间。儿童化妆品和用法风险提示的强制标注会抬高合规门槛，中小代工企业成本压力更大，头部品牌则可能借标签透明度强化信任。</div></div><div class="it" id="n13"><h3>2026年金价冲高后回落约16%，机构预测2027年底中位数4500美元/盎司</h3><div class="meta"><a href="https://www.chinanews.com.cn/cj/2026/12-29/10756358.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">2026年国际金价冲高后震荡下行。<span class="term" data-i="79">现货黄金</span>1月29日触及每盎司5594.82美元的历史峰值，随后受美联储重启加息与美元走强影响回落，11月下旬一度下探至每盎司3426.35美元，最大回撤超过38%，截至12月24日交投于每盎司3630美元附近，全年累计跌幅约16%，终结此前连续四年涨势。美联储今年9月和12月两度加息25个基点，<span class="term" data-i="80">联邦基金利率目标区间</span>上调至4.00%至4.25%。世界黄金协会数据显示，2026年前三季度全球央行净购金675吨，第三季度单季321吨，同比增长42%；中国人民银行截至11月连续第25个月增持，黄金储备约2435吨。英国《金融时报》调查显示，受访分析师对2027年底金价预测中位数为每盎司4500美元；瑞银预计2027年二季度起回升，渣打预计四季度触及5100美元，高盛预计2027年底4650美元、2028年底5600美元。</div><div class="why"><b>新闻分析</b>央行购金维持年均约1000吨量级，为金价提供底部承接，但2027年上半年美联储是否继续加息仍是最大变量。机构预测集中在4500至5100美元区间，若通胀黏性超预期，高利率维持更久会推迟ETF资金回流时点。</div></div><div class="it" id="n14"><h3>库洛游戏《鸣潮》2026年全球累计收入突破6亿美元，出海收入排名升至第5</h3><div class="meta"></div><div class="body">库洛游戏2026年会奖品清单12月下旬在网上流传，奖池按抽卡逻辑分层，包含新款iPhone、iPad、显卡和10克周大福金条等。其旗舰产品《鸣潮》2026年全球市场表现是底气来源。<span class="term" data-i="84">Sensor Tower</span>数据显示，2026年5月受两周年庆典及3.3版本更新带动，该游戏海外收入环比增长167%；6月8日上线首个<span class="term" data-i="86">跨IP联动</span>版本，联动首日流水超过360万美元，6月上旬先后登顶日本与韩国手游收入榜首，6月海外移动端月收入突破3300万美元，环比再涨约30%，位列当月中国出海手游收入榜第7名，截至6月底全球累计收入突破6亿美元。海外收入中日本、韩国、美国分别占38%、28%、13%。截至2026年中，《鸣潮》在Steam与PlayStation平台海外累计销售单元突破350万份，6月8日<span class="term" data-i="88">Steam同时在线人数峰值</span>达49497人。中国音数协游戏工委与伽马数据报告显示，库洛游戏出海收入排名较上年跃升11位至第5名。</div><div class="why"><b>新闻分析</b>《鸣潮》收入高度集中于日韩美三个高ARPU市场，跨端发行抬高了营收上限，但也意味着对海外市场政策和竞争格局更敏感。库洛出海排名升至第5后，下一阶段的压力在于维持版本更新节奏和联动IP的续约成本。</div></div><div class="it" id="n15"><h3>萝卜快跑多地运营收缩，武汉停摆近九个月，三季度订单数据未再披露</h3><div class="meta"></div><div class="body">百度无人车业务萝卜快跑2026年运营版图摇摆。3月31日晚武汉发生大范围无人车停摆，至今近九个月，当地可正常叫车区域仍集中在经开区等少数区域。青岛<span class="term" data-i="90">运营区域</span>主要在城阳区与胶州市交界一带，重庆在永川区；11月成都仍有市民正常乘坐，12月起社交平台陆续反映无法派车，App显示可选城市但提示没有空余车辆。广东方面，三季度百度扩大深圳运营范围，<span class="term" data-i="89">全无人驾驶订单</span>量环比增长约170%；11月6日开进佛山顺德容桂街道，打通与大良街道线路。广州竞争加剧，文远知行在黄埔运营24小时全无人出租车，小马智行连通南沙与中心城区，小鹏<span class="term" data-i="91">Robotaxi</span> 12月22日向公众开放，首批两个区包括黄埔。截至2026年2月萝卜快跑全球布局26座城市，10月增至30座；2025年四季度和2026年一季度分别完成340万单和320万单全无人驾驶订单，二季度起季度订单量和<span class="term" data-i="93">单周订单峰值</span>不再在财报中披露。</div><div class="why"><b>新闻分析</b>武汉停摆近九个月、成都派车异常，说明运营恢复受制于地方审批和安全评估，而非单纯技术问题。广州黄埔多家Robotaxi重叠，订单密度被摊薄，百度先发优势面临稀释。财报不再披露订单量，外部对业务规模的判断将更依赖里程等间接指标。</div></div><div class="it" id="n16"><h3>中国驻蒂华纳总领馆：领区一中资企业工厂发生严重火灾，提醒强化消防安全</h3><div class="meta"><a href="https://www.jiemian.com/article/15498442.html" target="_blank" rel="noopener">界面新闻</a></div><div class="body">中国驻蒂华纳总领馆12月29日发布消息，当地时间2026年12月28日凌晨，领区又一中资企业工厂发生严重火灾，损失惨重，未造成人员伤亡。总领馆再次提醒领区中国公民和机构高度重视消防安全，强化合规经营规范管理意识，严格落实<span class="term" data-i="95">生产主体责任</span>，全面排除火灾隐患。要求包括：严格落实安全生产和消防安全主体责任，健全消防安全管理制度，定期组织员工安全教育培训，完善火灾应急处置预案并开展应急疏散演练；定期排查电气线路、用电设备、燃气设施及易燃易爆物品存放使用情况，检查维护灭火器、消防栓、火灾报警器、<span class="term" data-i="96">自动喷淋系统</span>，保持消防通道和安全出口畅通；根据经营实际对厂房、仓库、办公场所、产线及时向当地正规保险机构投保，了解保险责任、保障范围、<span class="term" data-i="97">免责条款</span>及理赔条件；严格遵守墨西哥安全生产、消防、<span class="term" data-i="94">民防</span>相关法律法规，依法办妥各类许可资质，遵循当地劳动法规签订劳动合同、规范社保与薪酬发放。火情发生后应在确保安全前提下第一时间拨打墨西哥报警或消防、医疗救援电话，并尽快向驻蒂华纳总领馆反映情况。</div><div class="why"><b>新闻分析</b>蒂华纳领区中资工厂火灾再次暴露海外生产基地的消防合规短板。墨西哥民防和消防检查趋严，加上保险免责条款约束，未落实主体责任的企业在事故后面临赔偿和资质风险，后续可能推动中资工厂集中排查电气线路和消防设施。</div></div><div class="aside"><b>顺带一提</b>海关税则的本国子目最早在1992年税则中增设，当时只有几十项，如今已达8982项，细分程度随产业变化不断调整。</div></div><div class="sec"><div class="sh"><span class="n">科技</span><span class="c">5 条</span><span class="rule"></span></div><div class="it" id="n17"><h3>特朗普拒签AI芯片出口管制法案，但任其自动生效</h3><div class="meta"></div><div class="body">美国总统特朗普12月28日在<span class="term" data-i="100">Truth Social</span>发文称，他不会签署限制中国获取先进<span class="term" data-i="102">AI芯片</span>的<span class="term" data-i="103">出口管制</span>法案，但会允许其自动成为法律。特朗普称该法案“方向错误”，将“严重损害我们的对华关系”。该法案此前已在<span class="term" data-i="104">国会</span>通过，按美国法律，总统不签署也不否决时，法案在10天期限届满后<span class="term" data-i="99">自动生效</span>。法案内容为收紧对华AI芯片出口，具体条款和生效时间尚未公布。<span class="term" data-i="101">CNBC</span>此前报道了特朗普的决定。</div><div class="why"><b>新闻分析</b>法案自动生效意味着管制框架落地，但总统公开反对可能削弱执行力度，商务部后续细则的宽严成为关键。对英伟达等厂商而言，对华销售的不确定性上升；对中国AI企业，获取先进芯片的合规路径进一步收窄。</div></div><div class="it" id="n18"><h3>新加坡就英伟达芯片服务器非法转运起诉Megaspeed</h3><div class="meta"><a href="https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/" target="_blank" rel="noopener">TechCrunch</a></div><div class="body">新加坡已就涉嫌<span class="term" data-i="106">非法转运</span>约1.62亿美元含<span class="term" data-i="107">英伟达</span>芯片的<span class="term" data-i="109">服务器</span>对Megaspeed提起<span class="term" data-i="105">刑事指控</span>。该案与美国<span class="term" data-i="108">出口调查</span>相互独立，公司将于2月下旬<span class="term" data-i="110">再次出庭</span>。Megaspeed此前因与英伟达的关联而受到关注。具体指控罪名和涉案芯片型号尚未公布。</div><div class="why"><b>新闻分析</b>新加坡刑事起诉显示东南亚正收紧对芯片转运的执法，中间商和物流环节的合规成本上升。案件与美国调查并行，可能推动更多国家建立芯片流向追踪机制，影响区域数据中心和云服务商的采购安排。</div></div><div class="it" id="n19"><h3>韩国调查：过半音乐表演者预计AI将减少表演收入</h3><div class="meta"><a href="https://www.ithome.com/1/048/867.htm" target="_blank" rel="noopener">IT之家</a></div><div class="body">韩国音乐表演者联合会12月16日至27日面向851名会员调查显示，50.8%预计<span class="term" data-i="111">AI音乐</span>普及将导致表演收入减少，40.9%预计演艺活动机会减少。41.0%对AI音乐普及持负面态度，高于持正面态度的25.7%。15.4%称演艺机会或工作量已因此减少，8.3%遭遇收入下滑，5.6%称机会或收入反而增加。八成以上受访者认为，用自己声音和演奏制作AI合成内容应事先征得同意；85.1%认为合成AI人声前应<span class="term" data-i="113">授权</span>，81.2%认为用现有录音训练AI前应授权。47.9%不清楚自己的录音是否被用于训练AI，6.0%遭遇过未经授权使用。授权报酬方式上，59.7%倾向按<span class="term" data-i="114">销售额分成</span>。</div><div class="why"><b>新闻分析</b>调查结果指向韩国音乐产业对AI的授权和分成规则需求，可能推动立法要求平台披露AI使用情况并建立分成机制。对AI音乐公司和流媒体平台，训练数据授权成本上升；对表演者，收入分配规则将重新划定。</div></div><div class="it" id="n20"><h3>LG Innotek将在CES 2027展出约40款物理AI产品</h3><div class="meta"><a href="https://www.ithome.com/1/048/808.htm" target="_blank" rel="noopener">IT之家</a>　另有 钛媒体 报道</div><div class="body">LG Innotek CEO文赫洙12月28日宣布，公司将在<span class="term" data-i="122">CES 2027</span>展出约40款面向<span class="term" data-i="116">物理AI</span>的机器人与自动驾驶解决方案。CES 2027于2027年1月6日至9日在拉斯维加斯举行，LG Innotek展位设在拉斯维加斯会议中心西厅入口处。机器人领域将首次亮相300万像素机器人摄像头模组、安装于人形机器人手掌的超小型掌心摄像头模组、集成多种传感器的<span class="term" data-i="117">多模态视觉传感器</span>，以及结合微型执行器和触觉传感算法的智能<span class="term" data-i="118">灵巧手</span>。自动驾驶方面首度展出<span class="term" data-i="119">传感器聚合模组</span>，可聚合摄像头、雷达和<span class="term" data-i="120">激光雷达</span>数据，采用低功耗风冷设计。公司还将与美国自动驾驶软件公司<span class="term" data-i="121">Applied Intuition</span>合作，在展馆周边运行一辆搭载11颗车载摄像头模组和1颗前向雷达模组的自动驾驶演示车。</div><div class="why"><b>新闻分析</b>LG Innotek把车载摄像头经验延伸到机器人和自动驾驶传感，意在争夺物理AI供应链的模组和灵巧手环节。若掌心摄像头和灵巧手获机器人厂商采用，将带动其传感和边缘计算产品线；传感器聚合模组则可能影响整车电子架构的集成方式。</div></div><div class="it" id="n21"><h3>三星三防手机Galaxy XCover 8渲染图曝光，改用高通芯片、8年更新</h3><div class="meta"><a href="https://www.ithome.com/1/048/814.htm" target="_blank" rel="noopener">IT之家</a></div><div class="body">科技媒体SammyGuru 12月28日发布Galaxy XCover 8渲染图及规格。该机型定位低于本月曝光的<span class="term" data-i="128">Galaxy XCover 8 Pro Scan</span>，面向需要坚固手机但不愿为专用扫描器付费的企业团队。屏幕为6.6英寸Full HD+，刷新率从上一代60Hz提升到120Hz，支持戴工作手套操作。处理器由联发科天玑6100+改用高通<span class="term" data-i="124">骁龙4 Gen 6</span>，单核性能比XCover 7高40%以上，多核高三分之一以上，搭载<span class="term" data-i="125">LPDDR5</span>内存。电池容量未提升，但兼容XCover 7电池。更新支持从XCover 7的四次<span class="term" data-i="127">系统升级</span>和五年安全更新，提升为八次系统升级和八次安全更新。机身可承受约1.8米跌落到水泥地面，具备<span class="term" data-i="126">IP65和IP68</span>防护，工作温度零下20摄氏度至50摄氏度。</div><div class="why"><b>新闻分析</b>XCover 8把更新支持拉到八年，直接对标企业设备的替换周期，可能压缩其他三防手机厂商的更新承诺空间。改用高通芯片和兼容旧电池，降低了企业换机成本，利好已有XCover 7备件库存的客户。</div></div><div class="aside"><b>顺带一提</b>韩国音乐表演者联合会此次调查的851名会员中，6.0%称遭遇录音未经授权被用于训练AI，而47.9%根本不清楚自己的录音是否被使用。</div></div><div class="sec"><div class="sh"><span class="n">AI</span><span class="c">5 条</span><span class="rule"></span></div><div class="it" id="n22"><h3>谷歌对 Gemini 4 Carbon 和 Neon 实施数学能力安全限制，三条红线涉及理论数学研究</h3><div class="meta"><a href="https://www.qbitai.com/2026/12/519945.html" target="_blank" rel="noopener">量子位</a></div><div class="body">Google DeepMind 发布公告，对 Gemini 4 Carbon 和 Neon 两款最新模型实施新的安全限制，禁止用户利用其进行<span class="term" data-i="129">密码分析</span>。限制划出三条红线：禁止直接协助破解密码；禁止可能动摇密码学<span class="term" data-i="130">计算困难性假设</span>的研究；禁止<span class="term" data-i="134">理论计算机科学</span>中可能影响密码学安全的计算复杂性类别差距研究。公告称，常规数理科研、数学证明生成与检查、教科书级密码学教学及<span class="term" data-i="131">后量子密码迁移</span>仍照常支持，但承认可能误伤正常研究需求。此前 12 月 17 日，OpenAI 更新<span class="term" data-i="135">使用政策</span>，将“尚未攻破真实系统、但能实质性推动密码攻击的数学研究”列入禁区。12 月 5 日，OpenAI 与 Anthropic 联合声明承认在测试未发布模型时发现部分现行密码底层数学弱点，并已限制内部访问权限。Anthropic 在 <span class="term" data-i="132">Claude Opus 5.6</span> 中收紧密码学相关限制，官方称受影响会话占比不到 0.1%，但评测机构 <span class="term" data-i="133">MathArena</span> 的 49 道研究级数学题中该模型正确率仅 55.1%。12 月 2 日，谷歌、苹果、微软、OpenAI、Anthropic 等 9 家科技公司表态支持加速后量子密码迁移，原计划数年的迁移时间提前至 2027 年上半年。</div><div class="why"><b>新闻分析</b>三大模型厂商在 12 月集中收紧数学能力，意味着 AI 辅助密码学研究的窗口正在关闭。金融机构和云服务商的后量子密码迁移时间表被压缩到 2027 年上半年，安全预算和工程排期需要提前。基础数学研究可能面临模型拒答带来的效率损失。</div></div><div class="it" id="n23"><h3>360 披露 AI“打金”攻击链路：50 余家支付机构银企直连系统遭攻击，个别账户被盗划数百万元</h3><div class="meta"></div><div class="body">360 披露，近日 50 余家第三方支付机构的<span class="term" data-i="136">银企直连</span>系统遭遇黑客借助 AI 工具发起的攻击，个别企业账户被盗划数百万元。360 通过“仪天阵”<span class="term" data-i="137">AI 蜜罐</span>捕获攻击活动，锁定攻击者使用的 AI <span class="term" data-i="138">自动化渗透平台</span>。对该平台程序、数据库和任务记录的分析显示，平台内置 22 万余条漏洞记录和近 1.2 万条漏洞利用样本，可根据输入目标自动完成扫描、漏洞尝试、权限验证和报告生成。平台任务列表显示已有 100 多个攻击任务，目标涉及 700 多个企业域名。多起任务从开始侦察到完成<span class="term" data-i="139">出款通道验证</span>只用了约 12 小时。360 随后发现该平台在读取网页内容时存在可被利用的安全漏洞，据此设置特定内容诱导对方暴露真实网络地址，“破阵子”进一步检查相关服务器，确认其属于攻击者后台并留存程序、配置文件和任务记录等证据。360 同步发布面向金融机构的专项 AI 安全方案，覆盖风险发现、攻击阻断、攻击诱捕、攻击溯源和应急处置。360 建议企业对银企服务器和前置设备进行<span class="term" data-i="140">网络隔离</span>，启用付款复核、<span class="term" data-i="141">收款方白名单</span>和交易限额，及时轮换支付密钥，清理外包、离职和长期不用的账号。</div><div class="why"><b>新闻分析</b>AI 自动化渗透平台把攻击周期压缩到 12 小时以内，支付机构的防御窗口从数天缩短到数小时。50 余家机构同时受影响说明攻击已批量化，中小支付机构的系统暴露面和账号管理将成为监管和审计重点。安全厂商的溯源能力可能成为金融机构采购的硬性要求。</div></div><div class="it" id="n24"><h3>openJiuwen 的 JiuwenRouter 在模型路由双榜排名第一，成本节省率最高 66.54%</h3><div class="meta"><a href="https://www.qbitai.com/2026/12/519915.html" target="_blank" rel="noopener">量子位</a></div><div class="body">openJiuwen 的 JiuwenRouter 系列近日在两个公开<span class="term" data-i="143">模型路由</span>评测中取得领先。在 <span class="term" data-i="144">LLMRouterBench</span> 性能与成本榜，JiuwenRouter 每轮任务平均分 66.25%，不低于榜上最强单模型的 65.96%，每轮费用从 125.60 美元降至 42.03 美元，成本节省率 66.54%，排名第一；质量优先档平均分最高达到 69.77%，相对最强单模型提升 5.78%。LLMRouterBench 由上海人工智能实验室推出，性能与成本榜为<span class="term" data-i="149">离线回放基准</span>，汇总 13 个候选模型在 10 个数据集上的逐题得分与费用记录，每轮 3,738 题，5 个随机种子取平均。榜单公开数据显示，JiuwenRouter 的 14 档配置全部落在成本—质量<span class="term" data-i="145">帕累托前沿</span>上，估算帕累托距离约 0.000。在 TwinRouterBench 动态榜，面向编程 Agent 的 JiuwenRouterV3 在 <span class="term" data-i="146">SWE-bench Verified</span> 固定 100 题中解出 80 题，解决率在 6 个上榜条目中最高；按榜单锁价，记录的模型费用 17.80 美元，为该榜最低，账单含 12 美元<span class="term" data-i="148">未解罚金</span>共 29.80 美元，Best Overall、Best Budget、Best Value 三项均由其获得。JiuwenRouter 的训练方式是对同一道题计算每个模型的<span class="term" data-i="147">相对优势</span>，即该模型得分减去该题上所有可用模型的平均分，再结合任务类别、语义和格式特征预测每题应选模型与费用。</div><div class="why"><b>新闻分析</b>路由方案把每轮费用从 125.60 美元压到 42.03 美元，说明多模型调度可以显著改变企业调用大模型的成本结构。对同时使用多家模型的企业，路由层可能成为控制账单的关键环节；对模型厂商，被路由选中的频率将直接影响调用量分成。</div></div><div class="it" id="n25"><h3>MiniMax 公开 AI 管家 Bunny 架构：一条主对话最多并行 20 项任务，注意力开销降低 20% 至 68%</h3><div class="meta"><a href="https://www.qbitai.com/2026/12/519897.html" target="_blank" rel="noopener">量子位</a></div><div class="body">MiniMax Code 工程师 ShiJie Xie 发布技术长文，公开 AI 工作管家 Bunny 的核心机制。Bunny 是 MiniMax 于 12 月 6 日 OpenDay 发布、内置于 MiniMax Code 的产品，通过一条可持续数月的<span class="term" data-i="150">主对话</span>最多同时推进 20 项独立任务，并拿掉了“新建对话”按钮。用户在主对话中提需求、在关键节点拍板，验收经 Bunny 初审和汇总后的成果。按 MiniMax 的模拟评测，在 3 至 5 项任务并行场景下，该机制相比人工管理多个独立会话，可将人的注意力开销降低约 20% 至 68%。架构上，用户消息、定时任务和外部通知统一写入<span class="term" data-i="152">收件箱</span>，系统排序合并后由调度器唤醒对应会话，同一会话内串行、不同会话间并行。主对话和任务会话共用 Agent 引擎但可调用工具不同，多任务委派场景下两者 Token 消耗占比约为 1 比 9。任务会话执行完毕后结果先回到收件箱，由本地代码检查目标文件是否存在、结构是否完整、有无未完成占位符，无需消耗 Token；再由<span class="term" data-i="153">协调模型</span>对照原始需求检查交付物，复杂任务可交给独立<span class="term" data-i="154">只读 Agent</span> 复核，未达标则静默打回返工。涉及代码合并、对外发送消息、部署等高风险操作默认停下等待用户授权。面向用户的消息统一经过发件箱分级处理，队列清空后协调模型休眠。Bunny 在上下文窗口用到 60% 时开始异步压缩，并在代码层面限制<span class="term" data-i="155">派单层级</span>，任务会话不能再向下派发。</div><div class="why"><b>新闻分析</b>Bunny 把任务分派、进度跟踪和结果复核交给协调模型，人的注意力从切换窗口转向关键节点拍板。对使用多个智能体的团队，注意力开销下降可能提高并行任务数；但高风险操作仍需授权，说明产品在自动化和可控性之间保留了人工闸门。</div></div><div class="it" id="n26"><h3>腾讯云发布企业级 Token 治理指南：20% 的 AI 任务可能吃掉 80% 的 Token 支出</h3><div class="meta"><a href="https://www.qbitai.com/2026/12/519889.html" target="_blank" rel="noopener">量子位</a></div><div class="body">腾讯云发布《企业级 <span class="term" data-i="156">Token 治理</span>实践指南》，拆解企业 AI 消耗来源，提出按任务算账的治理方法。指南引用 Gartner 预测称，平均而言仅 20% 的 AI 任务就能吃掉企业 80% 甚至更多的 Token 支出。IDC 统计显示，今年上半年中国<span class="term" data-i="157">模型即服务</span>市场规模达到 106.3 亿元，Token 消耗量达到 2857.9 万亿，同比增长约 432.5%。OpenAI 企业 AI 使用报告显示，<span class="term" data-i="158">Agent 类产品</span>贡献的输出 Token 占比在半年内从 38% 升至 76%。指南称，Token 用量上涨可能来自 AI 承担工作更多、处理复杂推理任务，也可能来自同一任务中的重复计算和<span class="term" data-i="162">无效重试</span>。指南以某制造业企业为例，其部署的<span class="term" data-i="159">代码审查智能体</span>因代码协议不兼容陷入频繁报错与重试死循环，短时间内产生巨额非预期账单。指南建议企业将<span class="term" data-i="160">成本归因</span>下沉到具体用例、员工、团队和工作流，并关联到服务、模型以及输入、输出和缓存消耗。此前，Meta 计划从明年 1 月起按岗位给员工发放每月 <span class="term" data-i="161">Token 额度</span>；Salesforce 在 11 月给员工划定每月 100 至 1000 美元不等的 AI 开支上限。据 Manus 公开的工程经验，一个复杂任务通常要跑 50 步以上，跑完一个通用 Agent 任务的模型费用可能达到约 2 美元。Anthropic 数据显示，Claude Code 的企业用户平均每月花费已超过 1000 元。</div><div class="why"><b>新闻分析</b>Token 治理从部门总账下沉到任务级归因，意味着企业 AI 预算管理开始对标云资源成本管理。对 Agent 类产品，死循环和无效重试可能成为账单异常的主要来源；对模型厂商，按岗位限额和路由优化会压低单次调用收入，但可能提高调用频次。</div></div><div class="aside"><b>顺带一提</b>Gartner 的“20% 任务吃掉 80% Token”与帕累托法则同构，但 AI 场景下这部分高消耗任务往往不是核心业务，而是失败重试和长链路 Agent 循环。</div></div><div class="sec"><div class="sh"><span class="n">今日英文</span><span class="c">5 词</span><span class="rule"></span></div><div class="card"><div class="wline"><span class="w">considerably</span><span class="ph">/kənˈsɪdərəbli/</span><span class="mn">相当地、非常</span><span class="pos">adv.</span></div><div class="en">If you didn’t get the Apple Watch you were hoping for this Christmas, you can still treat yourself to one for considerably less ahead of the new year.</div><div class="cn">如果你今年圣诞节没有得到心仪的 Apple Watch，你仍然可以在新年前以低得多的价格犒劳自己一块。</div><div class="tip"><b>值得记的点</b>considerably 是程度副词，常修饰形容词或副词的比较级，如 considerably less/more/better，表示“相当大地”。注意与 considerate（体贴的）区分。</div></div><div class="card"><div class="wline"><span class="w">alleged</span><span class="ph">/əˈledʒd/</span><span class="mn">被指控的、涉嫌的</span><span class="pos">adj.</span></div><div class="en">Singapore has charged Megaspeed, the company tied to the Nvidia scandal, over the alleged illegal transfer of about $162 million in servers containing Nvidia chips.</div><div class="cn">新加坡已对与英伟达丑闻有关的公司 Megaspeed 提出指控，称其涉嫌非法转移价值约 1.62 亿美元、装有英伟达芯片的服务器。</div><div class="tip"><b>值得记的点</b>alleged 常用于法律和新闻语境，表示“尚未证实的”，如 alleged crime/illegal transfer。其动词 allege 常接 that 从句，名词 allegation 指“指控”。</div></div><div class="card"><div class="wline"><span class="w">withdraw</span><span class="ph">/wɪðˈdrɔː/</span><span class="mn">撤回、退出</span><span class="pos">v.</span></div><div class="en">Elizabeth Holmes’ longtime law firm says it&#x27;s withdrawing as the Theranos founder’s legal counsel.</div><div class="cn">伊丽莎白·霍姆斯的长期律师事务所表示，将不再担任这位 Theranos 创始人的法律顾问。</div><div class="tip"><b>值得记的点</b>withdraw 常与 from 连用表示“从……退出”，也可表示“撤回（声明、资金等）”。注意其过去式 withdrew，过去分词 withdrawn，名词 withdrawal。</div></div><div class="card"><div class="wline"><span class="w">venture</span><span class="ph">/ˈventʃər/</span><span class="mn">冒险、风险项目</span><span class="pos">v./n.</span></div><div class="en">Hitching a ride on a microscopic respiratory particle, an influenza virus ventures from an infected person’s lungs.</div><div class="cn">流感病毒搭上微小的呼吸道颗粒的便车，从感染者的肺部向外传播。</div><div class="tip"><b>值得记的点</b>venture 作动词常表示“冒险做某事”，后接 to do 或 into；作名词指“风险项目”，如 venture capital（风险投资）。注意与 adventure（冒险经历）区分。</div></div><div class="card"><div class="wline"><span class="w">frontier</span><span class="ph">/ˈfrʌntɪər/</span><span class="mn">前沿、边界</span><span class="pos">n./adj.</span></div><div class="en">Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it&#x27;s not as simple as it sounds.</div><div class="cn">Perplexity 提供了一种准确衡量前沿 AI 模型能力的方法——但这并不像听起来那么简单。</div><div class="tip"><b>值得记的点</b>frontier 作名词指“边界、前沿”，作定语常表示“前沿的”，如 frontier AI/technology。注意与 front（前面）区分，frontier 更强调探索的未知领域。</div></div></div><div class="epi"><div class="q">我偏爱写诗的荒谬，胜过不写诗的荒谬。</div><div class="a">—— 辛波斯卡《种种可能》</div><h4>这句话在说什么</h4><p>写诗本身很荒诞，不写诗也一样荒诞，因为生活里本来就没什么事经得起推敲。但既然都是荒诞，不如选自己愿意的那种。这句话的关键在“偏爱”：它不下判断，只表明立场——在两种同样说不通的做法里，挑一个自己认的。</p><h4>出处与背景</h4><p>整首诗都是在列举“我偏爱”什么：偏爱电影胜过电视，偏爱猫，偏爱不把一切归咎于理由。</p></div><footer>皇帝请看报 · 每日自动生成<br>2026年12月29日 · 共 26 条<br><div class="fnav"><span class="fbtn toTop" onclick="goTop()">回到顶部</span></div></footer></div><div id="mask" onclick="closeSheet()"></div><div id="sheet"><div class="grab"></div><div class="sw" id="sw"></div><div class="block"><div class="k">什么意思</div><div class="v" id="sg"></div></div><div class="block"><div class="k">背景</div><div class="v" id="sb"></div></div><div class="block"><div class="k">延伸</div><div class="v" id="se"></div></div><div class="close" onclick="closeSheet()">点空白处关闭</div></div><div id="sbox"><div class="shead"><input id="sq" type="text" enterkeyhint="search" placeholder="搜历史报纸，例如：伊朗" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span id="scancel" onclick="closeSearch()">取消</span></div><div id="sres"></div></div><div id="resume"><span class="txt"></span><span class="go" onclick="restart()">从头看</span><span class="x" onclick="hideResume()">&#10005;</span></div><div id="mmask" onclick="closeMenu()"></div><div id="menu"><a class="mb" href="../archive.html">往期</a><button class="mb" onclick="openSearch()">搜索</button><a class="mb" href="../settings.html"><span class="g">&#9881;</span>设置</a></div><script>var T=[{"word": "三审稿", "gloss": "法律草案在常委会审议中第三次修改形成的版本，通常已接近表决阶段。", "background": "中国立法一般经全国人大常委会三次审议后交付表决，一审定框架，二审改条文，三审稿多处理遗留争议并做文字定稿。", "extend": "三审稿内容基本定型，后续变动空间小，可据此判断法律最终会管什么。"}, {"word": "修改决定", "gloss": "不整体重写法律，只用一份决定集中改动若干条款的立法方式。", "background": "对中国人民银行法这类基础性法律，整体修订牵涉面大，采用修改决定可只动争议条款，降低立法成本。", "extend": "修改决定通过后，原法条文按决定逐条替换，读者查条文时需对照决定文本。"}, {"word": "宏观审慎管理", "gloss": "从整个金融体系角度防范系统性风险的监管框架，关注机构共同行为的风险。", "background": "2008年金融危机后成为主要经济体央行核心职能之一，中国自2017年起在央行设立宏观审慎管理局。", "extend": "写入央行法后，央行对房地产、地方债等系统性风险的干预有了明确法律依据。"}, {"word": "数据资产开发利用", "gloss": "把数据作为可确权、可入账、可交易的资产进行管理和运营。", "background": "2024年起财政部推动数据资产入表，国有企业数据资源规模大，如何在国有资产法框架下管理成为立法议题。", "extend": "国企数据资产如何计价、由谁监督，将影响数据要素市场的交易规则。"}, {"word": "法律援助辩护", "gloss": "犯罪嫌疑人、被告人因经济困难等原因，由法律援助机构指派律师为其辩护。", "background": "刑事诉讼法修正草案二审稿扩展其适用阶段，意味着更多诉讼环节可申请指派律师。", "extend": "适用阶段扩大后，侦查、审查起诉阶段的辩护覆盖率将上升，基层法律援助机构案件量增加。"}, {"word": "强制措施", "gloss": "刑事诉讼中限制或剥夺人身自由的措施，包括拘传、取保候审、监视居住、拘留、逮捕。", "background": "草案二审稿完善延长拘留期限的情形，直接关系侦查阶段羁押时长。", "extend": "拘留期限延长条件细化后，侦查机关操作空间与当事人权利保障之间的边界更明确。"}, {"word": "产业工人队伍建设法", "gloss": "拟制定的专门法律，规范产业工人的培养、使用、评价和权益保障。", "background": "由全国人大社会建设委员会提出议案，此前相关要求多以政策文件形式存在，此次上升为法律草案。", "extend": "立法若通过，职业培训、技能等级认定、企业用工责任将有法定依据。"}, {"word": "价格法修正草案", "gloss": "对1998年施行的价格法进行修改的草案，重点规范低价无序竞争等行为。", "background": "现行价格法施行二十余年，对平台低价倾销、恶性补贴等新形态缺乏针对性条款，国务院此次提请修正。", "extend": "若通过，低价竞争行为的认定和处罚将有更明确的法律依据，平台补贴策略需调整。"}, {"word": "人工智能法草案", "gloss": "国务院提请审议的专门立法草案，旨在统筹人工智能发展与安全。", "background": "此前中国已出台生成式人工智能服务管理暂行办法等规章，此次是首次以法律层级立法，具体条文尚未公布。", "extend": "法律层级确立后，模型提供方、应用方的合规义务将从部门规章上升到法律，罚则更重。"}, {"word": "澜沧江－湄公河合作", "gloss": "中国与柬埔寨、老挝、缅甸、泰国、越南六国组成的次区域合作机制。", "background": "2016年正式启动，以政治安全、经济和可持续发展、社会人文为三大支柱，领导人会议每年或隔年举行。", "extend": "此次第五次领导人会议在桂林举行，成果文件将影响六国在水资源、电网、跨境犯罪上的协作安排。"}, {"word": "“3+3”战略对话", "gloss": "中老之间外交、国防、公安三个部门对应三个部门的高层对话机制。", "background": "中老两国在传统双边渠道之外设立的安全与外交协调平台，用于处理边境、执法和战略沟通事务。", "extend": "该机制是两国安全合作的主渠道，网赌电诈联合打击通常在此框架下协调。"}, {"word": "中老铁路", "gloss": "连接中国昆明与老挝万象的铁路，2021年12月全线开通运营。", "background": "全长1000余公里，采用中国标准轨，是中老共建“一带一路”的标志性项目，客货运量持续增长。", "extend": "沿线综合开发启动后，铁路将从运输通道转为产业带，涉及土地、园区和物流布局。"}, {"word": "澜湄电网互联互通", "gloss": "澜沧江—湄公河流域国家之间建设跨境输电线路、实现电力互济的安排。", "background": "流域国家水电资源分布不均，旱季与雨季电力供需差异大，互联互通可提高区域供电稳定性。", "extend": "电网联通推进后，中国电力设备与工程承包企业在东南亚的项目机会增加。"}, {"word": "大湄公河次区域经济合作", "gloss": "亚洲开发银行主导的澜沧江—湄公河流域六国经济合作机制，简称GMS。", "background": "1992年启动，聚焦交通走廊、能源、贸易便利化等领域，领导人会议定期举行。", "extend": "老挝明年主办该会议，中方表态支持，意味着区域基础设施项目的协调节奏将加快。"}, {"word": "零关税政策", "gloss": "中国对老挝等最不发达国家部分输华商品给予的免关税待遇。", "background": "中国自2021年起对建交的最不发达国家98%税目产品实施零关税，老挝是受益国之一。", "extend": "老挝农产品、矿产品对华出口成本降低，中国进口商的选择范围扩大。"}, {"word": "网赌电诈", "gloss": "网络赌博和电信网络诈骗的合称，多由跨境犯罪集团在东南亚园区组织。", "background": "近年老挝、缅甸边境地区成为此类犯罪聚集地，中老警方多次开展联合行动遣返嫌疑人。", "extend": "两国继续联合打击，意味着跨境资金链和人员流动的查处力度将保持高位。"}, {"word": "老中经济走廊", "gloss": "沿中老铁路布局的跨境经济带，涵盖物流、加工、贸易等产业合作。", "background": "老方提出的发展战略，与中国“一带一路”倡议对接，旨在把铁路通道转化为产业走廊。", "extend": "走廊建设推进后，中国企业赴老投资将集中在园区、矿产和农业加工环节。"}, {"word": "民营经济促进法", "gloss": "2025年5月20日施行的专门法律，从公平竞争、投融资、权益保护等方面保障民营经济。", "background": "中国首部专门针对民营经济的法律，此前相关支持多以政策文件和座谈会表态形式出现。", "extend": "法律施行后，民企在招投标、融资、账款回收上的诉求有了法定救济渠道。"}, {"word": "国家重大项目", "gloss": "由中央或省级政府主导立项、投资规模大的基础设施和产业项目。", "background": "此类项目长期以国企为主要参与方，民企准入受资质、资金和隐性门槛限制。", "extend": "46个项目公开推介后，民企能否实际中标，取决于招标条件是否真正放开。"}, {"word": "隐性壁垒", "gloss": "没有明文规定、但实际把特定企业挡在门外的准入限制。", "background": "常见形式包括指定本地企业、设置不合理业绩门槛、差别化资质要求等。", "extend": "破除隐性壁垒的成效，直接影响民企在能源、铁路、核电等领域的实际份额。"}, {"word": "拖欠企业账款", "gloss": "政府机关、国企等采购方逾期未支付给企业的货款或工程款。", "background": "建筑、制造类民企常因账款被拖欠导致现金流紧张，2025年起多部门开展专项清理。", "extend": "账款清理力度加大，对中小型工程承包企业的资金周转影响最直接。"}, {"word": "涉企收费", "gloss": "行政机关、事业单位和行业协会向企业收取的各类费用。", "background": "部分收费项目缺乏依据或标准偏高，增加企业负担，监管要求建立清单并公开。", "extend": "长效监管落地后，企业可对照收费清单判断哪些收费可以拒付或投诉。"}, {"word": "民资入核", "gloss": "允许民间资本投资核电项目的政策安排。", "background": "核电长期由国有资本独家控股，近年逐步向民企开放参股，配套“民资入铁”“民资入电”同步推进。", "extend": "民资进入核电、铁路等领域，意味着这些行业的项目融资结构将出现民企股东。"}, {"word": "亲清政商关系", "gloss": "要求政府与企业家交往既亲近服务、又清白守规矩的关系定位。", "background": "2016年提出，旨在规范政商交往边界，减少寻租空间，同时要求干部主动服务企业。", "extend": "该定位影响地方官员与民企打交道的尺度，也影响企业反映问题的渠道是否畅通。"}, {"word": "城乡居民人均可支配收入比值", "gloss": "城镇居民人均可支配收入除以农村居民人均可支配收入得到的倍数。", "background": "比值越小表示城乡收入差距越小，是衡量城乡融合程度的常用指标，全国水平约2.3至2.4。", "extend": "陕西2.56高于全国平均，说明城乡收入差距仍偏大，缩小空间主要在县域产业和转移支付。"}, {"word": "飞地园区", "gloss": "在行政区外设立、由本地与承接地共建共享收益的产业园区。", "background": "山区县工业用地紧张，通过在条件较好的开发区设园，把加工环节放到外面、基地留在本地。", "extend": "飞地园区的税收和产值如何分成，是县域间利益协调的关键，直接影响县财政。"}, {"word": "聚酰亚胺类单体材料", "gloss": "用于合成聚酰亚胺树脂的原料化学品，聚酰亚胺耐高温、绝缘性好。", "background": "聚酰亚胺广泛用于电子、航天、柔性显示等领域，此前高端单体多依赖进口。", "extend": "神木把煤炭转化为这类材料，意味着煤化工从燃料端向高附加值材料端延伸。"}, {"word": "农村产权流转交易", "gloss": "农村土地经营权、集体资产等通过公开平台挂牌、竞价、签约的交易行为。", "background": "农村资产长期缺乏权属凭证和流通渠道，规范化试点旨在让交易有凭证、有平台、可监管。", "extend": "交易规范化后，农民以土地或集体资产入股、出租的收益更有保障，纠纷也更易追溯。"}, {"word": "医共体", "gloss": "以县级医院为龙头、乡镇卫生院和村卫生室为成员组成的医疗服务共同体。", "background": "旨在推动县级专家下沉、检查结果互认、双向转诊，缓解基层看病难。", "extend": "紧密型医共体达标后，乡镇卫生院能开展的项目增多，患者外流到县城的情况会减少。"}, {"word": "紧密型标准", "gloss": "医共体在人员、财务、业务、药械等方面统一管理的达标要求。", "background": "医共体分紧密型和松散型，紧密型要求牵头医院对成员单位实行人财物统一管理。", "extend": "75个县自评达标，说明基层医疗资源整合已覆盖多数县域，但自评与第三方评估可能有差距。"}, {"word": "秦创原", "gloss": "陕西建设的科技成果转化平台，连接高校院所与产业园区。", "background": "2021年启动，以西安为核心，推动科研成果在省内落地转化。", "extend": "武功县接入秦创原后，杨凌的农科成果可在县域直接落地，缩短转化链条。"}, {"word": "双极带动、多点支撑、三区协同", "gloss": "陕西的区域发展战略，以西安、榆林为两个增长极，各市支撑，关中陕北陕南协同。", "background": "陕西经济长期集中于西安，榆林因能源崛起为第二极，南北差距明显。", "extend": "该战略决定省级资源投向，县域能否获得项目取决于是否被纳入三区协同的定位。"}, {"word": "中央经济工作会议", "gloss": "每年年底由党中央召开的会议，定调下一年经济工作的目标和重点任务。", "background": "会议部署财政、货币、产业、民生等政策方向，随后各部委据此制定具体措施。", "extend": "会议提出的方向会转化为次年发改委、财政部、央行的具体政策，影响企业融资和投资环境。"}, {"word": "民营企业座谈会", "gloss": "由党中央召开的、与民营企业家面对面交流的会议。", "background": "2018年11月首次由习近平总书记提议并主持，2025年2月再次召开，均在社会对民营经济有疑虑时举行。", "extend": "座谈会后的政策跟进，通常体现在融资、准入、账款清理等具体措施上。"}, {"word": "基本经济制度", "gloss": "中国宪法和党章确立的公有制为主体、多种所有制经济共同发展的制度。", "background": "写入宪法和党章，是民营经济合法地位的制度依据，也是回应“民营经济离场论”的核心表述。", "extend": "该制度表述的稳定性，决定民企对长期产权保护的预期。"}, {"word": "义乌发展经验", "gloss": "浙江义乌从专业市场起步、带动民营经济和县域发展的做法总结。", "background": "习近平同志在浙江工作期间11次到义乌调研，推动总结推广该经验。", "extend": "“十五五”开局之年重提该经验，指向县域民营经济和专业市场的政策方向。"}, {"word": "晋江经验", "gloss": "福建晋江以实体经济、品牌和产业集群为核心的发展模式总结。", "background": "习近平同志在福建工作期间七下晋江调研，2002年总结提出。", "extend": "晋江经验强调心无旁骛做主业，与当前制造业民企的政策导向一致。"}, {"word": "两个毫不动摇", "gloss": "毫不动摇巩固和发展公有制经济，毫不动摇鼓励、支持、引导非公有制经济发展。", "background": "党的十六大提出，此后多次写入党代会报告，是民营经济政策的基本表述。", "extend": "该表述每次重申，通常对应民企信心波动期，市场会据此判断政策是否转向。"}, {"word": "医共体", "gloss": "以县级医院牵头、乡镇卫生院和村卫生室为成员组成的医疗服务共同体。", "background": "目标是推动专家下沉、检查互认、双向转诊，让基层能看常见病，减少患者向县城集中。", "extend": "医共体覆盖后，乡镇卫生院的诊疗项目和药品目录会扩大，患者外流减少。"}, {"word": "紧密型标准", "gloss": "医共体在人员、财务、业务、药械等方面实行统一管理的达标要求。", "background": "紧密型要求牵头医院对成员单位人财物统一管理，松散型仅业务协作。", "extend": "75个县自评达标，但自评与第三方评估可能有差距，实际运行效果需看转诊和报销数据。"}, {"word": "县域经济发展统计口径", "gloss": "省级统计部门为考核县域经济而划定的县（市、区）范围。", "background": "陕西将83个县（市、区）纳入该口径，用于比较县域经济总量和增速。", "extend": "纳入口径的县可获得省级考核和政策资源，未纳入的市辖区不在其中。"}, {"word": "农村产权流转交易", "gloss": "农村土地经营权、集体资产等通过公开平台挂牌、竞价、签约的交易行为。", "background": "农村资产长期缺乏权属凭证和流通渠道，规范化试点让交易有凭证、有平台、可监管。", "extend": "交易规范化后，农民以土地或集体资产入股、出租的收益更有保障。"}, {"word": "飞地园区", "gloss": "在行政区外设立、由本地与承接地共建共享收益的产业园区。", "background": "山区县工业用地紧张，通过在条件较好的开发区设园，把加工环节放到外面、基地留在本地。", "extend": "飞地园区的税收和产值分成，是县域间利益协调的关键。"}, {"word": "闲置门面商铺", "gloss": "长期未出租或未使用的临街商业用房。", "background": "商州区登记入库208处，作为可流转资产挂牌交易，盘活后可用于经营或入股。", "extend": "闲置资产盘活后，村集体和产权人可获得租金或分红，但需解决权属和消防等合规问题。"}, {"word": "村级站点", "gloss": "设在行政村的产权交易服务网点，负责登记、咨询和代办。", "background": "商州区正在搭建72个村级站点，形成区、镇、村三级服务网络。", "extend": "村级站点建成后，农民不出村即可办理流转登记，交易成本下降。"}, {"word": "代表名额和选举问题的决定", "gloss": "全国人大通过的、规定下一届全国人大代表总名额及分配原则的文件。", "background": "每届全国人大换届前，由常委会提出决定草案，经大会审议通过后据此分配各省、自治区、直辖市和解放军的名额。", "extend": "名额分配涉及各省人口和少数民族比例，决定下一届代表结构。"}, {"word": "香港特别行政区选举全国人大代表的办法", "gloss": "规定香港如何选举产生全国人大代表的专门办法。", "background": "香港、澳门选举全国人大代表不适用内地选举法，由全国人大另行制定办法，每届换届前修订。", "extend": "办法草案的审议，决定港澳代表的名额、选举方式和候选人资格条件。"}, {"word": "产业工人队伍建设法草案", "gloss": "拟制定的专门法律，规范产业工人的培养、使用、评价和权益保障。", "background": "由全国人大社会建设委员会提出议案，此前相关要求多以政策文件形式存在。", "extend": "立法若通过，职业培训、技能等级认定、企业用工责任将有法定依据。"}, {"word": "教师法修订草案", "gloss": "对现行教师法进行修订的草案，涉及教师队伍建设和待遇保障。", "background": "现行教师法1994年施行，2009年修正，此次由国务院提请修订。", "extend": "修订内容将影响教师资格、编制、待遇和惩戒权的法律边界。"}, {"word": "价格法修正草案", "gloss": "对1998年施行的价格法进行修改的草案，重点规范低价无序竞争。", "background": "现行价格法对平台低价倾销、恶性补贴等新形态缺乏针对性条款。", "extend": "若通过，低价竞争行为的认定和处罚将有更明确的法律依据。"}, {"word": "高水平科技自立自强", "gloss": "在关键核心技术上减少对外依赖、形成自主能力的政策目标。", "background": "“十四五”规划提出，针对芯片、工业软件、高端装备等被卡脖子领域。", "extend": "该目标决定科研经费投向和国产替代的节奏，影响相关产业链企业订单。"}, {"word": "雄安新区", "gloss": "2017年设立的河北国家级新区，承接北京非首都功能疏解。", "background": "定位为创新驱动发展引领区，建设周期长，央企总部和高校医院陆续迁入。", "extend": "雄安建设进度影响京津冀产业布局和北京疏解项目的落地节奏。"}, {"word": "绿色算力", "gloss": "以可再生能源供电、能效较高的数据中心计算能力。", "background": "数据中心耗电量大，内蒙古、贵州等地依托风电光伏和低温气候发展绿色算力。", "extend": "绿色算力布局决定大模型训练和云服务的区域成本，也影响地方电力消纳。"}, {"word": "深中通道", "gloss": "连接深圳与中山的跨海通道，2024年6月通车。", "background": "全长约24公里，集桥、岛、隧于一体，是粤港澳大湾区核心交通枢纽工程。", "extend": "通道通车后，珠江口东西两岸通勤和产业转移成本下降，中山承接深圳外溢。"}, {"word": "城市更新", "gloss": "对城市老旧小区、街区、厂区进行改造提升的政策行动。", "background": "从大拆大建转向存量提质，重点包括加装电梯、管网改造、适老化设施。", "extend": "城市更新资金来自中央补助和地方财政，老旧小区居民直接受益于改造项目。"}, {"word": "粮食主产区", "gloss": "承担国家粮食生产主要任务的省份和地区，如东北、黄淮海等。", "background": "主产区承担耕地保护和粮食产量考核，获得中央转移支付和种粮补贴。", "extend": "主产区政策变化影响种粮补贴、最低收购价和农田水利投入。"}, {"word": "聚酰亚胺类单体材料", "gloss": "用于合成聚酰亚胺树脂的原料化学品，聚酰亚胺耐高温、绝缘性好。", "background": "聚酰亚胺广泛用于电子、航天、柔性显示等领域，此前高端单体多依赖进口。", "extend": "神木把煤炭转化为这类材料，意味着煤化工从燃料端向高附加值材料端延伸。"}, {"word": "煤化工", "gloss": "以煤炭为原料生产化学品、燃料和材料的工业过程。", "background": "传统煤化工以焦炭、甲醇为主，现代煤化工向烯烃、芳烃和高端材料延伸。", "extend": "煤化工向下游延伸后，产品附加值提高，但对技术和环保投入要求也更高。"}, {"word": "秦创原", "gloss": "陕西建设的科技成果转化平台，连接高校院所与产业园区。", "background": "2021年启动，以西安为核心，推动科研成果在省内落地转化。", "extend": "武功县接入秦创原后，杨凌的农科成果可在县域直接落地，缩短转化链条。"}, {"word": "飞地园区", "gloss": "在行政区外设立、由本地与承接地共建共享收益的产业园区。", "background": "山区县工业用地紧张，通过在条件较好的开发区设园，把加工环节放到外面、基地留在本地。", "extend": "飞地园区的税收和产值分成，是县域间利益协调的关键。"}, {"word": "富硒食品", "gloss": "硒含量达到标准、具有营养价值的农产品加工食品。", "background": "陕南秦巴山区土壤富硒，当地将富硒食品作为特色产业培育。", "extend": "富硒食品精深加工后，产品溢价高于初级农产品，但需通过检测认证。"}, {"word": "错位发展", "gloss": "不同区域根据自身条件选择不同产业方向，避免同质竞争。", "background": "县域经济常出现一哄而上搞同一产业的情况，导致低水平重复建设。", "extend": "错位发展能否落实，取决于省级项目审批和考核指标是否区分区域。"}, {"word": "原料输出环节", "gloss": "只把煤炭等资源挖出来卖出去、不做加工的价值链低端环节。", "background": "资源型县域长期停留在原料输出，税收和就业留在本地少，附加值外流。", "extend": "向下游延伸后，县域可获得加工环节的税收和就业，但需承担技术和环保风险。"}, {"word": "暂定税率", "gloss": "在法定税率之外，对特定商品临时适用的税率，通常低于最惠国税率。", "background": "按《进出口关税条例》，国务院关税税则委员会可根据需要，对部分商品在一定期限内实施暂定税率，每年年底公布次年方案，属于常规年度调整。", "extend": "暂定税率有增有减，反映产业政策取向：降税支持进口关键零部件和民生药品，取消部分成熟品类的优惠则保护国内产能。"}, {"word": "最惠国税率", "gloss": "中国对世界贸易组织成员及签有互惠协定国家适用的正常进口税率。", "background": "中国加入世界贸易组织后，对绝大多数贸易伙伴适用最惠国税率，税率水平在入世承诺中已大幅削减，是进口关税的基准档。", "extend": "暂定税率低于最惠国税率，取消暂定税率即意味着回到基准档，进口成本相应上升，影响相关商品的进口意愿。"}, {"word": "本国子目", "gloss": "在海关税则中，中国在六位国际编码之下自行增设的细分税目。", "background": "海关合作理事会的商品编码为六位，各国可在此基础上增设本国子目，用于更精细的统计、监管和差别税率设置。", "extend": "增列钠离子蓄电池、抹茶、智能坐便器等子目，便于统计分析和行业监测，也为后续差别化政策预留了空间。"}, {"word": "气体扩散层", "gloss": "燃料电池膜电极中的关键材料，负责传导气体和电子，成本占比约14%至20%。", "background": "气体扩散层长期依赖进口，2024年关税下调后进口额翻倍，2025年达1877万美元，占国内总需求70%以上，国产替代仍在推进。", "extend": "继续降税可降低燃料电池成本，但进口占比高也意味着供应链仍受制于海外供应，国产化进度是后续关键变量。"}, {"word": "镥-177", "gloss": "一种放射性同位素，用于前列腺癌等肿瘤的靶向放射性治疗药物。", "background": "镥-177标记的药物在国外已广泛用于晚期前列腺癌治疗，可使患者寿命延长15个月以上，国内原料药此前依赖进口。", "extend": "下调原料药关税有助于降低国内核医学治疗成本，但放射性药物的生产、配送和临床使用还受资质与设施限制。"}, {"word": "人工晶状体", "gloss": "白内障手术中植入眼内替代天然晶状体的光学器件，分单焦和多焦等类型。", "background": "我国白内障患者约1.65亿人，60岁以上人群患病率接近80%，每年手术约500万例，高端人工晶状体此前进口税率4%。", "extend": "高端产品税率降至2%可降低采购成本，单焦产品不降税则避免低价进口冲击，政策在减轻患者负担与保护国产之间取平衡。"}, {"word": "SDK", "gloss": "软件开发工具包，嵌入APP中提供支付、推送、统计等功能的代码组件。", "background": "大量APP通过第三方SDK实现功能，SDK若违规收集信息，会波及接入它的众多APP，因此监管将SDK单独纳入检测范围。", "extend": "SDK违规往往一次影响多个应用，通报SDK意味着开发者需要核查所接入组件的合规性，整改压力会沿供应链传导。"}, {"word": "第三方检测机构", "gloss": "受监管部门委托，对APP收集使用个人信息行为进行技术检测的独立机构。", "background": "工信部自2019年起持续开展APP侵害用户权益专项整治，检测工作由具备资质的第三方机构承担，检测结果作为通报依据。", "extend": "检测发现的问题类型和批次变化，反映监管重点从强制授权、频繁索权向窗口乱跳转、违规收集等更隐蔽行为延伸。"}, {"word": "复测", "gloss": "对上一批被通报的APP再次检测，确认其是否完成整改。", "background": "通报后企业有整改期，监管部门会组织复测，未通过的由应用分发平台下架，形成通报、整改、复测、下架的闭环。", "extend": "上批34款中8款复测仍存在问题，说明部分企业整改流于形式，后续下架和处置力度可能加大。"}, {"word": "应用分发平台", "gloss": "提供APP下载和上架服务的平台，如各手机厂商应用商店。", "background": "按监管要求，应用分发平台对上架APP负有审核责任，对被通报且未整改的应用需执行下架处理。", "extend": "平台执行下架的力度直接影响通报的威慑力，若平台审核不严，违规APP可能换个渠道继续分发。"}, {"word": "个人信息保护系列专项行动", "gloss": "中央网信办、工信部、公安部联合开展的年度个人信息保护专项治理行动。", "background": "该行动自2021年起连续开展，每年确定重点治理领域，2026年行动覆盖APP、SDK违规收集使用个人信息等问题。", "extend": "专项行动为各部门联合执法提供框架，通报批次和处置措施均依托该行动展开，后续批次仍会按此节奏推进。"}, {"word": "强制性国家标准", "gloss": "必须执行的国家标准，违反将承担法律责任，区别于推荐性标准。", "background": "国家标准分强制性和推荐性两类，强制性标准涉及人身健康和生命财产安全，化妆品标签国标属于此类，企业必须遵守。", "extend": "强制性标准一旦实施，不符合标签要求的化妆品将不得生产销售，企业需在2029年前完成包装和标签的合规改造。"}, {"word": "化妆品监督管理条例", "gloss": "2021年实施的化妆品监管行政法规，重构了化妆品注册备案、生产经营和标签管理体系。", "background": "该条例替代了1990年代的化妆品卫生监督条例，确立了注册人备案人制度，是现行化妆品监管的基础性法规。", "extend": "条例实施后配套的标签管理办法和新国标陆续出台，形成法规、办法、标准三层体系，企业合规依据更明确。"}, {"word": "注册备案", "gloss": "化妆品上市前向药监部门申请注册或办理备案的准入程序。", "background": "特殊化妆品实行注册管理，普通化妆品实行备案管理，截至2026年11月我国注册备案品种超过275万个，数量庞大。", "extend": "标签新国标与注册备案信息挂钩，标签内容需与备案资料一致，监管可通过标签追溯产品责任主体。"}, {"word": "儿童化妆品标志", "gloss": "儿童化妆品包装上必须标注的专用标志，用于与成人化妆品区分。", "background": "国家药监局2021年发布儿童化妆品标志“小金盾”，要求儿童化妆品在包装显著位置标注，新国标将其纳入标签强制要求。", "extend": "标志和安全警示用语强制标注后，消费者识别儿童化妆品的依据更明确，企业混用成人配方标注的空间收窄。"}, {"word": "标注逻辑", "gloss": "标签上各项信息的排列、表述和对应关系所遵循的规则。", "background": "现行2008年版国标侧重标注项目清单，新国标强调标注逻辑，要求信息之间可对应、可追溯，便于监管核查。", "extend": "标注逻辑变化意味着企业不能只满足于“标了”，还要保证标签内容与备案资料、实际配方一致，合规要求提高。"}, {"word": "现货黄金", "gloss": "即时交割的黄金交易价格，是国际金价的主要报价基准。", "background": "国际现货金价通常以伦敦市场报价为基准，按美元/盎司计价，反映全球黄金即时供需和金融属性。", "extend": "现货金价是央行购金、ETF资金流向和美元走势的综合反映，其年度涨跌直接影响黄金相关投资品的收益。"}, {"word": "联邦基金利率目标区间", "gloss": "美联储设定的银行间隔夜拆借利率的目标范围，是其货币政策的核心工具。", "background": "美联储通过公开市场操作将实际利率维持在目标区间内，2026年两次加息后区间升至4.00%至4.25%。", "extend": "利率走高提高持有黄金的机会成本，是2026年金价回落的主要压力来源，2027年加息节奏仍是关键变量。"}, {"word": "净购金量", "gloss": "全球央行买入黄金减去卖出黄金后的净增持数量。", "background": "世界黄金协会按季度统计各国央行黄金储备变动，2026年前三季度全球央行净购金675吨，远高于此前十年年均500吨水平。", "extend": "央行购金属于中长期配置行为，对金价形成底部支撑，其持续性取决于去美元化和储备多元化进程。"}, {"word": "机会成本", "gloss": "因选择持有某项资产而放弃的其他投资所能带来的收益。", "background": "黄金不产生利息，利率上升时持有黄金相对于持有生息资产的机会成本上升，资金会从黄金流向债券等资产。", "extend": "2026年美债收益率走高与美元走强叠加，推高了持有黄金的机会成本，是金价回撤的重要机制。"}, {"word": "黄金ETF", "gloss": "以黄金为基础资产、在交易所上市交易的基金，资金流向反映机构配置意愿。", "background": "黄金ETF持仓变化是观察机构投资者情绪的高频指标，高盛预计2027年下半年货币政策转松后ETF资金将回流。", "extend": "ETF资金回流可能成为金价反弹的增量买盘，但其节奏取决于美联储政策转向的时点和幅度。"}, {"word": "Sensor Tower", "gloss": "移动应用市场数据监测机构，提供手游收入、下载量等估算数据。", "background": "Sensor Tower通过应用商店公开信息和模型估算手游流水，其数据被行业广泛引用，但属于估算值而非企业官方披露。", "extend": "引用其数据时需注意口径为移动端估算收入，不含PC和主机端，实际营收上限可能更高。"}, {"word": "ARPU", "gloss": "每用户平均收入，衡量单个用户贡献营收水平的指标。", "background": "ARPU常用于比较不同市场的付费能力，日本、韩国、美国属于高ARPU成熟市场，用户付费深度高于新兴市场。", "extend": "日韩美三国贡献近八成海外收入，说明该产品收入集中度高，单一市场政策或竞争变化会放大营收波动。"}, {"word": "跨IP联动", "gloss": "游戏与其他动漫、影视等知识产权合作，推出联动角色或内容的运营方式。", "background": "联动是二次元游戏拉新和拉动流水的重要手段，通常选择与游戏调性匹配的IP，在版本节点集中投放。", "extend": "联动首日流水和榜单排名是检验运营效果的指标，但联动依赖IP授权，成本和续约不确定性较高。"}, {"word": "多端发行", "gloss": "同一游戏在移动端、PC端、主机端等多个平台同步或分阶段上线。", "background": "二次元游戏近年从纯移动端转向跨端，PC和主机端用户付费深度更高，可延长产品生命周期。", "extend": "跨端发行抬高研发和适配成本，但能扩大用户池并提高营收上限，是头部产品竞争的主要方向。"}, {"word": "Steam同时在线人数峰值", "gloss": "Steam平台上一款游戏同一时刻在线玩家数的最高值。", "background": "Steam公开显示实时在线人数，峰值数据常被用来衡量PC端热度和版本更新效果，但不等同于销量。", "extend": "峰值49497人反映版本节点带来的集中回流，能否维持取决于后续内容更新和留存，单次峰值不代表长线表现。"}, {"word": "全无人驾驶订单", "gloss": "车内无安全员、完全由系统驾驶的网约车订单。", "background": "萝卜快跑自2021年推出，2024年在武汉实现跨江运营，全无人订单量曾是百度财报披露的核心运营指标。", "extend": "订单量从财报中消失，意味着该业务在集团层面的披露优先级下降，扩张节奏和资源投入可能同步调整。"}, {"word": "运营区域", "gloss": "自动驾驶出租车获准提供载客服务的具体地理范围。", "background": "自动驾驶出租车需在地方政府划定的测试和示范区域内运营，区域范围由地方交通和工信部门审批确定。", "extend": "运营区域收缩或停留在郊区，直接影响订单密度和单均成本，也反映地方审批与安全评估的节奏。"}, {"word": "Robotaxi", "gloss": "自动驾驶出租车，由系统完成驾驶并提供载客服务的出行方式。", "background": "国内Robotaxi玩家包括百度萝卜快跑、文远知行、小马智行等，2026年小鹏也向公众开放首批运营区域。", "extend": "广州黄埔同时聚集多家Robotaxi运营方，区域重叠会摊薄单家订单，先发优势可能被后来者稀释。"}, {"word": "道路测试阶段", "gloss": "自动驾驶车辆在取得载客运营许可前，在指定道路进行技术验证的阶段。", "background": "自动驾驶落地通常经过道路测试、示范运营、商业化运营等阶段，海外城市多处于测试或示范阶段。", "extend": "萝卜快跑30座城市中包含部分仍处道路测试阶段的海外城市，实际可创收的运营城市数量少于布局数。"}, {"word": "单周订单峰值", "gloss": "一周内完成的订单量最高值，用于反映业务短期热度。", "background": "百度曾在财报中同时披露季度订单量和单周订单峰值，2026年二季度起两项数据均不再公布。", "extend": "披露口径收缩通常发生在业务指标走弱或战略调整期，外部难以再跟踪其订单规模的真实变化。"}, {"word": "民防", "gloss": "墨西哥负责灾害预防、应急响应和救援协调的公共安全体系。", "background": "墨西哥民防体系由联邦和州级民防部门组成，企业需遵守民防法规，接受消防和应急设施检查。", "extend": "中资工厂在墨西哥需同时满足安全生产、消防和民防三套要求，任一环节不合规都可能在事故后加重责任。"}, {"word": "生产主体责任", "gloss": "企业作为生产经营单位，对安全生产和消防安全承担的第一位责任。", "background": "中国安全生产法确立企业主体责任制度，海外中资企业同样需按当地法规落实，否则事故后可能面临处罚和赔偿。", "extend": "主体责任落实不到位，不仅导致事故损失，还可能影响企业当地经营资质和保险理赔。"}, {"word": "自动喷淋系统", "gloss": "火灾发生时自动喷水灭火的固定消防设施。", "background": "工业厂房通常要求安装自动喷淋、火灾报警等设施，并定期检测维护，确保关键时刻可用。", "extend": "设施是否正常维护直接影响火灾初期控制效果，也是事故调查中认定责任的重要依据。"}, {"word": "免责条款", "gloss": "保险合同中约定保险公司不承担赔偿责任的条款。", "background": "企业投保财产险时，免责条款列明不赔情形，如违规操作、未按规定维护消防设施等，投保前需逐条核对。", "extend": "火灾后能否顺利理赔，取决于是否触发免责条款，提前了解保障范围和理赔条件可减少损失。"}, {"word": "领事保护与协助电话", "gloss": "中国驻外使领馆为海外中国公民提供紧急求助的联系电话。", "background": "外交部设有全球领事保护与服务应急热线，各驻外使领馆公布24小时领保电话，用于处理海外突发安全事件。", "extend": "中资企业在海外发生火灾等事故后，及时向领馆报告有助于获得协助和后续协调。"}, {"word": "自动生效", "gloss": "总统既不签署也不否决法案时，法案在法定期限届满后自行成为法律。", "background": "美国宪法规定总统有10天时间处理国会通过的法案，超期未签且国会仍在会期，法案自动生效，总统无法再行使否决权。", "extend": "这意味着特朗普的表态不会阻止法案落地，但可能影响后续执法力度和配套细则。"}, {"word": "Truth Social", "gloss": "特朗普旗下公司运营的社交平台，特朗普在此发布政策表态。", "background": "该平台2022年上线，是特朗普发布人事、政策信息的常用渠道，其内容常被媒体作为一手信源引用。", "extend": "政策信号从社交平台发出、再由媒体转述，已成为观察美国政策走向的固定路径。"}, {"word": "CNBC", "gloss": "美国商业新闻频道，专注财经和市场报道。", "background": "CNBC隶属康卡斯特旗下，是美国主流财经媒体，常率先报道政策和企业动态。", "extend": "该报道是特朗普决定的最早信源，后续官方文本公布前，媒体转述是主要依据。"}, {"word": "AI芯片", "gloss": "专门用于人工智能训练和推理计算的处理器，以GPU为主。", "background": "英伟达的A100、H100、H200等型号是主流产品，美国管制主要针对这类高算力芯片及其对华出口。", "extend": "芯片供应直接决定大模型训练规模和成本，管制松紧会影响中国企业的算力获取路径。"}, {"word": "出口管制", "gloss": "一国通过法律或行政手段，限制本国企业向特定国家或实体出口特定商品、技术和服务的制度。", "background": "美国出口管制体系主要由商务部工业与安全局执行，依据《出口管制改革法》等法律，对芯片、软件、设备等物项实施许可管理。近年来对华半导体出口管制多次升级，涉及先进制程芯片和制造设备。", "extend": "出口管制不同于关税，它不直接征税，而是通过许可证审批决定能否交易。违反者可能面临刑事处罚。企业通常需要判断物项是否受控、最终用户和用途是否合规。"}, {"word": "国会", "gloss": "美国联邦立法机构，由参议院和众议院组成，负责制定法律、批准预算和监督行政部门。", "background": "美国法案须经参众两院通过后送交总统签署。总统可签署、否决，或不签署也不否决。若总统在10天内不行动且国会仍在会期，法案自动成为法律。国会也可通过三分之二多数推翻总统否决。", "extend": "国会两院席位分配不同：参议院每州2席，众议院按人口比例分配。法案在成为法律前需经过委员会审议、辩论、修正和表决等程序，两院版本需协调一致。"}, {"word": "刑事指控", "gloss": "检方以犯罪为由向法院提起的正式起诉，区别于行政处罚。", "background": "新加坡刑事指控由总检察署提起，被告需出庭应诉，罪名成立可面临罚款或监禁。", "extend": "刑事程序意味着公司和个人都可能被追责，与单纯的出口违规行政处罚性质不同。"}, {"word": "非法转运", "gloss": "将受管制商品经第三地转手，规避原产国出口限制的行为。", "background": "美国对华芯片管制后，部分芯片经新加坡、马来西亚等地转运，美方多次要求相关国家加强执法。", "extend": "转运链条上的中间商和物流企业面临合规审查，东南亚成为管制执法的重点区域。"}, {"word": "英伟达", "gloss": "美国GPU厂商，其AI芯片是出口管制的核心标的。", "background": "英伟达占据AI训练芯片主要市场份额，其高端产品对华出口受限，催生了转运和替代需求。", "extend": "英伟达的合规记录和供应链管理受到美国监管关注，相关案件可能影响其区域销售安排。"}, {"word": "出口调查", "gloss": "美国商务部等机构对涉嫌违反出口管制行为的调查程序。", "background": "美国出口管制由商务部工业与安全局主导，调查可导致实体清单列入、罚款等后果。", "extend": "新加坡案件与美国调查并行，说明同一批货物可能面临多国法律追责。"}, {"word": "服务器", "gloss": "数据中心里承担计算和存储任务的高性能计算机，通常成排部署，单台价格从数万美元到数十万美元不等。", "background": "本案涉案的是装有英伟达加速芯片的服务器整机，而非单颗芯片。整机出口受管制，是因为芯片装进服务器后仍可被转售到受限地区，监管因此把整机也纳入管控范围。", "extend": "服务器与普通电脑的差别在于持续运行、可远程管理、支持多机互联。出口管制实践中，整机与芯片往往适用不同税则号和许可要求。"}, {"word": "再次出庭", "gloss": "刑事案件中被告在首次提讯后按法院排期再次到庭，通常涉及答辩、证据交换或保释条件审议。", "background": "新加坡刑事程序一般先由法院提讯并确定后续日期，被告可申请延期以准备辩护。本案定于2月下旬再次出庭，具体指控罪名尚未公布，届时可能披露更多案由细节。", "extend": "跨境经济犯罪案件中，被告常同时面对多国调查，出庭日期与调查进度相互牵制。缺席或延期可能影响保释安排和资产冻结措施。"}, {"word": "AI音乐", "gloss": "用人工智能生成或辅助创作的音乐内容，包括人声合成和演奏合成。", "background": "近年生成式模型可模仿歌手音色和乐器演奏，韩国音乐产业对此争议集中在授权和分成。", "extend": "表演者的声音和录音成为训练数据来源，授权规则直接影响其收入分配。"}, {"word": "深度伪造", "gloss": "用AI合成逼真的人声、影像等内容的技术，此处指模仿歌手声音。", "background": "深度伪造技术可复制歌手音色制作歌曲，韩国已出现相关纠纷，行业要求平台披露和分成。", "extend": "82.3%受访者认为深度伪造内容产生收益时原歌手应获分成，分成比例争议集中在30%以上。"}, {"word": "授权", "gloss": "权利人同意他人使用其声音、录音等素材的法律行为。", "background": "韩国现行著作权法对声音和表演者权利的保护有限，行业调查显示八成以上要求事先授权。", "extend": "授权规则若立法，将改变音乐平台和AI公司的训练数据获取方式。"}, {"word": "销售额分成", "gloss": "按AI音乐产品销售收入的一定比例向权利人支付报酬。", "background": "调查中59.7%受访者倾向此方式，高于固定报酬加浮动分成的40.0%和按使用次数收费的28.7%。", "extend": "分成模式决定表演者能否从AI音乐市场获得持续收入，是后续立法谈判的核心。"}, {"word": "训练数据", "gloss": "用于训练AI模型的原始素材，此处指音乐表演者的录音。", "background": "AI音乐模型依赖大量录音训练，47.9%受访者不清楚自己的录音是否被使用，6.0%遭遇未经授权使用。", "extend": "训练数据授权和披露要求将影响AI音乐公司的数据获取成本和合规安排。"}, {"word": "物理AI", "gloss": "让AI在真实物理环境中感知、决策并执行动作的技术方向。", "background": "与纯软件AI不同，物理AI需要传感器、执行器和边缘计算配合，应用于机器人和自动驾驶。", "extend": "LG Innotek借此展示从传感、连接到边缘计算的完整链路，争夺机器人和自动驾驶供应链份额。"}, {"word": "多模态视觉传感器", "gloss": "把多种传感器集成到一个模组中，同时处理不同类型感知数据的器件。", "background": "传统摄像头在暗光或强光下感知受限，多模态方案集成多种传感并内置计算能力，适配不同机器人平台。", "extend": "该产品面向机器人头部安装，影响机器人在复杂光照环境下的感知可靠性。"}, {"word": "灵巧手", "gloss": "能根据物体尺寸和形状调节抓握力度的机器人手部方案。", "background": "灵巧手结合微型执行器和触觉传感算法，是人形机器人精细操作的关键部件。", "extend": "灵巧手方案竞争集中在执行器精度和触觉反馈，LG Innotek借此进入人形机器人供应链。"}, {"word": "传感器聚合模组", "gloss": "把摄像头、雷达、激光雷达等传感器数据集中预处理的车载模组。", "background": "自动驾驶传感器数据量大，聚合模组可减轻中央计算单元负担，简化线束和电子控制单元架构。", "extend": "该模组采用低功耗风冷设计，面向自动驾驶边缘计算，影响整车电子架构设计。"}, {"word": "激光雷达", "gloss": "用激光测量距离和物体形状的传感器，自动驾驶常用。", "background": "激光雷达与摄像头、雷达互补，提供高精度三维环境感知，成本是量产的主要制约。", "extend": "传感器聚合模组需兼容激光雷达数据，其接口和预处理能力影响自动驾驶方案集成。"}, {"word": "Applied Intuition", "gloss": "美国自动驾驶软件公司，提供仿真和验证工具。", "background": "该公司为车企和自动驾驶公司提供软件平台，此次与LG Innotek合作运行演示车。", "extend": "合作演示车搭载LG Innotek自研摄像头和雷达，用于验证传感器在行驶中的实时采集性能。"}, {"word": "CES 2027", "gloss": "2027年1月在美国拉斯维加斯举行的消费电子展。", "background": "CES是全球主要科技展会，厂商在此发布新产品，LG Innotek在拉斯维加斯会议中心西厅设展位。", "extend": "展出的约40款产品反映LG Innotek在机器人和自动驾驶供应链的布局方向。"}, {"word": "三防手机", "gloss": "同时具备防水、防尘、防摔能力的手机，面向户外作业和工业巡检。", "background": "三防手机在加固边角、密封和耐温上做专门设计，主要卖给物流、制造、巡检等企业客户。", "extend": "企业采购看重耐用性和更新周期，XCover 8的八年更新支持影响其替换周期和总成本。"}, {"word": "骁龙4 Gen 6", "gloss": "高通面向中低端手机的处理器型号。", "background": "XCover 8放弃联发科天玑6100+改用该芯片，单核性能比上一代高40%以上。", "extend": "处理器更换影响企业应用的兼容性和性能，也改变三星的芯片供应关系。"}, {"word": "LPDDR5", "gloss": "低功耗内存标准，用于移动设备。", "background": "LPDDR5相比前代提升带宽并降低功耗，XCover 8搭载该内存。", "extend": "内存规格影响多任务和工业应用的响应速度，是企业采购的参考项。"}, {"word": "IP65和IP68", "gloss": "防尘防水等级标准，数字越大防护越强。", "background": "IP65防尘和防喷水，IP68可浸水，XCover 8同时具备两种防护。", "extend": "防护等级决定手机能否在潮湿、多尘的作业环境中使用。"}, {"word": "系统升级", "gloss": "手机操作系统大版本更新，影响功能和安全补丁。", "background": "XCover 7提供四次系统升级和五年安全更新，XCover 8提升为八次系统升级和八次安全更新。", "extend": "更新周期延长意味着企业设备可用寿命增加，减少更换频率和采购支出。"}, {"word": "Galaxy XCover 8 Pro Scan", "gloss": "三星本月早些时候曝光的三防手机型号，带专用扫描器。", "background": "该型号定位高于XCover 8，面向需要专用扫描功能的企业团队。", "extend": "两款机型形成高低搭配，XCover 8面向不愿为扫描器额外付费的客户。"}, {"word": "密码分析", "gloss": "研究如何在不掌握密钥的情况下破解加密系统或找到其弱点的学科。", "background": "现代密码学依赖数学难题保证安全，密码分析则试图找到高效解法或利用实现漏洞。AI 在数学推理上的进步使这类研究门槛下降，促使厂商限制相关能力。", "extend": "银行、支付、通信等依赖加密的行业，其安全假设可能因 AI 辅助的密码分析而需要重新评估。"}, {"word": "计算困难性假设", "gloss": "密码学安全的基础前提：某些数学问题在现有计算能力下难以在合理时间内求解。", "background": "RSA、椭圆曲线等加密方案的安全性都建立在这类假设上。一旦假设被推翻，依赖它的加密体系将面临系统性风险。", "extend": "AI 若找到更高效的数学算法，可能动摇这些假设，推动后量子密码迁移加速。"}, {"word": "后量子密码迁移", "gloss": "将现有加密系统替换为能抵抗量子计算机攻击的新算法的过程。", "background": "美国国家标准与技术研究院已发布后量子密码标准。原计划用数年完成迁移，因 AI 发现底层数学弱点，时间表被提前至 2027 年上半年。", "extend": "金融机构、云服务商和软件更新系统都需要在期限内完成算法替换，否则可能面临长期解密风险。"}, {"word": "Claude Opus 5.6", "gloss": "Anthropic 发布的旗舰大模型版本，对密码学相关数学研究收紧了安全限制。", "background": "该版本在发布后触发安全机制时可能自动降级回 5.5。Anthropic 称受影响会话占比不到 0.1%，但评测显示研究级数学题正确率仅 55.1%。", "extend": "模型厂商对数学能力的限制正在影响科研人员使用 AI 辅助证明和算法研究的可行性。"}, {"word": "MathArena", "gloss": "专门评测大模型数学能力的公开评测平台。", "background": "该平台用改编自 arXiv 论文的研究级数学题测试模型。在 Claude Opus 5.6 发布后，其 49 道题的正确率仅为 55.1%，显示安全限制对科研场景的误伤。", "extend": "评测结果说明厂商的安全护栏可能同时削弱模型在正常数学研究中的表现。"}, {"word": "理论计算机科学", "gloss": "研究计算复杂性、算法可能性等基础问题的学科，不直接面向工程实现。", "background": "谷歌将研究不同计算复杂性类别差距的工作纳入限制范围，只要可能影响密码学安全。这扩大了安全护栏对基础研究的覆盖。", "extend": "高校和科研机构的理论研究可能因模型拒答而受阻，需要寻找替代工具或申请例外。"}, {"word": "使用政策", "gloss": "模型厂商规定用户可以使用和禁止使用其产品的规则文件。", "background": "OpenAI 在 12 月 17 日更新使用政策，将可能实质性推动密码攻击的数学研究列入禁区。政策更新通常先于技术限制生效。", "extend": "企业用户需要对照政策调整内部 AI 使用规范，避免违规调用导致账号受限。"}, {"word": "银企直连", "gloss": "企业财务系统与银行系统直接对接、自动发起付款和查询的通道。", "background": "企业通过银企直连系统向银行发送付款指令，交易经过企业数字证书认证。攻击者入侵企业侧系统后可篡改指令，银行侧未必能及时识别异常。", "extend": "使用银企直连的企业需要检查系统暴露面、付款复核和密钥轮换机制。"}, {"word": "AI 蜜罐", "gloss": "模拟真实业务环境、诱使攻击者暴露工具和路径的诱捕系统。", "background": "360 的“仪天阵”在捕获攻击时模拟真实业务环境，完整记录攻击者的扫描、入侵和系统控制过程，为溯源提供证据。", "extend": "蜜罐记录的攻击工具和路径可用于更新企业防御规则，缩短发现和处置时间。"}, {"word": "自动化渗透平台", "gloss": "能自动对目标执行扫描、漏洞尝试、权限验证和报告生成的攻击工具平台。", "background": "该平台内置 22 万余条漏洞记录和近 1.2 万条漏洞利用样本，任务列表显示 100 多个攻击任务指向 700 多个企业域名。", "extend": "攻击门槛降低后，中小支付机构可能成为批量攻击目标，防御需要具备机器速度。"}, {"word": "出款通道验证", "gloss": "攻击者确认能够通过企业支付系统实际划出资金的操作步骤。", "background": "多起攻击任务从侦察到完成出款通道验证仅用约 12 小时，企业发现攻击和启动应急处置的时间窗口被大幅压缩。", "extend": "付款复核、收款方白名单和交易限额是压缩攻击者出款窗口的直接手段。"}, {"word": "网络隔离", "gloss": "将银企服务器和前置设备与互联网及其他网络分隔开的安全措施。", "background": "360 建议企业对银企服务器和前置设备进行网络隔离，减少攻击者从外部直接触达支付系统的路径。", "extend": "隔离后仍需管理外包和离职账号，避免内部权限被利用。"}, {"word": "收款方白名单", "gloss": "只允许向预先登记过的收款账户付款的管控措施。", "background": "攻击者篡改付款指令后，白名单可以阻止资金流向未登记账户。360 建议将其与付款复核、交易限额配合使用。", "extend": "白名单需要定期维护，否则可能影响正常业务付款效率。"}, {"word": "支付前置机", "gloss": "企业侧用于连接银行支付系统的专用服务器或设备。", "background": "支付前置机通常暴露在特定网络位置，是攻击者进入银企直连链路的常见入口。360 建议对其进行网络隔离和持续检测。", "extend": "前置机的漏洞和弱口令是攻击者批量扫描的重点目标。"}, {"word": "模型路由", "gloss": "在多个候选大模型之间为每道题或每个步骤选择调用哪一个的调度机制。", "background": "不同模型在难度、价格和擅长的题型上差异很大。路由机制根据题目特征分配模型，目标是在质量不降的前提下降低总费用。", "extend": "企业调用多个模型时，路由层直接影响账单和任务成功率。"}, {"word": "LLMRouterBench", "gloss": "上海人工智能实验室推出的模型路由大规模基准与统一评测框架。", "background": "其性能与成本榜汇总 13 个候选模型在 10 个数据集上的逐题得分与费用，每轮 3,738 题，5 个随机种子取平均，用于比较路由方法的质量和成本。", "extend": "该榜单为路由方案提供了可复现的横向比较口径，企业选型时可参考其配置档位。"}, {"word": "帕累托前沿", "gloss": "在成本和质量的二维比较中，不存在另一方案同时更便宜且得分不低的配置集合。", "background": "JiuwenRouter 的 14 档配置全部落在该前沿上，榜单估算帕累托距离约 0.000，意味着每一档都不能被成本更低且得分不低的方案替代。", "extend": "落在前沿上说明该路由在给定成本下没有明显的质量浪费，但具体档位仍需按业务预算选择。"}, {"word": "SWE-bench Verified", "gloss": "用于评测编程智能体解决真实软件工程问题的固定题目集。", "background": "TwinRouterBench 动态榜使用其中固定 100 题，JiuwenRouterV3 解出 80 题，解决率在 6 个上榜条目中最高，记录模型费用 17.80 美元为榜内最低。", "extend": "编程智能体的路由效果直接影响开发团队使用 AI 写代码的单任务成本。"}, {"word": "相对优势", "gloss": "某模型在某道题上的得分减去该题所有可用模型平均分后的差值。", "background": "所有模型都能答对的题相对优势接近零，只有部分模型答对、部分答错的题才能提供有效区分信号，用于训练路由模型。", "extend": "这一训练信号决定了路由能否在难题上把预算分配给真正需要的模型。"}, {"word": "未解罚金", "gloss": "评测榜单对未解决题目额外计入的惩罚性费用。", "background": "TwinRouterBench 账单含 12 美元未解罚金，JiuwenRouterV3 总费用为 29.80 美元。罚金机制防止路由通过少做难题来压低账面费用。", "extend": "罚金存在时，路由需要在解决率和费用之间做更真实的权衡。"}, {"word": "离线回放基准", "gloss": "用预先记录的逐题得分和费用数据模拟路由决策的评测方式。", "background": "LLMRouterBench 性能与成本榜汇总 13 个候选模型在 10 个数据集上的逐题记录，路由器只能看到题面文本和可用模型列表，为每道题选定一个模型。", "extend": "离线回放结果不等同于线上实时表现，企业上线前仍需用自己的流量验证。"}, {"word": "主对话", "gloss": "Bunny 中持续数月、统一承载用户需求和多任务协调的长期会话。", "background": "产品拿掉了“新建对话”按钮，用户不再为每个任务开新窗口，需求由主对话判断归属项目并派发。", "extend": "长期主对话的上下文管理成为产品稳定性的关键，压缩策略直接影响任务记忆是否丢失。"}, {"word": "事件驱动架构", "gloss": "系统以事件为触发单位、由调度器按事件唤醒对应处理流程的架构方式。", "background": "Bunny 将用户消息、定时任务和外部通知统一写入收件箱，排序合并后由调度器唤醒会话，同一会话串行、不同会话并行。", "extend": "这种架构决定了多任务并行的调度顺序和资源占用方式。"}, {"word": "收件箱", "gloss": "Bunny 中统一接收用户消息、定时任务和外部通知的事件队列。", "background": "任务会话执行完毕后结果先回到收件箱，再次唤醒主对话进行验收。队列清空且无新事件时，协调模型进入休眠。", "extend": "收件箱的分级和排序影响哪些任务先被处理、哪些结果先推送给人。"}, {"word": "协调模型", "gloss": "Bunny 中负责判断需求归属、派发任务和验收交付物的模型。", "background": "协调模型对照用户原始需求检查实际交付物，未达标则静默打回原任务返工。它不承担具体执行，只负责调度和复核。", "extend": "协调模型的判断质量决定了返工率和用户需要介入的频率。"}, {"word": "只读 Agent", "gloss": "只能读取信息、不能修改文件或执行写操作的复核用智能体。", "background": "复杂任务可交给独立的只读 Agent 复核，避免复核过程本身改动交付物。", "extend": "只读权限设计降低了复核环节引入新错误的风险。"}, {"word": "派单层级", "gloss": "任务从主对话向下委派时允许的层级深度。", "background": "Bunny 在代码层面限制主对话可以派发任务，但任务会话不能再向下派发，避免关键信息在多轮转述中丢失。", "extend": "层级限制减少了信息失真，但也限制了更复杂的多级任务拆解。"}, {"word": "Token 治理", "gloss": "企业对大模型调用产生的 Token 消耗进行归因、限额和优化的管理方法。", "background": "腾讯云指南提出将成本归因下沉到用例、员工、团队和工作流，并关联到具体服务、模型及输入输出缓存消耗。", "extend": "治理粒度决定了企业能否区分有效算力和无效重试带来的浪费。"}, {"word": "模型即服务", "gloss": "厂商通过云平台提供大模型调用能力的服务模式。", "background": "IDC 统计显示今年上半年中国模型即服务市场规模 106.3 亿元，Token 消耗量 2857.9 万亿，同比增长约 432.5%。", "extend": "市场规模和 Token 消耗增速反映企业调用大模型的强度，也意味着账单管理压力上升。"}, {"word": "Agent 类产品", "gloss": "能自主规划、多轮执行任务的 AI 产品，区别于单轮问答式对话。", "background": "OpenAI 企业 AI 使用报告显示，Agent 类产品贡献的输出 Token 占比半年内从 38% 升至 76%。Agent 在后台拆解步骤并反复调用模型。", "extend": "Agent 占比上升意味着企业 Token 消耗结构从问答转向多步执行，单任务成本更难预估。"}, {"word": "代码审查智能体", "gloss": "自动检查代码变更、提出修改建议的 AI 智能体。", "background": "指南以某制造业企业为例，其代码审查智能体因代码协议不兼容陷入报错与重试死循环，短时间内产生巨额非预期账单。", "extend": "死循环类消耗在总账上难以识别，需要按任务和步骤归因才能发现。"}, {"word": "成本归因", "gloss": "把总费用拆分并追溯到具体用例、员工、团队或工作流的方法。", "background": "指南建议告别部门级总账模式，将成本归因下沉到具体用例、员工、团队和工作流，并关联到服务、模型及输入输出缓存消耗。", "extend": "归因粒度越细，越能区分带来业务结果的消耗和无效循环的消耗。"}, {"word": "Token 额度", "gloss": "企业给员工或岗位设定的每月大模型调用量或费用上限。", "background": "Meta 计划从明年 1 月起按岗位发放每月 Token 额度；Salesforce 在 11 月给员工划定每月 100 至 1000 美元不等的 AI 开支上限。", "extend": "额度制把 AI 成本从部门总账转为个人可见的预算约束，可能改变员工使用习惯。"}, {"word": "无效重试", "gloss": "任务因错误反复重新调用模型、未产生有效结果的消耗。", "background": "指南称 Token 用量上涨可能来自重复计算和无效重试。某制造业企业的代码审查智能体因协议不兼容陷入死循环，产生巨额非预期账单。", "extend": "无效重试在月度总账中与有效消耗难以区分，需要按任务步骤监控。"}];var SBASE="../";
+/* ===== 历史检索 =====
+ 纯静态站点没有后端，所以把全部历史新闻压成一个 search.json，
+ 打开搜索时下载一次，之后在本机做匹配。一个月也就三百多 KB，走浏览器缓存。 */
+var _idx=null,_loading=false,_st=null;
+function openSearch(){
+  closeMenu();
+  document.getElementById('sbox').classList.add('on');
+  document.body.style.overflow='hidden';
+  var q=document.getElementById('sq');
+  setTimeout(function(){q.focus()},80);
+  loadIdx();
+}
+function closeSearch(){
+  document.getElementById('sbox').classList.remove('on');
+  document.body.style.overflow='';
+  var q=document.getElementById('sq'); q.blur();
+  if(history.replaceState)history.replaceState(null,'',location.pathname);
+}
+function loadIdx(){
+  if(_idx||_loading)return;
+  _loading=true;
+  var box=document.getElementById('sres');
+  box.innerHTML='<div class="sempty">翻找中…</div>';
+  fetch(SBASE+'search.json').then(function(r){return r.json()}).then(function(j){
+    _idx=j;_loading=false;runSearch();
+  }).catch(function(e){
+    _loading=false;
+    box.innerHTML='<div class="sempty">索引没加载出来<br>'
+      +'多半是网络，关掉再打开一次</div>';
+  });
+}
+function escH(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function markAll(text,qs){
+  var out=escH(text);
+  for(var i=0;i<qs.length;i++){
+    if(!qs[i])continue;
+    var eq=escH(qs[i]).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    try{out=out.replace(new RegExp(eq,'gi'),function(m){return '<mark>'+m+'</mark>'});}catch(e){}
+  }
+  return out;
+}
+function runSearch(){
+  var box=document.getElementById('sres');
+  if(!_idx)return;
+  var raw=document.getElementById('sq').value.trim();
+  if(!raw){
+    box.innerHTML='<div class="sempty">从 '+_idx.n+' 条历史新闻里找<br>'
+      +'<span style="opacity:.7">支持多个词，空格隔开（都要命中）</span></div>';
+    return;
+  }
+  var qs=raw.split(/\s+/).filter(Boolean).map(function(s){return s.toLowerCase()});
+  var hits=[];
+  for(var i=0;i<_idx.items.length;i++){
+    var it=_idx.items[i];
+    var title=(it.t||'').toLowerCase();
+    var body=(it.b||'').toLowerCase();
+    var ana=(it.a||'').toLowerCase();
+    var keys=(it.k||[]).join(' ').toLowerCase();
+    var hay=title+'\n'+body+'\n'+ana+'\n'+keys;
+    var all=true,score=0;
+    for(var j=0;j<qs.length;j++){
+      if(hay.indexOf(qs[j])<0){all=false;break;}
+      if(title.indexOf(qs[j])>=0)score+=10;
+      if(keys.indexOf(qs[j])>=0)score+=4;
+      if(body.indexOf(qs[j])>=0)score+=1;
+    }
+    if(!all)continue;
+    var src=body||ana||'';
+    var pos=src.indexOf(qs[0]);
+    var snip=src;
+    if(pos>34)snip='…'+src.slice(pos-28);
+    if(snip.length>92)snip=snip.slice(0,92)+'…';
+    hits.push({it:it,score:score,snip:snip});
+  }
+  hits.sort(function(a,b){
+    if(b.score!==a.score)return b.score-a.score;
+    return a.it.d<b.it.d?1:-1;
+  });
+  if(!hits.length){
+    box.innerHTML='<div class="sempty">没找到「'+escH(raw)+'」<br>'
+      +'换个说法，或者少打一个词试试</div>';
+    return;
+  }
+  var html='<div class="stip">共 '+hits.length+' 条'
+    +(hits.length>60?'，先显示前 60 条':'')+'</div>';
+  hits.slice(0,60).forEach(function(h){
+    var it=h.it;
+    html+='<a class="sr" href="'+SBASE+'d/'+it.d+'.html#n'+it.i+'">'
+      +'<div class="m">'+it.d.replace(/-/g,'.')+' · '+escH(it.s)+'</div>'
+      +'<div class="t">'+markAll(it.t,qs)+'</div>'
+      +(h.snip?'<div class="x">'+markAll(h.snip,qs)+'</div>':'')
+      +'</a>';
+  });
+  box.innerHTML=html;
+}
+(function(){
+  var q=document.getElementById('sq');
+  if(q){
+    q.addEventListener('input',function(){
+      clearTimeout(_st);_st=setTimeout(runSearch,160);
+    });
+    q.addEventListener('keydown',function(e){
+      if(e.key==='Escape')closeSearch();
+    });
+  }
+  /* 从往期页点「搜索」过来时带 #search */
+  if(location.hash==='#search'){openSearch();}
+})();
+var DAY="2026-12-29";var TOTAL=26;
+/* ===== 阅读进度 =====
+ 只记三件事：哪天、读到第几条、一共几条。
+ 下次打开同一天，自动滚回上次的位置；底部浮条点「从头看」回开头。 */
+var RK='kb_read_v1';
+var RS=(function(){try{return JSON.parse(localStorage.getItem(RK)||'{}')}catch(e){return {}}})();
+var _its=[],_rt=null,_maxSeen=1;
+function saveRead(i){
+  if(!i||i<1)return;
+  RS[DAY]={i:i,n:TOTAL,t:Date.now()};
+  try{localStorage.setItem(RK,JSON.stringify(RS))}catch(e){}
+}
+function curIdx(){
+  var best=1;
+  for(var k=0;k<_its.length;k++){
+    var r=_its[k].getBoundingClientRect();
+    if(r.top<=150)best=k+1;else break;
+  }
+  return best;
+}
+function showResume(i){
+  var d=document.getElementById('resume');
+  if(!d)return;
+  d.querySelector('.txt').innerHTML='上次读到第 <b>'+i+'</b> / '+TOTAL+' 条';
+  d.classList.add('on');
+  clearTimeout(window._rtm);
+  window._rtm=setTimeout(function(){d.classList.remove('on')},9000);
+}
+function hideResume(){
+  var d=document.getElementById('resume');
+  if(d)d.classList.remove('on');
+}
+function resumeRead(){
+  if(location.hash)return;            /* 从检索跳过来的，按锚点走，别抢位置 */
+  var rec=RS[DAY];
+  if(!rec||!rec.i||rec.i<2||rec.n!==TOTAL)return;
+  var el=document.getElementById('n'+rec.i);
+  if(!el)return;
+  setTimeout(function(){
+    var y=el.getBoundingClientRect().top+window.pageYOffset-70;
+    window.scrollTo(0,y>0?y:0);
+    showResume(rec.i);
+  },140);
+}
+function goTop(){
+  hideResume();
+  try{document.body.style.overflow='';document.documentElement.style.overflow=''}catch(e){}
+  try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
+  /* 某些 iOS 版本 smooth 不生效，650ms 后兜底硬跳 */
+  setTimeout(function(){
+    if(window.pageYOffset>4)window.scrollTo(0,0);
+    document.documentElement.scrollTop=0;
+    document.body.scrollTop=0;
+  },650);
+}
+function restart(){
+  saveRead(1);_maxSeen=1;goTop();
+}
+/* ===== 悬浮菜单 =====
+ 读到一半想翻往期或搜一下，不用滑回顶部：点屏幕中段唤出。
+ 只有"点一下"（click）才触发，上下滑动不会；正在选字时也不触发，
+ 免得复制一段话的时候菜单跳出来挡手。 */
+function openMenu(){
+  var m=document.getElementById('menu'),k=document.getElementById('mmask');
+  if(!m||!k)return;
+  window._mt=Date.now();            /* 刚打开时忽略细微滚动，见下 */
+  k.classList.add('on');m.classList.add('on');
+  hideResume();
+}
+function closeMenu(){
+  var m=document.getElementById('menu'),k=document.getElementById('mmask');
+  if(!m||!k)return;
+  k.classList.remove('on');m.classList.remove('on');
+}
+function toggleMenu(){
+  var m=document.getElementById('menu');
+  if(!m)return;
+  if(m.classList.contains('on'))closeMenu();else openMenu();
+}
+(function(){
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t.closest)return;
+    if(t.closest('a,button,input,.term,#menu,#mmask,#sbox,#sheet,#mask,#resume,#bar'))return;
+    if(document.body.style.overflow==='hidden')return;   /* 检索或释义正开着 */
+    var s=window.getSelection();
+    if(s&&String(s).length>1)return;                     /* 正在选字，别插嘴 */
+    var h=window.innerHeight,y=e.clientY;
+    if(y<h*0.22||y>h*0.88)return;                        /* 只认屏幕中段 */
+    toggleMenu();
+  },false);
+  window.addEventListener('scroll',function(){
+    var m=document.getElementById('menu');
+    if(m&&m.classList.contains('on')&&Date.now()-(window._mt||0)>400)closeMenu();
+  },{passive:true});
+})();
+(function(){
+  _its=[].slice.call(document.querySelectorAll('.it'));
+  if(!_its.length)return;
+  resumeRead();
+  window.addEventListener('scroll',function(){
+    if(_rt)return;
+    _rt=setTimeout(function(){
+      _rt=null;
+      var i=curIdx();
+      if(i>=_maxSeen){_maxSeen=i;saveRead(i)}
+    },700);
+  },{passive:true});
+  window.addEventListener('pagehide',function(){saveRead(curIdx())});
+})();
+
+function openSheet(i){var t=T[i];if(!t)return;
+ closeMenu();
+ document.getElementById('sw').textContent=t.word||'';
+ document.getElementById('sg').textContent=t.gloss||'';
+ document.getElementById('sb').textContent=t.background||'';
+ document.getElementById('se').textContent=t.extend||'—';
+ document.getElementById('mask').classList.add('on');
+ document.getElementById('sheet').classList.add('on');
+ document.body.style.overflow='hidden';}
+function closeSheet(){
+ document.getElementById('mask').classList.remove('on');
+ document.getElementById('sheet').classList.remove('on');
+ document.body.style.overflow='';}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('.term');
+ if(el){e.preventDefault();var i=+el.getAttribute('data-i');openSheet(i);noteClick(T[i]);}
+});
+window.addEventListener('scroll',function(){
+ var h=document.documentElement;
+ var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+ document.getElementById('bar').style.width=(p*100)+'%';
+ if(p>0.55)markSeen();
+},{passive:true});
+setTimeout(markSeen,90000);
+
+/* ===== 用词偏好学习 =====
+ 只记两件事：这个词出现过几次（v）、读者点开过几次（c）。
+ 全部存在本机，不上传任何第三方。同步到自己的仓库由 syncLearn() 负责。
+ 判定在服务端：v 够多且几乎不点 -> 认为已掌握，以后不再标注；
+                点开率高 -> 认为重要，解释写得更细。 */
+var LK='kb_vocab_v1',S=(function(){try{return JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){return {}}})();
+function saveS(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
+var seenDone=false;
+function markSeen(){
+  if(seenDone)return; seenDone=true;
+  var once={};
+  for(var i=0;i<T.length;i++){
+    var w=T[i].word; if(!w||once[w])continue; once[w]=1;
+    S[w]=S[w]||{v:0,c:0}; S[w].v++; S[w].t=Date.now();
+  }
+  saveS(); syncLearn();
+}
+function noteClick(t){
+  if(!t||!t.word)return;
+  var w=t.word; S[w]=S[w]||{v:1,c:0};
+  S[w].c=(S[w].c||0)+1; S[w].t=Date.now();
+  saveS(); syncLearn();
+}
+/* 合并远端统计再写回。没存过 token 就只留本地，等设置页同步。 */
+function syncLearn(){
+  var tk='';
+  try{tk=localStorage.getItem('kanbao_token')||''}catch(e){}
+  if(!tk)return;
+  var o="thirty613",r="kanbao";
+  var url='https://api.github.com/repos/'+o+'/'+r+'/contents/data/vocab_stats.json';
+  var H={'Authorization':'Bearer '+tk,'Accept':'application/vnd.github+json'};
+  fetch(url,{headers:H}).then(function(x){return x.ok?x.json():null}).then(function(d){
+    var remote={},sha=null;
+    if(d&&d.content){
+      sha=d.sha;
+      try{remote=JSON.parse(decodeURIComponent(escape(atob(d.content.replace(/\n/g,'')))))}catch(e){remote={}}
+    }
+    for(var k in S){
+      if(!remote[k]){remote[k]=S[k];continue}
+      remote[k].v=(remote[k].v||0)+(S[k].v||0);
+      remote[k].c=(remote[k].c||0)+(S[k].c||0);
+      remote[k].t=Math.max(remote[k].t||0,S[k].t||0);
+    }
+    var body={message:'vocab stats '+new Date().toISOString().slice(0,10),
+              content:btoa(unescape(encodeURIComponent(JSON.stringify(remote))))};
+    if(sha)body.sha=sha;
+    return fetch(url,{method:'PUT',headers:H,body:JSON.stringify(body)});
+  }).then(function(){S={};saveS();}).catch(function(){});
+}
+</script></body></html>
