@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf8f4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>皇帝请看报 · 01月02日</title><style>
+:root{
+  --paper:#faf8f4; --ink:#1a1a18; --ink2:#4a4a46; --ink3:#8a8a82;
+  --line:#e6e1d7; --accent:#9c3d24; --accent-bg:#f4ebe4;
+  --sobg:#f2efe7; --card:#ffffff; --shadow:0 2px 14px rgba(40,30,20,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#16151a; --ink:#e8e6e1; --ink2:#b8b5ae; --ink3:#7d7a74;
+    --line:#2e2c33; --accent:#e08a6a; --accent-bg:#2b2020;
+    --sobg:#1e1d23; --card:#1c1b21; --shadow:0 2px 14px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:17px;line-height:1.85;
+  padding-bottom:60px;
+  font-feature-settings:"kern" 1;
+}
+#bar{position:fixed;top:0;left:0;height:2.5px;width:0;background:var(--accent);z-index:80;transition:width .1s}
+.wrap{max-width:700px;margin:0 auto;padding:0 20px}
+
+/* 顶部 */
+header{padding:26px 0 6px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.htop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:22px;font-weight:800;letter-spacing:1px}
+.hright{display:flex;align-items:center;gap:8px}
+/* 抬头的入口做成胶囊按钮：以前是纯灰字，看不出能点 */
+.hright .ic{font-size:12.5px;color:var(--ink2);text-decoration:none;letter-spacing:.5px;
+  padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);
+  display:inline-flex;align-items:center;justify-content:center;line-height:1.2;
+  box-shadow:0 1px 2px rgba(40,30,20,.04);transition:background .15s,color .15s,border-color .15s;
+  font-family:inherit;cursor:pointer}
+.hright .ic:active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hright .ic.gear{padding:6px 9px;font-size:14px}
+.date{font-size:12.5px;color:var(--ink3);letter-spacing:.5px}
+.sub{font-size:12px;color:var(--ink3);margin-top:6px;padding-bottom:14px}
+.sub b{color:var(--accent);font-weight:600}
+
+/* 今日一句 顶部 */
+.quote-hero{padding:26px 0 22px;text-align:center;border-bottom:1px solid var(--line)}
+.quote-hero .q{font-size:19px;line-height:1.75;font-weight:500;letter-spacing:.3px}
+.quote-hero .q::before,.quote-hero .q::after{color:var(--accent);font-size:22px;font-weight:700}
+.quote-hero .a{margin-top:10px;font-size:13px;color:var(--ink3)}
+
+/* 板块 */
+.sec{margin-top:38px}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.sh .n{font-size:19px;font-weight:800;letter-spacing:2px}
+.sh .c{font-size:11.5px;color:var(--ink3)}
+.sh .rule{flex:1;height:1px;background:var(--line)}
+
+.it{margin-bottom:34px}
+.it h3{margin:0 0 6px;font-size:19.5px;line-height:1.5;font-weight:700;letter-spacing:.2px}
+.meta{font-size:11.5px;color:var(--ink3);margin-bottom:11px;letter-spacing:.3px}
+.meta a{color:var(--ink3);text-decoration:none;border-bottom:1px dotted var(--line)}
+.body{font-size:17px;line-height:1.9;color:var(--ink);text-align:justify}
+
+/* 可点词 */
+.term{
+  color:var(--accent);cursor:pointer;font-weight:600;
+  border-bottom:1.5px dotted var(--accent);
+  padding:0 1px;
+}
+.term:active{background:var(--accent-bg)}
+
+/* 新闻分析 */
+.why{
+  margin-top:14px;padding:0 0 0 12px;border-left:2.5px solid var(--accent);
+  font-size:14px;line-height:1.8;color:var(--ink2);
+}
+.why b{
+  display:block;font-size:11.5px;letter-spacing:1.5px;
+  color:var(--accent);font-weight:700;margin-bottom:4px;
+}
+
+/* 顺带一提 */
+.aside{
+  margin-top:6px;padding:14px 16px;border-left:2px solid var(--line);
+  font-size:14px;line-height:1.8;color:var(--ink2);
+}
+.aside b{font-weight:700;color:var(--ink3);letter-spacing:1px;font-size:12px;display:block;margin-bottom:3px}
+
+/* 词卡 */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px;margin-bottom:14px;box-shadow:var(--shadow);
+}
+.card .wline{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 2px}
+.card .w{font-size:20px;font-weight:800;letter-spacing:.3px}
+.card .ph{font-size:13px;color:var(--ink3);font-weight:400;margin-left:6px;letter-spacing:0}
+/* 音标后面直接跟中文，背词时一眼对上 */
+.card .mn{font-size:14.5px;font-weight:600;color:var(--accent);margin-left:9px;
+  padding:1px 8px;background:var(--accent-bg);border-radius:6px;line-height:1.5}
+.card .pos{font-size:13px;color:var(--ink3);margin-left:8px}
+.card .en{font-size:14.5px;line-height:1.8;color:var(--ink2);font-style:italic;margin:12px 0 8px;
+  padding-left:12px;border-left:2px solid var(--accent)}
+.card .cn{font-size:14.5px;line-height:1.8;color:var(--ink)}
+.card .tip{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink2);line-height:1.75}
+.card .tip b{color:var(--ink3);font-size:12px;letter-spacing:1px;display:block;margin-bottom:2px}
+
+/* 文末解读 */
+.epi{margin-top:40px;padding:26px 22px;background:var(--card);border-radius:16px;border:1px solid var(--line)}
+.epi .q{font-size:18px;line-height:1.8;font-weight:600;text-align:center}
+.epi .a{text-align:center;font-size:13px;color:var(--ink3);margin-top:8px;margin-bottom:20px}
+.epi h4{margin:18px 0 6px;font-size:13px;letter-spacing:2px;color:var(--accent);font-weight:700}
+.epi p{margin:0;font-size:15.5px;line-height:1.9;color:var(--ink2);text-align:justify}
+
+/* 浮层 */
+#mask{position:fixed;inset:0;background:rgba(0,0,0,.42);opacity:0;pointer-events:none;transition:opacity .22s;z-index:90}
+#mask.on{opacity:1;pointer-events:auto}
+#sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:95;
+  background:var(--card);border-radius:20px 20px 0 0;
+  max-height:76vh;overflow-y:auto;
+  transform:translateY(102%);transition:transform .28s cubic-bezier(.22,.8,.3,1);
+  padding:20px 22px calc(28px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 30px rgba(0,0,0,.16);
+}
+#sheet.on{transform:translateY(0)}
+#sheet .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 16px}
+#sheet .sw{font-size:22px;font-weight:800;letter-spacing:.5px;margin-bottom:4px}
+#sheet .block{margin-top:18px}
+#sheet .block .k{font-size:11.5px;letter-spacing:2px;color:var(--accent);font-weight:700;margin-bottom:4px}
+#sheet .block .v{font-size:15.5px;line-height:1.85;color:var(--ink2)}
+#sheet .close{margin-top:24px;text-align:center;font-size:14px;color:var(--ink3)}
+
+/* 检索浮层 */
+#sbox{position:fixed;inset:0;height:100dvh;z-index:120;background:var(--paper);display:none;
+  flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px 0}
+#sbox.on{display:flex}
+.shead{display:flex;align-items:center;gap:10px;flex:none;padding-bottom:12px;
+  border-bottom:1px solid var(--line)}
+#sq{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:11px 16px;font-size:16px;font-family:inherit;outline:none;
+  line-height:1.4;-webkit-appearance:none}
+#sq:focus{border-color:var(--accent)}
+#scancel{flex:none;color:var(--accent);font-size:15px;padding:8px 2px;cursor:pointer;letter-spacing:.5px}
+#sres{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 0 60px}
+.sr{display:block;padding:14px 2px;border-bottom:1px solid var(--line);
+  text-decoration:none;color:var(--ink)}
+.sr:active{background:var(--accent-bg)}
+.sr .m{font-size:11.5px;color:var(--ink3);letter-spacing:1px;margin-bottom:3px}
+.sr .t{font-size:16px;font-weight:600;line-height:1.55}
+.sr .x{font-size:13.5px;color:var(--ink2);line-height:1.7;margin-top:4px}
+.sr mark{background:var(--accent-bg);color:var(--accent);border-radius:3px;padding:0 2px;font-weight:600}
+.sempty{color:var(--ink3);font-size:14px;text-align:center;padding:48px 20px;line-height:1.9}
+.stip{font-size:12.5px;color:var(--ink3);padding:10px 2px 4px;letter-spacing:.5px}
+/* 从检索结果跳过来，闪一下让人看见是哪条 */
+.it:target{animation:flash 1.8s ease-out}
+@keyframes flash{0%{background:var(--accent-bg)}70%{background:var(--accent-bg)}100%{background:transparent}}
+
+/* 底部 */
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+  text-align:center;font-size:12px;color:var(--ink3);line-height:2}
+.fnav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fbtn{display:inline-block;padding:8px 18px;border:1px solid var(--line);
+  border-radius:20px;font-size:13px;color:var(--ink2);cursor:pointer;text-decoration:none;
+  background:var(--card);line-height:1.4}
+.fbtn:active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sub .bt{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);
+  padding-bottom:1px}
+
+/* 阅读进度浮条 */
+#resume{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+  transform:translate(-50%,14px);z-index:70;display:flex;align-items:center;gap:12px;
+  background:var(--ink);color:var(--paper);font-size:13px;padding:9px 8px 9px 16px;
+  border-radius:22px;box-shadow:0 6px 22px rgba(0,0,0,.24);opacity:0;
+  transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+#resume.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#resume b{font-weight:700}
+#resume .go{color:inherit;text-decoration:underline;text-underline-offset:2px;
+  margin-left:2px;opacity:.92}
+#resume .x{opacity:.55;padding:2px 8px;font-size:15px;line-height:1}
+
+/* 悬浮菜单：读到一半想翻往期或搜一下，点屏幕中段就出来，不用滑回顶部 */
+#mmask{position:fixed;inset:0;z-index:74;display:none;background:transparent}
+#mmask.on{display:block}
+#menu{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));
+  transform:translate(-50%,30px) scale(.96);z-index:76;display:flex;gap:6px;padding:7px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 12px 34px rgba(20,12,6,.22);opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .22s cubic-bezier(.2,.9,.3,1);white-space:nowrap}
+#menu.on{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+#menu .mb{-webkit-appearance:none;appearance:none;border:1px solid var(--line);
+  background:var(--sobg);color:var(--ink2);font-family:inherit;font-size:13.5px;
+  letter-spacing:.5px;padding:9px 16px;border-radius:999px;display:inline-flex;
+  align-items:center;gap:5px;text-decoration:none;cursor:pointer;line-height:1.2;
+  transition:background .12s,color .12s,border-color .12s}
+#menu .mb:active{background:var(--accent);color:#fff;border-color:var(--accent)}
+#menu .mb .g{font-size:14px;opacity:.85}
+</style>
+</head><body><div id="bar"></div><div class="wrap"><header><div class="htop"><div class="brand">皇帝请看报</div><div class="hright"><button class="ic" onclick="openSearch()">搜索</button><a class="ic" href="../archive.html">往期</a><a class="ic gear" href="../settings.html">&#9881;</a></div></div><div class="sub">01月02日 周六 · 今日共 <b>23</b> 条 · 正文 10485 字 · 约 <b>28</b> 分钟</div></header><div class="quote-hero"><div class="q">我反抗，故我们存在。</div><div class="a">—— 加缪《反抗者》</div></div><div class="sec"><div class="sh"><span class="n">政治</span><span class="c">8 条</span><span class="rule"></span></div><div class="it" id="n1"><h3>美军打击伊朗十年来首次使用“炸弹之母”，伊朗反击已发射超30枚导弹</h3><div class="meta"><a href="https://www.jiemian.com/article/15514391.html" target="_blank" rel="noopener">界面新闻</a></div><div class="body">当地时间2027年1月1日，美国总统特朗普在社交媒体发表声明，称美军动用导弹、航空力量和无人机对伊朗发动军事打击。美军中央司令部同日表示，已对<span class="term" data-i="1">伊朗伊斯兰革命卫队</span>发起大规模作战行动。据美国媒体报道，数十架战机参与空袭，包括<span class="term" data-i="4">B-1远程轰炸机</span>，并使用了被称为“炸弹之母”的<span class="term" data-i="0">GBU-43炸弹</span>，这是美军十年来首次使用该炸弹，上一次是2017年在阿富汗。报道称，伊朗最高领袖穆杰塔巴位于马什哈德的<span class="term" data-i="2">地堡</span>遭到打击，美以袭击目标还包括第一副总统、议长、司法部长和内政部长等高官的住宅。伊朗媒体1月2日报道，马什哈德遇袭已造成2人死亡、约20人受伤。伊朗伊斯兰革命卫队1月2日宣布启动代号“<span class="term" data-i="5">明确胜利</span>”的军事行动，对美国和以色列目标发动首轮反击。以军方消息称，伊朗向以色列发射了30枚以上弹道导弹，尚无直接人员伤亡或重大损失报告。特朗普1月1日晚称，此次军事行动“远未结束”，将持续很长时间，火力是2026年2月“史诗怒火”行动的两倍。中国驻伊朗大使馆1月2日提醒在伊中国公民立即做好<span class="term" data-i="6">紧急避险</span>。</div><div class="why"><b>新闻分析</b>美以联合打击伊朗高官住宅和最高领袖地堡，目标已从军事设施扩展到政权核心，伊朗以30枚以上弹道导弹反击。冲突若持续数日，霍尔木兹海峡航运和全球油价将承压，中东地区中资项目和在伊人员安全风险上升，中国外交斡旋空间收窄。</div></div><div class="it" id="n2"><h3>特朗普：美国和以色列对伊朗发动的军事行动“远未结束”</h3><div class="meta"><a href="https://www.jiemian.com/article/15514442.html" target="_blank" rel="noopener">界面新闻</a></div><div class="body">当地时间1月1日晚，美国总统特朗普在接受采访时表示，美国和以色列对伊朗发动的军事行动“远未结束”，并称此次军事行动将持续很长时间，“无论付出什么代价”。特朗普称，此次军事行动的火力是2026年2月启动、持续38天的“<span class="term" data-i="10">史诗怒火</span>”军事行动的两倍。特朗普证实，美军此次军事行动使用了“战斧”巡航导弹和B-1轰炸机，主要针对伊朗的<span class="term" data-i="12">进攻性军事能力</span>，并称<span class="term" data-i="8">B-2隐形轰炸机</span>也已做好准备。特朗普还称，美方很可能在此次军事行动结束前打击伊朗<span class="term" data-i="9">纳坦兹</span>附近的地下核设施。此外，特朗普再次警告，如果伊朗袭击海湾地区的能源设施，美国将对伊朗能源设施实施报复性打击。据美国媒体报道，三名知情人士称，特朗普当地时间2026年12月31日晚决定重启对伊朗大规模军事打击，并于2027年1月1日向军方下达最终指令。美国媒体援引五名知情人士的话报道称，美国和以色列此次联合军事行动预计将持续数日。</div><div class="why"><b>新闻分析</b>特朗普明确行动将持续“很长时间”且火力翻倍，并点名纳坦兹核设施，意味着冲突目标从削弱反击能力转向核计划。若B-2出动打击地下核设施，伊朗可能封锁霍尔木兹海峡，全球能源供应链和航运保险成本将上升，中国在中东的能源进口和投资面临直接风险。</div></div><div class="it" id="n3"><h3>《太原市机动车停放服务收费管理办法》发布</h3><div class="meta"><a href="https://www.jiemian.com/article/15514374.html" target="_blank" rel="noopener">界面新闻</a></div><div class="body">2026年12月31日，记者从太原市发展改革委获悉，《太原市机动车停放服务收费管理办法》经市政府常务会审议通过，已于2026年12月30日印发，自2027年2月1日起施行。办法共十五条，分为总则、收费政策、优惠政策、<span class="term" data-i="19">明码标价规范</span>、附则五个部分。与现行政策相比，停车收费标准全面下调。城市道路泊位方面，新划定的<span class="term" data-i="13">特定区域</span>第一小时、一小时后分别为4元、5元/小时·车位，<span class="term" data-i="14">全天最高限额</span>40元；一类区域分别降至3元、4元，全天最高限额由60元降至30元；二类区域分别为2元、3元，由40元降至20元；三类区域分别为1元、2元，由20元降至10元；<span class="term" data-i="20">路外政府定价停车场</span>同步下调优化。住宅区域收费明显降低，露天平面停车位服务费由50元/月·车位降至30元，非露天平面由100元降至60元，<span class="term" data-i="18">机械复式车位</span>由160元降至110元，摩托车由15元降至9元，总体降幅在38%左右。所有向公众开放的收费停车设施实行前半小时免费停放，<span class="term" data-i="15">计时单位</span>由半小时调整为15分钟，计费由一阶式调整为<span class="term" data-i="16">二阶阶梯计费</span>。<span class="term" data-i="17">城六区</span>所有公立医院对就医患者、住院陪护人员车辆免费时长由半小时延长至一小时；除高架桥下，道路泊位夜间免费；五一、国庆、春节假日期间，除特定区域和高架桥下外，道路泊位免费。新能源汽车在火车站、南站、武宿机场及公立医院、政府定价计次停车场与燃油车同价，在其他政府定价停车场前半小时免费、半小时后半价。</div><div class="why"><b>新闻分析</b>太原停车费全面下调，住宅区域降幅约38%，公立医院免费时长延长至一小时，直接降低车主和就医者支出。道路泊位夜间和节假日免费将提高公共资源使用率，但可能加剧核心区域拥堵，后续需观察特定区域价格杠杆能否奏效。</div></div><div class="it" id="n4"><h3>港澳各界热议习近平主席新年贺词：把握国家发展机遇，推动长期繁荣稳定</h3><div class="meta"><a href="https://www.chinanews.com.cn/gn/2027/01-01/10758614.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">新年前夕，国家主席习近平发表二〇二七年新年贺词，在港澳社会各界引发热烈反响。多位港澳人士1月1日表示，贺词充分体现中央对港澳的关怀与支持，各界将坚定信心，把握国家发展机遇，推动港澳长期繁荣稳定、实现高质量发展。习近平主席在贺词中指出，祖国是港澳长期繁荣稳定的坚实依托。香港特区立法会主席李慧琼通过社交平台表示，新一年，立法会议员将继续深入社区，听取不同阶层意见，并协助特区政府推动政策落到实处；继续配合特区政府施政，为创科发展、人才引进和产业升级营造有利环境。全国政协常委、香港友好协进会会长谭锦球表示，香港积极发挥“<span class="term" data-i="21">超级联系人</span>”“<span class="term" data-i="22">超级增值人</span>”角色，在融入和服务国家发展大局的过程中实现自身发展。2027年是香港回归祖国30周年，他希望社会各界全力支持特区政府推进落实<span class="term" data-i="23">香港第一个五年规划</span>，精准对接国家“十五五”规划。香港工会联合会会长、香港特区立法会议员吴秋北表示，香港将在<span class="term" data-i="27">粤港澳大湾区</span>建设中进一步发挥协同作用，与深圳、广州等城市优势互补，推动科研成果转化、人才流动和产业合作。澳区全国人大代表、澳门特区立法会议员施家伦表示，2027年是“三五”规划深入推进的节点，必须借力全球湾区合作新趋势，协助本地中小企业与内地企业携手出海；加快<span class="term" data-i="25">澳琴资源深度融合</span>，在<span class="term" data-i="26">四大重点产业</span>上提质增效。</div><div class="why"><b>新闻分析</b>港澳各界将新年贺词与2027年香港回归30周年、澳门“三五”规划节点挂钩，政策重心落在创科、人才和产业升级。香港首个五年规划与“十五五”对接，意味着中央资源将更多通过规划渠道投放，港澳本地企业和青年可关注后续配套措施。</div></div><div class="it" id="n5"><h3>宋涛致台湾同胞新年寄语：乘势而上 阔步向前</h3><div class="meta"><a href="https://www.chinanews.com.cn/gn/2027/01-02/10758875.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">中共中央台办、国务院台办主任宋涛在2027年第1期《<span class="term" data-i="28">台湾工作通讯</span>》杂志发表题为《乘势而上 阔步向前》的新年寄语，向广大台湾同胞致以新年祝福和诚挚问候。寄语称，2026年习近平总书记会见中国国民党主席郑丽文引领两岸关系发展方向，与美国总统特朗普四度会晤就台湾问题阐明原则立场。中央台办受权发布并实施<span class="term" data-i="29">十项促进两岸交流合作的政策措施</span>，有序推动恢复两岸直航航线航班，恢复上海居民赴金门、马祖旅游，支持台湾文旦柚、午仔鱼等农渔产品进入大陆，提高台胞证件便利化水平。厦门金门“<span class="term" data-i="30">小三通</span>”往来人数创历史新高。两岸演艺、影视、文创、出版、非遗等交流合作不断深入，《逐玉》《只此青绿》《我的大观园》和短视频、短剧等大陆文化产品受到台湾同胞喜爱。寄语还提到，“<span class="term" data-i="31">台青e家</span>”正式上线，为台湾青年来大陆交流发展提供一站式服务；<span class="term" data-i="32">厦金大桥厦门段</span>、<span class="term" data-i="33">厦门翔安机场</span>即将启用；《“十五五”时期促进两岸融合发展金融合作协议》等为台商台企发展提供有力支持。寄语称，2027年将迎来<span class="term" data-i="35">中共二十一大</span>。</div><div class="why"><b>新闻分析</b>宋涛新年寄语将2026年对台工作成果与2027年中共二十一大节点衔接，政策重心在交流合作和融合发展。恢复上海居民赴金马旅游、农渔产品准入等措施若持续落地，台湾农渔民和旅游业者将直接受益，但两岸政治互信仍受岛内选举和外部因素制约。</div></div><div class="it" id="n6"><h3>台胞关注习近平新年贺词：大陆向新向优 融入更添信心</h3><div class="meta"><a href="https://www.chinanews.com.cn/gn/2027/01-01/10758617.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">新年前夕，国家主席习近平发表二〇二七年新年贺词。多位台胞接受中新社采访时表示，贺词展现大陆向新向优的发展前景，为广大台胞融入大陆增添暖意、信心。<span class="term" data-i="36">全国台企联</span>会长韩萤焕从贺词提到“高质量发展向新向优”的文字中感受到台商发展机遇。他表示，大陆“十五五”规划聚焦发展新质生产力，强调推动科技创新和产业创新深度融合，提供了更广阔舞台。韩萤焕认为，2026年前11个月，<span class="term" data-i="40">两岸贸易额</span>达3785.95亿美元，同比增长32.7%，正是产业链紧密融合的直观体现。贺词回顾了“<span class="term" data-i="37">平陆运河</span>通江达海”等大陆最新发展成就，2026年平陆运河通航在台湾也被广泛视作孙中山先生百年夙愿得以实现的重要事件。台湾《观察》杂志发行人纪欣受访时说，2026年是孙中山先生诞辰160周年，台湾各界在台北举办了“<span class="term" data-i="38">两岸和平倡议大会</span>”。台湾“中国文化大学”副教授刘性仁说，过去一年，网络小说、网络游戏、网络影视剧等大陆“新三样”走红台湾，短剧等行业合作更趋紧密。台湾青年、<span class="term" data-i="39">温台融合发展青年创业基地</span>负责人潘柏铨表示，温州苍南、洞头等地都有讲闽南话的居民，方言、饮食、习俗相近，让他更直观体会两岸根脉相通。</div><div class="why"><b>新闻分析</b>台胞对新年贺词的反应集中在“十五五”新质生产力和文化产品走红两条线，两岸贸易额前11个月增长32.7%显示产业链联系仍在加深。台商若对接大陆产业升级需求，可在智能科技、精密制造等领域获得空间，但岛内政治因素仍影响交流节奏。</div></div><div class="it" id="n7"><h3>加强国际传播能力建设 为深化文明交流互鉴 推动构建人类命运共同体作出新贡献——习近平总书记致信祝贺中国国际电视台开播10周年引发热烈反响</h3><div class="meta"><a href="https://www.chinanews.com.cn/gn/2027/01-01/10758756.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body"><span class="term" data-i="41">中国国际电视台</span>（CGTN）开播10周年之际，习近平总书记致信祝贺，向电视台全体同志和支持中国国际传播事业的外国专家、友人致以问候，并对加强<span class="term" data-i="42">国际传播能力建设</span>提出殷切期望。习近平总书记在贺信中强调，新起点上，希望你们践行联接中外、沟通世界的职责使命，加强国际传播能力建设，创新传播载体和方式，生动宣介<span class="term" data-i="46">中国式现代化</span>建设成就。<span class="term" data-i="43">总台</span>英语环球节目中心主持人刘欣表示，将把贺信精神落实到国际传播全过程中去，坚持守正创新，尊重国际传播规律，不断提升中国叙事和中国话语的传播力与说服力。总台<span class="term" data-i="44">国际视频通讯社</span>总经理李霞表示，国际视频通讯社的全球合作用户已遍布180多个国家和地区7000多家媒体平台，2026年发布的总台新闻素材外媒使用量突破500万次大关，10年增长7倍。总台北美分台主持人迈克·沃尔特表示，工作远不只是传递新闻信息，同样肩负搭建中国与世界沟通桥梁的使命。总台非洲分台编辑马西亚斯·穆因迪表示，在CGTN讲述中非合作故事，内容涵盖贸易、基础设施、科技、教育以及人文交流等领域。</div><div class="why"><b>新闻分析</b>CGTN开播10周年获总书记贺信，国际视频通讯社外媒使用量10年增长7倍，显示国际传播投入已形成分发规模。贺信要求数智化转型和创新载体，可能推动总台技术采购和多语种内容合作，但海外舆论环境复杂，传播效果仍受地缘政治因素制约。</div></div><div class="it" id="n8"><h3>山西省政府召开常务会议</h3><div class="meta"><a href="https://www.jiemian.com/article/15514392.html" target="_blank" rel="noopener">界面新闻</a></div><div class="body">2026年12月31日，山西省省长卢东亮主持召开省政府常务会议，深入学习贯彻习近平总书记在中央政治局常务委员会会议上的重要讲话精神，落实省委十三届二次全会暨省委经济工作会议部署，研究主动融入<span class="term" data-i="48">京津冀协同发展战略</span>、安全生产等工作。会议指出，要紧抓国家深入实施<span class="term" data-i="49">区域协调发展战略</span>机遇，增强融入京津冀协同发展战略的责任感和紧迫感，立足自身资源禀赋和比较优势，坚持重点突破与全域对接相结合、主动服务与互利共赢相统一，以发展新质生产力为主线，推动建立常态化服务对接机制，聚焦能源保障、产业协作、科技创新、生态共治、基础设施等关键领域深化务实合作，共同谋划实施一批协同发展的标志性项目，构建区域协作新格局，加快把区位优势、资源优势、能源优势转化为发展优势。会议听取2026年全省安全生产情况汇报，研究部署2027年安全生产工作。会议强调，要坚决扛起“促一方发展、保一方平安”的政治责任，牢固树立“<span class="term" data-i="51">两个至上</span>”安全发展理念，更好统筹发展和安全，坚持事前预防、精准施策、系统施治，加快推进<span class="term" data-i="50">中央安全生产考核巡查</span>反馈问题整改，紧盯重点领域突出问题和深层次矛盾，狠抓煤矿、<span class="term" data-i="52">非煤矿山</span>、消防、<span class="term" data-i="53">危化品</span>、烟花爆竹等行业领域风险隐患排查整治，全面强化自然灾害综合防治，坚决防范遏制重特大事故发生，守牢守稳安全底线。要扎实做好“<span class="term" data-i="54">两节</span>”期间安全生产和值班值守工作，为人民群众欢乐平安祥和过节营造良好环境。</div><div class="why"><b>新闻分析</b>山西省政府常务会议将融入京津冀协同发展与安全生产并列部署，能源保障和产业协作是对接重点。中央安全生产考核巡查反馈问题整改被提速，煤矿、非煤矿山、危化品等行业面临更严排查，相关企业可能增加停产整顿和合规投入。</div></div><div class="aside"><b>顺带一提</b>GBU-43炸弹重约9.8吨，2017年在阿富汗首次实战使用，因威力接近小型核弹被美军内部称为“炸弹之母”。</div></div><div class="sec"><div class="sh"><span class="n">经济</span><span class="c">5 条</span><span class="rule"></span></div><div class="it" id="n9"><h3>海南启动离岛免税进口化妆品注册备案试点，2027年起免交境外上市证明</h3><div class="meta"></div><div class="body">自2027年1月1日起，海南自贸港开展为期两年的优化<span class="term" data-i="56">离岛免税</span>进口化妆品<span class="term" data-i="55">注册备案</span>试点。试点产品须仅在海南离岛免税店销售，申请时免于提交在生产国（地区）已经上市销售的证明文件，免于提交微生物与理化检验报告。海南省药品监督管理局局长冀铁军表示，准入不再以境外已上市为前提，国际新品进入离岛免税的时间有望与全球同步；试点产品受<span class="term" data-i="58">全程追溯</span>，多部门闭环管控。海口海关统计，2026年前10个月离岛免税销售额276.6亿元，其中化妆品81.1亿元，占比近三成。金杜律师事务所律师邓惠称，有意布局免税渠道的企业可叠加海南自贸港“双15%”税收优惠。全球消费精品（海南）贸易有限公司物流通关部部长常学珍表示，已初步沟通各大品牌，正结合新政研究后续策略。试点期限两年，期满后的安排尚未公布。</div><div class="why"><b>新闻分析</b>试点把准入审批周期压缩，直接受益的是在海南有免税渠道布局的国际美妆品牌和免税运营商，新品同步上市会抬高渠道的差异化门槛。风险点在于免税品与普通进口品的价差和流向管控，若追溯执行不到位，可能引发跨渠道窜货。两年试点期也是观察封关后监管样本能否复制的窗口。</div></div><div class="it" id="n10"><h3>平潭主岛实施“一线”放开、“二线”管住税收政策，首日通关退税落地</h3><div class="meta"></div><div class="body">2027年1月1日起，平潭主岛实施货物“一线”放开、“二线”管住的税收政策。主岛与中国关境外其他国家和地区之间为“一线”，主岛与内地之间为“二线”。内地销往平潭主岛与生产有关的货物<span class="term" data-i="61">视同出口</span>，按规定办理增值税、消费税退税。1月1日8时50分，平潭起帆电缆有限公司从国内采购的连续挤铅机和履带牵引机等设备经平潭海峡大桥<span class="term" data-i="63">二线卡口</span>申报入区，查验后通关并办理<span class="term" data-i="62">入区退税</span>，成为新政首日首票入区退税货物。该公司总经理姚骏称，税款节省可投向产线安装、试产和备料。新政新增数字经济、电子信息、文化旅游、粮食加工等领域33个<span class="term" data-i="65">退税税目</span>。平潭综合实验区税务局林诗韵表示，企业正常退税平均办理时间在6个工作日内。当日上午，福建帕卓流体科技有限公司从境外进口的橡胶软管通关，为首票<span class="term" data-i="64">保税进口</span>货物。<span class="term" data-i="66">智慧口岸公共服务平台</span>同步上线，设8个功能模块。</div><div class="why"><b>新闻分析</b>平潭把视同出口和入区退税扩展到主岛，岛内制造业和加工贸易企业的采购成本下降，对台贸易和转口业务的吸引力上升。新增33个税目把政策覆盖面从传统制造扩到数字经济和文旅，但退税依赖地方财政垫付，执行力度取决于实验区的资金安排。后续看退税办理时限能否稳定在6个工作日以内。</div></div><div class="it" id="n11"><h3>海口空港综合保税区扩区开工，2025年区内维修业务进出口值破千亿元</h3><div class="meta"><a href="https://www.chinanews.com.cn/cj/2027/01-02/10758857.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">海口空港<span class="term" data-i="67">综合保税区</span>扩区建设项目1月1日开工，项目位于海口美兰机场东侧，紧邻现有综保区，规划南部、北部两个区域，计划2027年12月建成投用。海口空港综合保税区自2021年设立以来，区内航空维修产业已形成机体大修、发动机维修、<span class="term" data-i="69">航材保障</span>、整机喷涂的综合性服务能力。数据显示，2025年区内维修业务<span class="term" data-i="72">进出口值</span>突破千亿元，在全国综合保税区排名第一；2026年同比增长50%以上。现有空间已难以满足航空维修产业扩张和高价值航材分销中心的需求。同日，海口空港自贸多功能产业中心项目一期开工，主要建设<span class="term" data-i="70">宽体机</span>喷涂机库及配套设施，总建筑面积约1.1万平方米，一期建成后将填补海南超大型宽体客机封闭式整机喷涂作业专用设施空白。</div><div class="why"><b>新闻分析</b>扩区和喷涂机库把海口航空维修从机体大修延伸到宽体机整机喷涂，产业链在岛内闭环，停场时间和调机成本下降。受益方是承接境外机队维修的维修企业和航材分销商，压力在海关监管能力和维修资质审批。2027年12月建成投用后，产能释放节奏取决于境外航司的订单恢复情况。</div></div><div class="it" id="n12"><h3>长春新一代通信网三层布局推进，2027年底累计投资约7.43亿元</h3><div class="meta"><a href="https://www.chinanews.com.cn/cj/2027/01-02/10758859.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">长春新一代通信网按地面、低空、太空三层推进。按规划，到2027年底累计完成固定资产投资约7.43亿元，建成<span class="term" data-i="73">5G-A</span>基站1262个、通信管道50.9公里，主城区连片覆盖、县域连续覆盖，重点高校和园区具备<span class="term" data-i="78">万兆接入</span>能力；到“十五五”末建成空天地一体化、算网深度融合的新一代通信网。长春市2026年建成5G-A基站1000余个，建成万兆试点11个，覆盖重点高校和中韩示范区、北湖开发区，改造老旧地下通信管网538公里，完成392个点位架空线整治。低空层面，净月高新区、莲花山度假区统筹推进首批5G-A通感一体基站部署，复用现有铁塔站址，基站采集的感知数据接入吉林省<span class="term" data-i="75">低空飞行监管平台</span>。太空层面，2026年8月19日，姜会林院士团队孵化企业长春光客研制的激光通信终端搭载民用卫星完成在轨验证；一个月后，长春理工大学空间光电技术研究所另一套<span class="term" data-i="76">星载激光通信终端</span>升空。</div><div class="why"><b>新闻分析</b>长春把通信网建设拆成地面基站、低空感知、星间链路三层，投资规模约7.43亿元，重点落在5G-A基站和通感一体。受益方是本地汽车、光电信息和低空经济企业，网络从配套变成生产要素。太空层的在轨验证由高校团队和企业完成，距离规模化组网和订单仍有距离。</div></div><div class="it" id="n13"><h3>“沉浸式访古”“考据式旅游”升温，57.2%受访青年把历史古迹列为旅行首选</h3><div class="meta"><a href="https://www.chinanews.com.cn/cj/2027/01-02/10758799.shtml" target="_blank" rel="noopener">中新网</a></div><div class="body">一项调查显示，57.2%的受访青年把历史古迹选为旅行中最有吸引力的内容，排在自然风光（53.1%）之前。某社交平台上，“我的访古巡游”话题累计浏览量已超1.2亿次，互动讨论超70万条。访古爱好者孙骏上大学以来6年间到访过90多座城市的古迹。嘉宇文化旅行社负责人称，参团游客中年轻人已占一半。北京导游段江宇表示，参观故宫、颐和园等古迹的年轻人明显增多。敦煌研究院的研究显示，每40个游客参观半小时，洞内二氧化碳值升高7.5倍，空气相对湿度上升10个百分点，温度升高4摄氏度；空气相对湿度超过62%时，壁画<span class="term" data-i="81">地仗层</span>会析出盐分。中国政法大学鞠宏磊指出，部分古迹点位没有管理主体、没有应急预案、没有保险，讲解以野史、戏说替代史实。华侨大学殷杰建议先完成文物价值评估与本体监测，再确定开放范围、时段与容量。</div><div class="why"><b>新闻分析</b>访古游把非旅游城市的古迹带入客流视野，旅行社和文博机构的产品分层有了需求基础。压力集中在文物本体和接待配套：洞窟类点位的开放容量受环境指标约束，野景点缺乏责任主体。后续看地方能否把门票收益按比例反哺监测与修缮，以及讲解内容能否守住史实边界。</div></div><div class="aside"><b>顺带一提</b>敦煌莫高窟自1979年开放以来，游客呼出的水汽和二氧化碳一直是壁画保护的主要人为因素，洞窟轮流开放和预约限流由此而来。</div></div><div class="sec"><div class="sh"><span class="n">科技</span><span class="c">5 条</span><span class="rule"></span></div><div class="it" id="n14"><h3>三部门印发小程序平台合规经营指引，要求至少每六个月核验商家资质</h3><div class="meta"><a href="https://www.ithome.com/1/050/884.htm" target="_blank" rel="noopener">IT之家</a></div><div class="body">市场监管总局、税务总局、国家网信办1月2日联合印发《<span class="term" data-i="85">网络交易小程序平台</span>合规经营指引》，对网络交易小程序平台经营者提出具体合规要求。指引要求平台对进入平台的网络交易小程序经营者真实信息进行审核，并至少每六个月更新核验一次；对未依法取得<span class="term" data-i="86">行政许可</span>的经营活动，平台不得为其提供服务。对经营类目风险较高、信用状况较差的经营者，平台需提高检查监控比例或频次。消费者权益方面，指引要求平台健全<span class="term" data-i="88">消费纠纷解决机制</span>、完善消费者评价规则、设置便捷投诉渠道，并明确由中国消费者协会统筹建立网络交易小程序规范运行协商机制。指引还就平台协议规则制定、信用建设、<span class="term" data-i="89">经营主体数据报送</span>、配合监管执法等事项作出规定。市场监管总局表示，下一步将会同相关部门持续完善和加强网络交易小程序平台监管工作。</div><div class="why"><b>新闻分析</b>指引把资质核验频次和投诉渠道写成硬性要求，小程序电商平台需增加审核与客服投入，无证商家将被清退。对依赖小程序渠道的中小商家，合规成本上升；对消费者，纠纷处理路径更明确。后续监管执法将以此为依据，平台整改情况决定执行力度。</div></div><div class="it" id="n15"><h3>Anthropic承认将用户聊天标题和位置数据发送给第三方逾两年</h3><div class="meta"></div><div class="body">Anthropic在周五发布的更新中承认，其“无意中”将Claude的<span class="term" data-i="91">聊天标题</span>和<span class="term" data-i="92">位置数据</span>发送给了第三方<span class="term" data-i="93">欺诈预防平台</span><span class="term" data-i="90">Sift</span>，时间超过两年。Anthropic在声明中写道：“Sift不需要所有这些数据，我们也不应该发送。”该事件此前由Axios和Business Insider报道。Sift是一家为在线服务提供欺诈检测和风险评分的技术公司，其网站称相关服务用于识别可疑登录和支付行为。Anthropic未在更新中说明受影响用户数量、数据具体字段范围以及是否已通知用户。此次披露发生在AI公司<span class="term" data-i="94">数据治理</span>受到更严格审视的背景下，多国监管机构正在审查AI服务商向第三方共享用户数据的合规性。</div><div class="why"><b>新闻分析</b>Anthropic承认向Sift发送聊天标题和位置数据逾两年，暴露AI公司在第三方数据共享上缺少字段级审查。监管机构可能据此要求AI服务商披露数据流向并限制非必要共享，依赖外部风控的AI企业将面临合规成本上升。</div></div><div class="it" id="n16"><h3>Plaud承认数据泄露，黑客可能已获取用户录音和对话内容</h3><div class="meta"></div><div class="body">AI语音记录设备厂商<span class="term" data-i="95">Plaud</span>宣布发生<span class="term" data-i="98">数据泄露</span>事件，一名黑客实际访问了用户数据。Plaud在公告中表示，泄露可能涉及用户录音的完整内容、<span class="term" data-i="96">转录文本</span>和/或AI生成的摘要。Plaud是独立AI录音笔领域销量较高的品牌之一，其设备用于录制会议、访谈等场景并自动生成文字记录。公司未在公告中披露受影响用户数量、泄露发生的时间窗口以及黑客身份。Plaud表示已采取措施限制访问并通知相关用户，但未说明是否已向<span class="term" data-i="99">监管机构报告</span>。此次事件发生在AI硬件产品快速普及、用户对录音数据存储安全性关注上升的背景下。</div><div class="why"><b>新闻分析</b>Plaud泄露涉及录音、转录和摘要，用户对话内容可能被完整获取。AI录音硬件厂商的云端存储安全将受更严格审视，企业客户可能重新评估采购，监管机构可能要求此类设备商明确数据存储和加密标准。</div></div><div class="it" id="n17"><h3>谷歌上调Pixel 11系列售价，最高涨350美元</h3><div class="meta"><a href="https://www.theverge.com/tech/1063999/google-pixel-11-price-hike" target="_blank" rel="noopener">The Verge</a></div><div class="body">谷歌上调了Pixel 11全系产品价格。据<span class="term" data-i="102">Tom&#x27;s Guide</span>和<span class="term" data-i="103">Droid Life</span>报道，512GB版本Pixel 11从1019美元涨至1099美元。涨价对<span class="term" data-i="100">Pixel 11 Pro</span>系列影响最大，256GB基础版Pixel 11 Pro价格从1099美元起跳。谷歌未在公告中说明涨价原因，也未公布各型号完整价格表。此次调价发生在谷歌新一代Pixel手机发布后不久，涉及多个<span class="term" data-i="101">存储容量版本</span>。Pixel系列是谷歌自家硬件产品线，此前定价通常低于同档iPhone和三星Galaxy旗舰。涨价后，Pixel 11 Pro与竞品的价差缩小。谷歌未回应媒体关于涨价是否与<span class="term" data-i="104">存储芯片成本</span>或关税有关的询问。</div><div class="why"><b>新闻分析</b>Pixel 11全系涨价，Pro系列涨幅最大，谷歌高端机型与iPhone、三星的价差缩小。若涨价源于存储芯片成本，其他安卓厂商可能跟进，中高端手机市场价格中枢上移。谷歌需在定价与市场份额之间权衡。</div></div><div class="it" id="n18"><h3>2027年美国多州新法生效，限制算法推荐和AI深度伪造</h3><div class="meta"></div><div class="body">2027年1月1日起，美国多个州的新科技法律生效。新规包括禁止面向儿童的算法推荐社交媒体信息流、要求<span class="term" data-i="109">前沿AI模型</span>公司披露<span class="term" data-i="110">训练数据</span>和风险信息、限制AI生成<span class="term" data-i="106">深度伪造</span>内容的传播，以及针对<span class="term" data-i="107">在线心理健康危害</span>和能源成本上升的条款。各州立法进度不一，部分条款设有<span class="term" data-i="108">过渡期</span>，具体执行细则由州监管机构制定。此前，多个州在2026年立法季集中通过了AI和社交媒体相关法案，联邦层面尚未出台统一的AI监管法律。新法覆盖的州包括对算法推荐和深度伪造有专门立法的地区，但各州适用范围和处罚力度不同。</div><div class="why"><b>新闻分析</b>多州新法同时生效，社交平台和AI公司需在算法推荐、深度伪造标注和模型披露上投入合规资源。各州标准不一将增加跨州运营成本，联邦立法缺位下，企业可能面临逐州适配的局面，诉讼风险上升。</div></div><div class="aside"><b>顺带一提</b>1931年上映的《德古拉》和《科学怪人》于2027年1月1日进入美国公有领域，任何人可免费使用其角色形象进行再创作。</div></div><div class="sec"><div class="sh"><span class="n">AI</span><span class="c">5 条</span><span class="rule"></span></div><div class="it" id="n19"><h3>Google 在 Chrome 157 中默认启用 HTML-in-Canvas API，Firefox 与 Safari 尚未支持</h3><div class="meta"></div><div class="body">Google 已在 Chrome 157 中正式推出 <span class="term" data-i="111">HTML-in-Canvas API</span> 并默认启用，Chrome Android 与基于 Chromium 的 Microsoft Edge 157 同步支持。该 API 允许开发者在 Canvas 元素内部渲染实时、可交互的 HTML 内容，支持 2D、<span class="term" data-i="113">WebGL</span> 和 <span class="term" data-i="114">WebGPU</span> 上下文，绘制内容保留在<span class="term" data-i="115">无障碍树</span>中，文本选择、页面内查找、翻译、自动填充、浏览器扩展和 DevTools 检查均可正常使用。<span class="term" data-i="121">WICG</span> 提案说明文档列出五项基本机制：Canvas 启用选项、drawable 属性、绘制事件、绘制方法以及几何同步。Canvas 需设置 content=&quot;drawable&quot;，每个需单独绘制的元素必须带有 drawable 属性；2D Canvas 使用 drawElementImage() 绘制元素，WebGL 和 WebGPU 分别使用 texElementSubImage2D() 和 drawElementImageToTexture()，并配合 updateElementGeometry() 同步<span class="term" data-i="116">命中测试</span>与无障碍几何信息。该提案已在 <span class="term" data-i="119">WHATWG</span> 标准推进流程中达到 Stage 3 阶段，正在接受审查，考虑纳入 HTML Living Standard。WebKit 于 12 月将提案标记为支持，Mozilla 工程师则提出<span class="term" data-i="117">浏览器指纹识别</span>和兼容性风险方面的担忧，质疑安全与隐私问卷中限制 <span class="term" data-i="118">Canvas 回读</span>所暴露信息的措施是否足够。与长期使用的 <span class="term" data-i="120">html2canvas</span> 库相比，原生 API 使用浏览器自身绘制管线，可在每一帧重新绘制内容，但出于隐私限制部分内容会被有意排除；html2canvas 使用 JavaScript 重新实现 CSS 渲染，gzip 压缩后体积约 45 kB，生成的是一次性位图。</div><div class="why"><b>新闻分析</b>Chrome 单方面默认启用，等于把标准推进的筹码压到 WebKit 和 Gecko 身上。Firefox 与 Safari 若不跟进，网页截图和图表类工具将出现浏览器分化，开发者需要做特性检测。Mozilla 的指纹识别担忧若被证实，后续可能触发隐私审查，限制接口的默认行为。</div></div><div class="it" id="n20"><h3>亚马逊云科技发布 Strands Evals 治理框架优化功能，电信基准通过率从 60% 提升至 99%</h3><div class="meta"><a href="https://www.infoq.cn/article/XUJczZGryHpMICzoBc2d?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ</a></div><div class="body">亚马逊云科技发布了针对 <span class="term" data-i="123">Strands Evals</span> 的<span class="term" data-i="122">治理框架</span>优化功能，可在约束条件下自动调整智能体治理框架的设置和提示，最大化目标指标。该功能以 strands_evals.optimization 模块形式提供，用户需定义一组实验任务、优化目标和约束条件，例如在给定 token 预算下最大化任务通过率。优化流程先将实验案例划分为训练集、验证集和测试集，优化器利用训练集探索参数空间并筛选<span class="term" data-i="127">入围参数值</span>，再在验证集上选出优胜方案，最后与基准智能体在测试集上对比。亚马逊云科技称，大多数团队手动调整治理框架，很少有时间探索多种方案，最适合其智能体的设置往往无法得到验证。在 <span class="term" data-i="124">τ²-bench telecom</span> 测试中，优化目标是先最大化通过率、再最小化成本，通过率从 60% 提升至 99%，token 使用量减少 16%。在 <span class="term" data-i="125">Terminal-Bench 2.1</span> 测试中，通过率被控制在基线上下 5 个百分点内，token 使用量减少 71%。亚马逊云科技科学家 Siheng Xiong 在 LinkedIn 上表示，构建更优秀的 AI 智能体不仅在于改进底层模型，治理框架中的系统提示、工具描述、技能和配置也起关键作用。该功能是 GitHub 上 Strands Evals SDK 最新版本的一部分，用户可通过编码智能体中的技能、开发模式下的 <span class="term" data-i="128">Strands CLI</span> 或 Python 代码调用。亚马逊云科技提醒，优化器会输出测试任务的完整日志，请勿将其纳入版本控制。</div><div class="why"><b>新闻分析</b>自动调参把智能体优化的门槛从提示词工程转向目标定义，中小团队可以更低成本地提升通过率。但基准测试的提升能否迁移到自有业务任务，仍取决于实验任务的设计质量。若优化器被滥用，可能催生针对基准的过拟合方案。</div></div><div class="it" id="n21"><h3>Honeycomb 将查询计算从 Lambda 函数迁至托管实例，成本降低最多 56%</h3><div class="meta"><a href="https://www.infoq.cn/article/kEKqctkW7Yy80g924VkL?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ</a></div><div class="body">可观测性供应商 Honeycomb 发布案例报告，将其大部分查询计算从 AWS <span class="term" data-i="132">Lambda 函数</span>迁移至 AWS <span class="term" data-i="133">Lambda 托管实例</span>，成本降低最多 56%。该报告由 Honeycomb 技术院士 Liz Fong-Jones 撰写。Honeycomb 的 <span class="term" data-i="134">Retriever</span> 是基于 <span class="term" data-i="135">NVMe</span> 存储构建的列式存储引擎，自 2017 年起旧数据分层存储至 S3，2019 年开始将 Lambda 函数用作映射器工作进程。数据摄入峰值达到每秒约 670 万条事件，约为 2019 年的 15 倍，每周查询量增长约 50 倍。Fong-Jones 写道，每个函数每十秒增加约一千次并发执行，试图一次性调用一万次的查询会收到 <span class="term" data-i="137">HTTP 429</span> 响应；与 EC2 相比，每核心毫秒成本已从 3 至 4 倍增至 5 到 8 倍。Lambda 函数按 <span class="term" data-i="136">GB-秒</span>计费，包含在 S3 上等待的时间，而冷读操作受网络带宽限制，在欧洲 CPU 利用率仅约 40%。<span class="term" data-i="140">MCP 工具</span>每周调用量从 2 月的数万次激增至 10 月的超过 100 万次。Lambda 托管实例于 2025 年 12 月在 <span class="term" data-i="142">re:Invent</span> 大会上正式发布，允许客户在自己选择的 EC2 实例上运行 Lambda，并应用<span class="term" data-i="138">计算节省计划</span>，除按需价格的 15% 外还需支付管理费。Honeycomb 从每个 Lambda 进程处理一个查询，转变为在一个执行环境中同时运行多达 16 个调用，每个调用分配 4.9 个 <span class="term" data-i="139">vCPU</span>。按每 CPU 秒计算，在 Graviton5 上使用节省计划的托管实例比 Lambda 函数便宜约 7.5 倍，但托管实例无论机群繁忙还是空闲都会对整个机群计费。首批机群平均利用率在 10% 至 16% 之间，净节省额起初接近于零；团队将高峰期允许的最大执行环境数量削减至利用率稳定保持在 20% 以上，并添加<span class="term" data-i="141">抖动重试机制</span>以及可批量处理多达 64 个兼容查询的队列。</div><div class="why"><b>新闻分析</b>该案例说明无服务器计费模型对等待时间敏感的工作负载不友好，托管实例把成本拉回 EC2 水平。对其他可观测性、日志分析厂商而言，按 GB-秒计费的 Lambda 函数在冷读场景可能被逐步替换。亚马逊云科技则通过托管实例把 Lambda 用户留在自家 EC2 上。</div></div><div class="it" id="n22"><h3>Claude Code 创始人提示词实测：AI 生成的检查规则未能拦住新 Bug</h3><div class="meta"><a href="https://www.infoq.cn/article/1CCtH8w6FjaAp2PvQeQH?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ</a></div><div class="body"><span class="term" data-i="143">Claude Code</span> 创始人 Boris Cherny 分享了一条针对大型存量代码库的提示词，要求回顾项目中过去发生的所有 Bug 和<span class="term" data-i="149">回归问题</span>，为它们补上原本能提前拦截的 <span class="term" data-i="144">CI 检查</span>，优先采用<span class="term" data-i="146">类型检查</span>、<span class="term" data-i="145">Lint 规则</span>等简单方法，并不断尝试、评估和改进，直到找到能拦截 90% 历史故障的方案。12 月 26 日，曾在谷歌工作的产品设计师 Vivian Cromwell 在 X 上列出准备交给 Claude Code 的难事，Boris 在评论区补充了该提示词，次日又转发推荐给手头有大型存量代码库的开发者。Vivian 当晚试用后称，团队原本每修复一个 Bug 都会补测试，Claude Code 仍新增了 18 项检查，将历史 Bug <span class="term" data-i="150">覆盖率</span>从 69% 提升至 77%，且代码尚未合并时，新写的一项检查就揪出了另一项新检查里的错误。Boris 坦言 90% 对 Claude 仍有难度，但在 Claude Code 自身代码库中，Claude 工作一整夜可达到 30% 至 40% 的覆盖率。12 月 28 日，软件工程师 JP Caparas 在科技网站 Sulat 公布复测实验，选用拥有七年开发历史、超过 5600 次代码提交的开源记账软件 <span class="term" data-i="148">Actual Budget</span>，用 120 个真实 Bug 分别测试 <span class="term" data-i="147">Codex</span> 和 Claude Code。折腾数小时、改动数百个文件后，AI 搭建的自动防御规则未能拦住任何一个没见过的新 Bug，对老 Bug 的拦截提升也微乎其微；不过两款智能体在翻查旧代码时提前挖出了一批官方团队尚未发现的线上隐患。</div><div class="why"><b>新闻分析</b>复测结果说明，从提交历史反推检查规则对未见过的 Bug 几乎没有预测力，AI 生成规则的价值更多在于扫出存量隐患。团队若把 90% 拦截率当作可交付目标，可能高估智能体的能力。CI 规则的数量和维护成本会随 AI 生成而上升。</div></div><div class="it" id="n23"><h3>Atlassian CEO 称无人软件工厂是坏主意，行业有人烧掉十万美元 Token 后搞砸</h3><div class="meta"><a href="https://www.infoq.cn/article/dvlBk8Ef92u5bF5A4eAR?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ</a></div><div class="body">Jira 联合创始人兼 Atlassian CEO Mike Cannon-Brookes 在 <span class="term" data-i="159">Latent Space</span> 的访谈中，对“<span class="term" data-i="152">无人软件工厂</span>”概念提出反对，提出“<span class="term" data-i="153">有生命的软件工厂</span>”说法，称人类不仅要利用工厂生产软件，更要投入同等甚至更多精力持续维护和演进工厂本身。他称多次在睡前把任务交给智能体通宵执行，一觉醒来收到公司 CTO 的询问，一夜烧掉数千美元；整个行业里有人烧掉十万美元 Token 后才惊觉搞砸。他认为，若在没有充分小规模验证的情况下把任务放大一千倍，即便单次任务准确率高达 99%，微小误差也会在反复迭代中雪崩，最终产出一堆只能全部扔掉的垃圾。Atlassian 11 月发布的 <span class="term" data-i="154">AI SDLC Index</span> 显示，在 227 家企业的样本中，AI 编写代码占合并代码的比例已达 69.7%；该指数汇集来自 500 多家工程组织、超过 34 万名工程师的数据，并显示 AI 相关支出正在下降，企业开始更认真地考虑<span class="term" data-i="160">投资回报</span>。Atlassian 内部有近万名研发人员，随着提交的 <span class="term" data-i="155">Pull Request</span> 和代码合并数量激增，<span class="term" data-i="156">CI 等待时间</span>成为新的拥堵点。Mike 称公司正在尝试减少每次合并时运行的测试数量，再定期执行完整测试。他还提到，公司用拥有超过 2500 亿个对象和连接的 <span class="term" data-i="158">Teamwork Graph</span> 为智能体注入企业记忆，砍掉最高 40% 的 Token 消耗。</div><div class="why"><b>新闻分析</b>Atlassian 的数据显示 AI 编写代码占比已近七成，但组织交付效率未同步提升，瓶颈转移到 CI 和审查环节。这可能推动工程组织把预算从代码生成转向测试基础设施和代码留存率追踪。智能体通宵执行的高成本案例，也会促使企业设置 Token 预算和任务规模上限。</div></div><div class="aside"><b>顺带一提</b>Lambda 托管实例发布前，Honeycomb 曾测算全天候运行的 EC2 机群成本约为 Lambda 的 3.4 倍，直到多并发打包把利用率拉过盈亏平衡点。</div></div><div class="sec"><div class="sh"><span class="n">今日英文</span><span class="c">5 词</span><span class="rule"></span></div><div class="card"><div class="wline"><span class="w">repricing</span><span class="ph">/ˌriːˈpraɪsɪŋ/</span><span class="mn">重新定价</span><span class="pos">n.</span></div><div class="en">12 Big Calls for 2027: The Great Repricing -- A New Year&#x27;s Letter from Jany Hejuan Zhao, Founder &amp; CEO of NextFin.AI</div><div class="cn">2027年十二大预测：大重定价——NextFin.AI创始人兼首席执行官赵嘉娟的新年致辞</div><div class="tip"><b>值得记的点</b>由前缀re-加price加-ing构成，指对资产、商品或服务重新评估定价。常见搭配a great repricing、repricing risk，注意与pricing（定价）区分。</div></div><div class="card"><div class="wline"><span class="w">unintentionally</span><span class="ph">/ˌʌnɪnˈtenʃənəli/</span><span class="mn">无意地、非故意地</span><span class="pos">adv.</span></div><div class="en">Anthropic said it &quot;unintentionally&quot; sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years.</div><div class="cn">Anthropic表示，它“无意中”将Claude的聊天标题和位置数据发送给了第三方欺诈预防平台Sift，这一情况持续了两年多。</div><div class="tip"><b>值得记的点</b>由un-加intentional加-ly构成，修饰动词表示并非有意。常与accidentally、inadvertently近义，反义词是intentionally、deliberately。</div></div><div class="card"><div class="wline"><span class="w">trove</span><span class="ph">/trəʊv/</span><span class="mn">宝库、珍藏</span><span class="pos">n.</span></div><div class="en">The new year marks a new beginning - not only for you and me, but also for the trove of copyrighted works entering the public domain.</div><div class="cn">新年标志着新的开始——不仅对你我而言，对一大批进入公有领域的受版权保护作品也是如此。</div><div class="tip"><b>值得记的点</b>原指“发现的一批宝藏”，现多用于a trove of加名词，表示大量珍贵的东西，如a trove of data、a treasure trove of information。</div></div><div class="card"><div class="wline"><span class="w">undisclosed</span><span class="ph">/ˌʌndɪsˈkləʊzd/</span><span class="mn">未披露的、保密的</span><span class="pos">adj.</span></div><div class="en">As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more.</div><div class="cn">从今天起，许多州的AI和社交媒体用户将受到新规约束，这些规定旨在限制网络心理健康危害、不断上涨的能源成本、未披露的AI深度伪造等问题。</div><div class="tip"><b>值得记的点</b>由un-加disclose的过去分词构成，常修饰金额、身份、来源等，如undisclosed sum、undisclosed location，与confidential、secret近义。</div></div><div class="card"><div class="wline"><span class="w">hazard</span><span class="ph">/ˈhæzəd/</span><span class="mn">危险、危害</span><span class="pos">n.</span></div><div class="en">As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more.</div><div class="cn">从今天起，许多州的AI和社交媒体用户将受到新规约束，这些规定旨在限制网络心理健康危害、不断上涨的能源成本、未披露的AI深度伪造等问题。</div><div class="tip"><b>值得记的点</b>指潜在或现实的风险，常见搭配health hazard、fire hazard、hazardous waste。注意与danger侧重即时危险不同，hazard更强调隐患。</div></div></div><div class="epi"><div class="q">我反抗，故我们存在。</div><div class="a">—— 加缪《反抗者》</div><h4>这句话在说什么</h4><p>笛卡尔说，我思考，所以我知道自己存在。加缪把这句改成了“我反抗”：你一个人拒绝某件事时，拒绝的其实不只是你自己那点感受，背后站着一群同样被压迫、同样不肯低头的人。反抗一旦发生，就不再是孤身的事。</p><h4>出处与背景</h4><p>他改写了笛卡尔的“我思故我在”。加缪想说：一个人反抗的时候，他不是一个人在反抗，他代表了一群人。</p></div><footer>皇帝请看报 · 每日自动生成<br>2027年01月02日 · 共 23 条<br><div class="fnav"><span class="fbtn toTop" onclick="goTop()">回到顶部</span></div></footer></div><div id="mask" onclick="closeSheet()"></div><div id="sheet"><div class="grab"></div><div class="sw" id="sw"></div><div class="block"><div class="k">什么意思</div><div class="v" id="sg"></div></div><div class="block"><div class="k">背景</div><div class="v" id="sb"></div></div><div class="block"><div class="k">延伸</div><div class="v" id="se"></div></div><div class="close" onclick="closeSheet()">点空白处关闭</div></div><div id="sbox"><div class="shead"><input id="sq" type="text" enterkeyhint="search" placeholder="搜历史报纸，例如：伊朗" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><span id="scancel" onclick="closeSearch()">取消</span></div><div id="sres"></div></div><div id="resume"><span class="txt"></span><span class="go" onclick="restart()">从头看</span><span class="x" onclick="hideResume()">&#10005;</span></div><div id="mmask" onclick="closeMenu()"></div><div id="menu"><a class="mb" href="../archive.html">往期</a><button class="mb" onclick="openSearch()">搜索</button><a class="mb" href="../settings.html"><span class="g">&#9881;</span>设置</a></div><script>var T=[{"word": "GBU-43炸弹", "gloss": "美军现役最大的常规航空炸弹，重约9.8吨，由C-130运输机从货舱投放，靠爆炸冲击波和高温杀伤地面及地下目标。", "background": "2003年完成测试，2017年4月在阿富汗楠格哈尔省首次实战使用，打击“伊斯兰国”地下设施。因其威力接近小型核弹，美军内部称其为“炸弹之母”。", "extend": "此次是十年来首次使用，说明美方判断伊朗地下设施需要超重型弹药才能摧毁，后续可能继续使用同类武器。"}, {"word": "伊朗伊斯兰革命卫队", "gloss": "伊朗最高领袖直接指挥的武装力量，与正规军平行，掌控弹道导弹、无人机和海外代理人网络，同时深度介入伊朗经济。", "background": "1979年伊斯兰革命后成立，用以保卫政权。美国于2019年将其列为恐怖组织。革命卫队总司令瓦希迪在本次袭击时与最高领袖同处地堡。", "extend": "革命卫队是伊朗对外反击的执行者，其声明称战争何时结束由伊朗决定，意味着冲突节奏不完全由美方掌控。"}, {"word": "地堡", "gloss": "加固的地下掩体，通常位于山体或深层地下，用于在空袭中保护最高领导人和指挥机构。", "background": "伊朗最高领袖穆杰塔巴位于马什哈德的地堡遭打击，伊斯兰革命卫队总司令瓦希迪当时与其在一起。美以还打击了多名高官的住宅。", "extend": "地堡被击中意味着美以掌握了高精度情报，伊朗最高层的安全庇护所不再绝对可靠。"}, {"word": "真实社交", "gloss": "特朗普自创的社交媒体平台，特朗普本人将其作为发布政策声明和军事行动消息的主要渠道。", "background": "2022年上线，特朗普在账号被封后转用该平台。本次对伊朗军事打击的声明即通过该平台发布。", "extend": "该平台已成为观察美国政策风向的一手信源，但信息未经官方核实，需与军方声明交叉比对。"}, {"word": "B-1远程轰炸机", "gloss": "美军超音速远程轰炸机，可携带大量精确制导炸弹和巡航导弹，航程远，常从本土或中东基地起飞执行打击任务。", "background": "1980年代服役，原为核打击设计，冷战后改为常规精确打击平台。本次空袭中数十架战机参与，B-1是主力之一。", "extend": "B-1出动表明打击规模较大，需要远程投送大量弹药，后续若持续出动，弹药消耗和后勤压力会上升。"}, {"word": "明确胜利", "gloss": "伊朗伊斯兰革命卫队本轮反击行动的代号，声明称对美国和以色列目标发动首轮反击。", "background": "革命卫队1月2日发表声明启动该行动，称敌人未能实现预定目标，战争何时结束由伊朗决定。", "extend": "行动代号是伊朗对外宣示反击决心的信号，后续轮次和规模将决定冲突是否扩大。"}, {"word": "紧急避险", "gloss": "中国驻外使领馆提醒海外公民在安全形势恶化时立即采取的自我保护措施，包括远离敏感地点、前往安全区域等。", "background": "中国驻伊朗大使馆1月2日发布消息，称伊朗再次遭受军事打击，当地安全形势极为严峻复杂，提醒在伊中国公民立即做好紧急避险。", "extend": "在伊中国公民和企业需关注使馆后续通知，必要时可联系使领馆寻求协助。"}, {"word": "战斧巡航导弹", "gloss": "美军主力远程巡航导弹，射程超过1000公里，贴地飞行，精度高，可从舰艇、潜艇和飞机发射。", "background": "1991年海湾战争首次大规模使用，此后在伊拉克、叙利亚、也门等地多次实战。本次用于打击伊朗进攻性军事能力。", "extend": "战斧的使用意味着美军从防区外发动打击，伊朗防空系统难以拦截，后续打击范围可能扩大。"}, {"word": "B-2隐形轰炸机", "gloss": "美军远程隐形战略轰炸机，可穿透严密防空网，携带重型钻地弹打击地下目标。", "background": "1997年服役，曾用于科索沃、阿富汗、伊拉克和利比亚。特朗普称B-2已做好准备，暗示可能用于打击伊朗地下核设施。", "extend": "B-2若出动，目标很可能是纳坦兹等地下核设施，冲突将从常规军事打击升级为核设施打击。"}, {"word": "纳坦兹", "gloss": "伊朗中部核设施所在地，建有地下铀浓缩厂，是伊朗核计划的核心设施之一。", "background": "纳坦兹浓缩厂位于地下深处，曾多次遭网络攻击和破坏。特朗普称美方很可能在行动结束前打击其附近地下核设施。", "extend": "打击纳坦兹将触及伊朗核计划红线，可能引发伊朗退出核不扩散条约或加速核武研发。"}, {"word": "史诗怒火", "gloss": "2026年2月美国对伊朗发动的军事行动代号，持续38天。特朗普称本次行动火力是其两倍。", "background": "该行动是2026年初美伊冲突的高潮，持续38天后停火。本次重启被美媒称为“大规模”恢复军事行动。", "extend": "以“史诗怒火”为参照，本次行动规模和时长可能更大，冲突烈度升级。"}, {"word": "海湾地区能源设施", "gloss": "指波斯湾沿岸的石油和天然气生产、加工和出口设施，包括沙特、阿联酋、卡塔尔等国的油田和港口。", "background": "特朗普警告伊朗若袭击这些设施，美国将报复性打击伊朗能源设施。霍尔木兹海峡承担全球约五分之一石油运输。", "extend": "能源设施若遭袭，全球油价将剧烈波动，中国作为主要石油进口国将受影响。"}, {"word": "进攻性军事能力", "gloss": "指一国用于对外打击的军事力量，包括导弹、无人机、战机等，区别于防御性武器。", "background": "特朗普称本次行动主要针对伊朗的进攻性军事能力，即导弹和无人机发射能力，而非核设施。", "extend": "打击进攻性能力意在削弱伊朗反击手段，但若效果有限，美方可能转向核设施。"}, {"word": "特定区域", "gloss": "太原在现行三类停车区域基础上，从一类区域中划出的城市道路泊位供需缺口大、矛盾突出的区域，收费高于一类区域。", "background": "办法新设特定区域，第一小时4元、一小时后5元，全天最高40元，通过价格杠杆提高市中心道路泊位周转率。", "extend": "特定区域停车成本高于其他区域，车主需留意所在路段是否被划入，以免超预期支出。"}, {"word": "全天最高限额", "gloss": "一辆车在同一停车设施停放一天内累计收费的上限，超过上限不再加收。", "background": "太原新办法对各类区域设定全天最高限额，一类区域由60元降至30元，二类由40元降至20元，三类由20元降至10元。", "extend": "限额下调对长时间停车者最有利，短时停车则更受计时单位调整影响。"}, {"word": "计时单位", "gloss": "停车计费的最小时间单位，不足一个单位按一个单位计费。太原由半小时调整为15分钟。", "background": "计时单位越短，短时停车越省钱。太原新办法将计时单位从半小时改为15分钟，不足15分钟按15分钟计费。", "extend": "短停快走的车主支出将下降，长时间停车者受益有限。"}, {"word": "二阶阶梯计费", "gloss": "停车费按停放时长分两个阶梯计价，第一小时一个价，一小时后另一个价，区别于全程一个价的一阶式。", "background": "太原新办法将计费由一阶式调整为二阶阶梯计费，第一小时不含半小时免费优惠时段，鼓励短停快走。", "extend": "阶梯计费使短时停车更便宜、长时停车更贵，引导车辆提高泊位周转率。"}, {"word": "城六区", "gloss": "太原市六个市辖区的统称，包括小店区、迎泽区、杏花岭区、尖草坪区、万柏林区、晋源区。", "background": "办法规定城六区所有公立医院对就医患者、住院陪护人员车辆免费时长由半小时延长至一小时。", "extend": "城六区居民和就医者直接受益，其他县区是否参照执行尚未明确。"}, {"word": "机械复式车位", "gloss": "通过升降横移设备将停车位上下叠放的车位，常见于空间紧张的小区，一个车位可停两辆或更多车。", "background": "太原新办法将住宅区域机械复式车位服务费由160元/月·车位降至110元，降幅约31%。", "extend": "机械车位维护成本高，降价后物业可能调整维护频次，车主需关注设备运行状况。"}, {"word": "明码标价规范", "gloss": "要求停车设施在醒目位置公示收费标准、计费方式、免费时段等信息，不得价外加价。", "background": "办法共十五条，其中一部分专门规定明码标价规范，与收费政策、优惠政策并列。", "extend": "车主若发现未公示或乱收费，可向市场监管部门投诉。"}, {"word": "路外政府定价停车场", "gloss": "指道路以外、由政府制定收费标准的公共停车场，如医院、体育场馆、政务中心配套停车场。", "background": "办法规定路外政府定价停车场同步下调优化，新能源汽车在部分此类停车场享受前半小时免费、半小时后半价。", "extend": "车主需区分政府定价与社会资本定价停车场，后者不适用本办法的降价标准。"}, {"word": "超级联系人", "gloss": "香港在“一国两制”下连接内地与世界的角色，利用国际网络、法律和金融体系为两地牵线搭桥。", "background": "该提法由中央和香港特区政府多次使用，强调香港在国家对外开放中的中介功能。谭锦球称香港积极发挥这一角色。", "extend": "香港的桥梁角色影响内地企业出海和外资进入，与粤港澳大湾区协同发展直接相关。"}, {"word": "超级增值人", "gloss": "在“超级联系人”基础上，强调香港不仅牵线，还能提供金融、法律、专业服务等增值功能。", "background": "香港友好协进会会长谭锦球在本次表态中同时使用“超级联系人”“超级增值人”两个提法，强调香港在融入国家发展大局中实现自身发展。", "extend": "增值功能意味着香港的竞争力在于专业服务，而非单纯通道作用。"}, {"word": "香港第一个五年规划", "gloss": "香港特区政府编制的首个五年发展规划，对接国家“十五五”规划，涵盖创科、人才、产业升级等领域。", "background": "2027年是香港回归祖国30周年，谭锦球希望社会各界支持特区政府推进落实该规划，精准对接国家“十五五”规划。", "extend": "这是香港首次以五年规划形式对接国家规划，后续政策资源分配将围绕该规划展开。"}, {"word": "三五规划", "gloss": "澳门特区第三个五年发展规划，涵盖经济适度多元、民生改善、澳琴一体化等目标。", "background": "施家伦称2027年是“三五”规划深入推进的节点，需在四大重点产业上提质增效，并协助本地中小企业与内地企业携手出海。", "extend": "澳门“三五”规划与横琴粤澳深度合作区建设绑定，涉及澳门经济转型。"}, {"word": "澳琴资源深度融合", "gloss": "指澳门与横琴粤澳深度合作区在产业、人才、资金、数据等要素上的互通和整合。", "background": "施家伦提出加快澳琴资源深度融合，在四大重点产业上提质增效，为澳门经济注入新动能。", "extend": "澳琴融合涉及跨境执业、税收、通关等具体政策，影响澳门居民和企业在横琴的布局。"}, {"word": "四大重点产业", "gloss": "澳门“三五”规划确定的重点发展产业，通常指中医药大健康、现代金融、高新技术、会展商贸和文化体育。", "background": "施家伦称要在四大重点产业上提质增效，加快澳琴资源深度融合，为经济注入新动能。", "extend": "四大产业是澳门摆脱博彩依赖的抓手，相关企业可关注横琴配套政策。"}, {"word": "粤港澳大湾区", "gloss": "由香港、澳门和广东省广州、深圳、珠海等九市组成的城市群，国家战略定位为国际一流湾区和世界级城市群。", "background": "吴秋北表示香港将在大湾区建设中进一步发挥协同作用，与深圳、广州等城市优势互补，推动科研成果转化、人才流动和产业合作。", "extend": "大湾区涉及跨境通关、职业资格互认、金融互联互通，直接影响三地居民和企业。"}, {"word": "台湾工作通讯", "gloss": "中共中央台办、国务院台办主办的对台工作刊物，刊发对台政策阐述和工作部署，新年寄语通常在该刊发表。", "background": "该刊面向对台工作系统和相关人士，宋涛2027年第1期发表《乘势而上 阔步向前》新年寄语。", "extend": "该刊是观察对台政策口径的窗口，寄语内容通常预示年度对台工作重点。"}, {"word": "十项促进两岸交流合作的政策措施", "gloss": "中央台办受权发布的一揽子对台便利化措施，涵盖直航、旅游、农渔产品准入、证件便利化等。", "background": "2026年发布并实施，包括恢复上海居民赴金门、马祖旅游，支持台湾文旦柚、午仔鱼进入大陆等。", "extend": "措施直接惠及台湾农渔民、旅游业者和台胞，后续执行力度影响两岸民间往来。"}, {"word": "小三通", "gloss": "福建沿海与金门、马祖之间的海上客运直航，因规模小于两岸直航而得名。", "background": "2001年开通，2026年厦门金门“小三通”往来人数创历史新高。宋涛寄语提及恢复上海居民赴金门、马祖旅游。", "extend": "小三通是两岸民间往来的晴雨表，客流变化反映两岸关系冷暖。"}, {"word": "台青e家", "gloss": "面向台湾青年的线上服务平台，提供来大陆交流发展的一站式服务，2026年正式上线。", "background": "宋涛寄语称“台青e家”正式上线，为台湾青年来大陆交流发展提供一站式服务。", "extend": "台湾青年可通过该平台了解实习、就业、创业政策，降低信息门槛。"}, {"word": "厦金大桥厦门段", "gloss": "连接厦门与金门的跨海大桥的厦门境内路段，寄语称即将启用。", "background": "厦金大桥是两岸融合发展的标志性工程，厦门段即将启用，台湾乡亲出行将更便利。", "extend": "大桥启用将缩短厦金通行时间，对金门居民生活和两岸往来有直接影响。"}, {"word": "厦门翔安机场", "gloss": "厦门新建的大型国际机场，位于翔安区，寄语称即将启用。", "background": "翔安机场是两岸交流的重要航空枢纽，启用后将提升厦门对台航空运输能力。", "extend": "机场启用可能增加两岸航班时刻资源，影响台商和台胞往来成本。"}, {"word": "两岸融合发展示范区", "gloss": "中央支持福建建设的两岸融合发展平台，在产业、金融、人员往来等方面先行先试。", "background": "宋涛寄语称示范区建设高质量推进，一批新政策措施落地，一批阶段性标志性成果公布。", "extend": "示范区政策涉及台企准入、金融合作，台商可关注福建相关配套细则。"}, {"word": "中共二十一大", "gloss": "中国共产党第二十一次全国代表大会，寄语称2027年将迎来。", "background": "中共全国代表大会每五年举行一次，二十大于2022年召开，二十一大预计2027年举行。", "extend": "党代会年份通常伴随政策定调，对台工作部署可能在新一届中央层面进一步明确。"}, {"word": "全国台企联", "gloss": "全国台湾同胞投资企业联谊会，由在大陆投资的台商组成的全国性社会团体，会长韩萤焕。", "background": "2007年成立，会员包括各地台资企业协会，是台商与大陆政府沟通的渠道之一。韩萤焕本次就新年贺词发表看法。", "extend": "台企联的表态反映大陆台商群体对政策环境的判断，影响台商投资决策。"}, {"word": "平陆运河", "gloss": "连接广西西江与北部湾的运河工程，2026年通航，是西部陆海新通道的关键项目。", "background": "贺词回顾“平陆运河通江达海”，台湾视其为孙中山先生百年夙愿得以实现的重要事件。", "extend": "运河通航将缩短西南地区出海距离，影响区域物流和产业布局。"}, {"word": "两岸和平倡议大会", "gloss": "2026年在台北举办的两岸和平主题会议，台湾各界人士参与，彰显两岸关系和平发展是同胞共识。", "background": "纪欣受访时提到，2026年是孙中山先生诞辰160周年，台湾各界在台北举办了该大会。", "extend": "此类会议是岛内统派和和平力量的活动平台，反映岛内部分民意。"}, {"word": "温台融合发展青年创业基地", "gloss": "浙江温州为台湾青年设立的创业基地，提供办公、政策咨询等服务，负责人潘柏铨。", "background": "潘柏铨称温州苍南、洞头等地有讲闽南话的居民，方言、饮食、习俗相近，让他更直观体会两岸根脉相通。", "extend": "台湾青年可通过此类基地了解大陆创业政策，降低落地成本。"}, {"word": "两岸贸易额", "gloss": "大陆与台湾之间进出口贸易的总额，是衡量两岸经济联系的核心指标。", "background": "韩萤焕引用数据称，2026年前11个月两岸贸易额达3785.95亿美元，同比增长32.7%。", "extend": "贸易额增长反映产业链融合加深，台商对大陆市场依赖度上升。"}, {"word": "中国国际电视台", "gloss": "中央广播电视总台旗下的国际传播机构，2016年开播，以多语种向海外受众播出新闻和文化节目。", "background": "CGTN开播10周年，习近平总书记致信祝贺，要求加强国际传播能力建设，创新传播载体和方式。", "extend": "CGTN的海外覆盖和内容策略影响国际舆论场对中国议题的呈现。"}, {"word": "国际传播能力建设", "gloss": "指提升一国媒体对外传播的覆盖范围、话语影响力和叙事说服力的系统性工作。", "background": "习近平总书记贺信强调加强国际传播能力建设，创新传播载体和方式，生动宣介中国式现代化建设成就。", "extend": "该能力建设涉及多语种平台、海外合作和数智化转型，相关媒体和技术服务商可关注。"}, {"word": "总台", "gloss": "中央广播电视总台的简称，由原中央电视台、中央人民广播电台、中国国际广播电台于2018年合并组建。", "background": "CGTN隶属总台，贺信在总台干部职工和外国专家中引发反响，多位主持人、记者和部门负责人表态。", "extend": "总台的机构改革和资源配置影响其国际传播布局。"}, {"word": "国际视频通讯社", "gloss": "总台下属的新闻素材分发机构，向全球媒体提供视频新闻素材，总经理李霞。", "background": "李霞称全球合作用户遍布180多个国家和地区7000多家媒体平台，2026年外媒使用量突破500万次，10年增长7倍。", "extend": "新闻素材使用量是衡量国际传播实效的硬指标，反映外媒对中国新闻的依赖度。"}, {"word": "数智化转型", "gloss": "媒体机构利用大数据、人工智能等技术改造内容生产、分发和运营的过程。", "background": "贺信要求加快推进数智化转型，进一步提升用文化同世界对话的能力。", "extend": "数智化转型涉及技术采购和人才结构调整，影响媒体行业就业和供应链。"}, {"word": "中国式现代化", "gloss": "中国共产党提出的现代化路径，强调人口规模巨大、共同富裕、物质文明和精神文明相协调等特征。", "background": "贺信要求生动宣介中国式现代化建设成就，作为国际传播的核心叙事。", "extend": "该叙事是外宣内容的主线，影响海外受众对中国发展模式的认知。"}, {"word": "民心相通", "gloss": "指不同国家民众之间的相互理解和友好往来，是“一带一路”五通之一。", "background": "贺信指出要积极促进中外民心相通，展现可信、可爱、可敬的中国形象。", "extend": "民心相通涉及人文交流、教育合作和旅游，相关行业可关注政策支持。"}, {"word": "京津冀协同发展战略", "gloss": "国家区域发展战略，推动北京、天津、河北在产业、交通、生态等领域协同发展，山西主动融入对接。", "background": "会议研究主动融入京津冀协同发展战略，聚焦能源保障、产业协作、科技创新、生态共治、基础设施等关键领域。", "extend": "山西作为能源大省，融入京津冀涉及电力外送、产业转移和生态补偿，影响省内能源企业布局。"}, {"word": "区域协调发展战略", "gloss": "国家为缩小区域发展差距而实施的一揽子战略，包括京津冀协同、长江经济带、粤港澳大湾区等。", "background": "会议指出要紧抓国家深入实施区域协调发展战略机遇，增强融入京津冀协同发展战略的责任感和紧迫感。", "extend": "区域战略决定中央资源投向，地方对接力度影响项目落地和资金分配。"}, {"word": "中央安全生产考核巡查", "gloss": "国务院安委会对省级政府安全生产工作的年度考核和巡查，发现问题后反馈地方整改。", "background": "会议提出加快推进中央安全生产考核巡查反馈问题整改，紧盯煤矿、非煤矿山、消防、危化品、烟花爆竹等行业领域风险隐患排查整治。", "extend": "考核巡查结果与地方官员问责挂钩，整改力度影响相关企业停产整顿范围。"}, {"word": "两个至上", "gloss": "指“人民至上、生命至上”，是安全生产工作的核心理念。", "background": "会议强调牢固树立“两个至上”安全发展理念，更好统筹发展和安全，坚持事前预防、精准施策、系统施治。", "extend": "该理念是安全生产监管的指导思想，影响事故追责和隐患排查标准。"}, {"word": "非煤矿山", "gloss": "除煤矿以外的金属、非金属矿山，包括铁矿、铝土矿、砂石矿等，是安全生产监管重点行业。", "background": "会议将非煤矿山与煤矿、消防、危化品、烟花爆竹并列为风险隐患排查整治的重点行业领域。", "extend": "非煤矿山企业需关注整改要求，可能面临停产检查和设备更新投入。"}, {"word": "危化品", "gloss": "危险化学品的简称，指具有毒害、腐蚀、爆炸、燃烧等性质的化学品，生产储存运输环节风险高。", "background": "会议将危化品列为重点排查整治行业领域之一，要求坚决防范遏制重特大事故发生。", "extend": "危化品企业需加强隐患排查，违规可能面临处罚和停产。"}, {"word": "两节", "gloss": "指元旦和春节两个节日，是安全生产和值班值守的重点时段。", "background": "会议要求扎实做好“两节”期间安全生产和值班值守工作，为人民群众欢乐平安祥和过节营造良好环境。", "extend": "两节期间烟花爆竹、交通运输、消防等领域事故风险上升，监管力度加大。"}, {"word": "注册备案", "gloss": "化妆品进入中国市场前须向药监部门提交资料、取得注册或备案凭证，才能合法销售。", "background": "中国对化妆品实行注册与备案分类管理，进口普通化妆品备案、特殊化妆品注册，提交境外上市证明和检验报告是常规材料。", "extend": "此次试点只针对离岛免税渠道，普通进口渠道的注册备案要求不变，企业不能把免税品直接转卖到岛外零售。"}, {"word": "离岛免税", "gloss": "旅客离开海南岛时在指定免税店购买商品、免征进口环节税的政策，有额度和品类限制。", "background": "海南离岛免税自2011年实施，2020年额度提高至每人每年10万元，化妆品长期是销售额占比最高的品类。", "extend": "免税渠道的准入放宽会改变品牌的新品投放节奏，岛内免税运营商与品牌方的议价结构也会随之调整。"}, {"word": "首发经济", "gloss": "以新品首发、首店、首秀等首次落地活动带动消费和投资的模式。", "background": "多地近年把首发经济写入消费促进政策，海南希望借免税渠道把全球新品同步引入，形成区别于其他口岸的卖点。", "extend": "新品能否同步上市取决于审批周期，试点把周期压缩后，海南与上海、北京等首发城市的竞争会更直接。"}, {"word": "全程追溯", "gloss": "对试点产品从进口、仓储到销售逐环节记录，出现问题时能定位到批次和流向。", "background": "药品监管部门对化妆品建立追溯体系，免税渠道此前监管链条相对独立，试点要求多部门闭环管控。", "extend": "追溯要求意味着免税运营商需改造信息系统，中小渠道商的合规成本会上升。"}, {"word": "双15%税收优惠", "gloss": "海南自贸港对符合条件的企业所得税和高端人才个人所得税均按15%征收。", "background": "2020年《海南自由贸易港建设总体方案》提出，2025年前对鼓励类产业企业减按15%征收企业所得税，高端人才个税实际税负不超过15%。", "extend": "品牌方若在海南设立区域总部或物流主体，可同时享受免税渠道准入和低税率，选址决策会受影响。"}, {"word": "一线放开、二线管住", "gloss": "海南自贸港与境外之间放开货物进出，与内地之间按进口管理并加强监管的口岸制度安排。", "background": "2025年12月海南自贸港全岛封关运作后，这一模式成为货物监管的基本框架，免税品属于重点管控对象。", "extend": "试点被视为封关后消费品监管的样本，若运行平稳，类似准入放宽可能扩展到其他品类。"}, {"word": "视同出口", "gloss": "货物实际没有出境，但按出口对待，可以办理增值税、消费税退税。", "background": "综合保税区、自贸试验区等特殊区域长期适用视同出口规则，目的是让区内企业采购内地货物时不含税，降低生产成本。", "extend": "平潭把这一规则扩展到主岛，岛内企业采购内地设备原料可退税，与内地企业形成成本差。"}, {"word": "入区退税", "gloss": "内地货物进入特殊区域时即办理退税，不必等到货物实际出口。", "background": "此前部分区域实行离境退税，企业需等货物出境才能退税，资金占用时间长；入区退税把退税节点提前到入区环节。", "extend": "对建设期采购设备的企业，退税提前意味着现金流压力下降，投资节奏可以加快。"}, {"word": "二线卡口", "gloss": "设在特殊区域与内地之间通道上的海关监管卡口，货物进出须申报查验。", "background": "平潭海峡大桥是主岛与内地的主要陆路通道，卡口承担货物申报、查验和放行功能。", "extend": "卡口通行效率直接影响岛内企业采购和出货节奏，智慧口岸平台上线后申报流程转为线上。"}, {"word": "保税进口", "gloss": "货物进入特殊区域暂不缴纳进口关税和进口环节税，待实际出区销售时再按规定征税。", "background": "保税制度是综合保税区的基础政策，企业可先存货后销售，减少资金占用。", "extend": "首票保税进口货物通关意味着平潭主岛开始承接境外货物的仓储和分拨业务。"}, {"word": "退税税目", "gloss": "可以享受退税的货物或行业类别清单，税目之外的不适用退税。", "background": "平潭此次新增33个税目，覆盖数字经济、电子信息、文化旅游、粮食加工等领域，扩大了可退税的产业范围。", "extend": "税目清单决定哪些企业能享受政策，清单外的行业仍需按一般贸易规则处理。"}, {"word": "智慧口岸公共服务平台", "gloss": "集中办理免税主体认定、入区退税备案、货物抵押等口岸业务的线上系统。", "background": "平台设置一线、二线、海关三类共8个功能模块，企业通过平台提交材料，海关和税务部门在线审核。", "extend": "平台上线后，退税备案从线下窗口转为线上办理，办理时限和材料要求会更透明。"}, {"word": "综合保税区", "gloss": "设在境内、由海关监管的特殊区域，货物入区保税、出区按进口管理，可开展加工、维修、物流等业务。", "background": "综合保税区整合了保税区、出口加工区、保税物流园区等功能，是中国开放层次最高的海关特殊监管区域之一。", "extend": "空港综保区扩区后，维修和航材分销的用地瓶颈缓解，海口在亚太航空维修市场的承接能力提升。"}, {"word": "保税维修", "gloss": "境外飞机、发动机等运入综保区维修后再复运出境，维修过程中进口的航材和零部件享受保税政策。", "background": "中国自2019年起在部分综保区试点保税维修，航空维修是重点方向，海南依托自贸港政策把整机维修做成产业。", "extend": "保税维修的规模取决于境外机队的维修需求，也受航材进口管制和维修资质审批的影响。"}, {"word": "航材保障", "gloss": "为飞机维修提供零部件、耗材的仓储、分销和供应服务。", "background": "航材价值高、型号多，航空公司通常需要区域性的航材库来缩短停场维修时间，综保区的保税仓储可降低资金占用。", "extend": "高价值航材分销中心是扩区的重点业态，涉及保税仓储和跨境调拨，对海关监管要求较高。"}, {"word": "宽体机", "gloss": "机身较宽、载客量大的远程客机，如波音777、空客A350等。", "background": "宽体机的整机喷涂需要大型封闭式机库，海南此前缺少此类专用设施，喷涂作业需外送。", "extend": "喷涂机库建成后，宽体机维修链条在岛内闭环，可减少飞机往返调机的停场时间。"}, {"word": "一站式飞机维修基地", "gloss": "把机体大修、发动机维修、航材供应等环节集中在一个园区内的维修产业集群。", "background": "海口美兰空港已建成一站式飞机维修基地和发动机维修基地，形成上下游配套。", "extend": "新增喷涂机库与既有基地功能互补，维修产能扩张会带动本地航材、物流和培训需求。"}, {"word": "进出口值", "gloss": "一定时期内货物进口和出口的金额合计，海关统计口径，用于衡量贸易规模。", "background": "综保区内的保税维修业务按货物进出区申报，维修业务进出口值反映区内维修产业的规模。", "extend": "千亿元规模在全国综保区中排名第一，说明海口航空维修的体量已超过多数内陆综保区。"}, {"word": "5G-A", "gloss": "5G的增强版本，速率、连接数和时延优于5G，被视为通往6G的过渡阶段。", "background": "3GPP在5G标准后续版本中引入通感一体、无源物联等能力，运营商2024年起在国内主要城市规模部署5G-A基站。", "extend": "长春把5G-A用于园区视频识别和低空监管，说明网络能力开始直接支撑行业应用而非只做通信管道。"}, {"word": "智算单板", "gloss": "插在基站上的计算板卡，让基站在本地处理视频流和业务调度，不必全部回传核心网。", "background": "边缘计算把算力下沉到基站侧，运营商在5G-A基站中加装智算单板，实现本地识别和优先级调度。", "extend": "该能力已在2025年长春航空展和2026年“东北超”赛事试用，若稳定，园区安防和赛事保障会更多采用。"}, {"word": "低空飞行监管平台", "gloss": "汇总无人机等低空飞行器位置、航迹和告警信息的政府监管系统。", "background": "低空经济示范区建设要求对低空空域实施数字化管控，基站感知数据接入平台后可实现态势展示和轨迹溯源。", "extend": "平台数据来源依赖通感一体基站覆盖，示范区试点先行意味着覆盖范围外的空域仍难监管。"}, {"word": "星载激光通信终端", "gloss": "安装在卫星上、用激光束在星间或星地之间传输数据的设备。", "background": "激光通信带宽高、时延低、抗干扰强，是卫星互联网星座组网的骨干链路，国内多家单位在推进在轨验证。", "extend": "两套终端分别对应卫星互联网星座组网和天基算力网，验证成功意味着长春在星间链路环节有产业位置。"}, {"word": "天基算力网", "gloss": "把计算能力部署在卫星上、通过星间链路协同处理数据的网络构想。", "background": "随着在轨数据处理需求增加，业界提出把算力放到天上，减少数据回传地面再处理的时延。", "extend": "星载激光通信是算力网传输底座，终端在轨验证只是第一步，组网规模和商业订单尚未公布。"}, {"word": "万兆接入", "gloss": "用户侧网络接入速率达到每秒10吉比特，比千兆宽带快10倍。", "background": "国内运营商2024年起在部分城市试点万兆光网，重点覆盖高校、园区和工厂。", "extend": "长春11个万兆试点覆盖重点高校和中韩示范区，园区内企业的数据传输和算力接入条件改善。"}, {"word": "八大辽构", "gloss": "现存于世的八座辽代木构建筑，包括河北高碑店开善寺等，是研究辽代建筑的核心实物。", "background": "辽代木构建筑存世极少，八座建筑分布在河北、辽宁、山西等地，长期是建筑史和访古爱好者的重点对象。", "extend": "访古游把这类非旅游城市的古迹带火，接待能力和文物保护压力同时上升。"}, {"word": "斗拱", "gloss": "中国古建筑中承托屋檐、传递荷载的木构件组合，也是判断建筑年代和等级的重要依据。", "background": "斗拱形制随朝代演变，辽宋时期的斗拱尺寸大、结构作用明显，是访古者辨认建筑年代的关键细节。", "extend": "游客对斗拱的关注度上升，说明访古从打卡转向建筑本体的观察，对讲解专业性提出要求。"}, {"word": "地仗层", "gloss": "壁画背后由泥、麻、石灰等构成的基础层，壁画颜料附着其上。", "background": "敦煌壁画的地仗层含盐分，湿度升高时盐分溶解迁移，干燥后结晶膨胀，导致壁画起甲、脱落。", "extend": "洞窟开放带来的水汽和二氧化碳是壁画劣化的直接因素，游客量控制与开放时长成为保护手段。"}, {"word": "预防性保护", "gloss": "在文物受损前通过监测、环境控制等手段降低风险，区别于损坏后的抢救性修复。", "background": "国内文保工作近年从抢救性保护转向预防性保护，强调本体监测和开放容量管理。", "extend": "访古游升温后，景区需先做价值评估和本体监测，再决定开放范围，这与游客增长形成张力。"}, {"word": "遗产阐释", "gloss": "用原物和第一手体验向公众说明文化遗产的意义，区别于背诵式景点讲解。", "background": "国际遗产保护领域强调阐释应区分史实、学术推测与民间传说，避免娱乐化叙事。", "extend": "旅行社和文博机构的讲解若仍以野史为主，访古游的知识价值会被稀释。"}, {"word": "野景点", "gloss": "没有管理主体、没有应急预案和保险的未开发古迹点位，靠社交平台引流。", "background": "部分古迹不在景区名录内，缺乏日常维护和接待设施，游客进入后发生意外责任难以界定。", "extend": "野景点热度上升会加速文物本体损耗，也把安全责任推给属地政府。"}, {"word": "网络交易小程序平台", "gloss": "提供小程序入口、让商家在其中开店卖货的平台，微信、支付宝、抖音等都属于此类。", "background": "小程序电商近年规模快速扩大，但平台对入驻商家的资质审核、纠纷处理责任长期缺少统一规则，消费者投诉常因平台与商家互相推诿而难以解决。", "extend": "指引把审核频次、投诉渠道等写成硬性要求，平台若未落实，后续可能面临监管约谈或处罚，商家入驻门槛也会相应提高。"}, {"word": "行政许可", "gloss": "商家从事特定经营活动前，须经政府部门审批取得的资格，如食品经营许可证。", "background": "网络交易中大量商家销售食品、药品、医疗器械等需前置审批的商品，无证经营是投诉高发领域，平台此前多依赖商家自行申报。", "extend": "指引明确平台不得为无证经营者提供服务，意味着平台需主动核验许可证，无证商家将被清退。"}, {"word": "检查监控制度", "gloss": "平台对入驻商家日常经营行为进行抽查、监测的机制，用于发现违规商品或虚假宣传。", "background": "此前平台多采用事后投诉处理模式，对高风险类目缺少主动巡查，导致问题商品长期在架。", "extend": "指引要求对高风险、低信用商家提高检查比例或频次，平台需投入更多审核人力，商家被抽查的概率上升。"}, {"word": "消费纠纷解决机制", "gloss": "平台处理消费者与商家之间退款、退货、赔偿等争议的流程和规则。", "background": "小程序交易中，消费者常因找不到平台投诉入口而只能与商家单独交涉，纠纷解决效率低。", "extend": "指引要求平台健全该机制并设置便捷投诉渠道，消费者维权路径将更清晰，平台需承担更多调解责任。"}, {"word": "经营主体数据报送", "gloss": "平台按规定向监管部门提交入驻商家身份、经营等数据的义务。", "background": "监管部门需要掌握平台内商家的真实数据以开展抽查和执法，此前报送口径和频次不统一。", "extend": "指引明确报送要求后，平台需建立数据接口或定期报送流程，商家信息将更透明。"}, {"word": "Sift", "gloss": "一家提供在线欺诈检测和风险评分服务的第三方技术公司。", "background": "Sift为电商、金融科技和AI服务商提供设备指纹、行为分析等风控工具，客户包括多家大型互联网平台。", "extend": "AI公司使用第三方风控服务时，用户数据会流出自身系统，数据共享边界成为监管审查重点。"}, {"word": "聊天标题", "gloss": "用户在与Claude对话时系统自动生成的会话名称，通常概括对话主题。", "background": "聊天标题由模型根据对话内容生成，可能包含用户提问中的敏感信息，如人名、项目名或健康话题。", "extend": "标题虽短，但可能暴露用户关注领域，与位置数据结合后可用于推断用户身份和行为。"}, {"word": "位置数据", "gloss": "用户使用服务时设备或网络所对应的地理位置信息，通常精确到城市或IP地址级别。", "background": "AI服务商收集位置数据用于风控和区域服务优化，但向第三方共享需明确告知用户。", "extend": "位置数据与聊天标题结合，可能让第三方推断出用户所在地区及关注话题，隐私风险高于单一字段。"}, {"word": "欺诈预防平台", "gloss": "帮助企业识别虚假注册、盗号、支付欺诈等风险的外部服务系统。", "background": "此类平台通过分析设备、IP、行为模式等信号给出风险评分，AI公司常接入以防范滥用。", "extend": "接入风控平台意味着用户数据需传输给外部公司，数据最小化原则要求只发送必要字段。"}, {"word": "数据治理", "gloss": "企业对数据收集、存储、共享、删除等环节制定规则并监督执行的管理体系。", "background": "随着AI服务处理大量用户对话，各国监管要求企业建立数据治理框架，明确第三方共享的审批和审计流程。", "extend": "此次事件暴露Anthropic在第三方数据共享上缺少字段级审查，后续可能面临监管问询和用户诉讼。"}, {"word": "Plaud", "gloss": "生产独立AI语音记录设备的品牌，设备可录音并自动生成转录和摘要。", "background": "Plaud的录音笔通过配套应用将音频上传云端处理，用户包括记者、学生和商务人士，设备常被用于记录敏感对话。", "extend": "用户将会议和访谈录音交给云端处理，一旦平台被入侵，对话内容可能被完整获取。"}, {"word": "转录文本", "gloss": "语音录音经AI识别后转换成的文字记录。", "background": "AI录音设备的核心功能之一是将音频转为可搜索的文字，转录文本通常存储在云端账户中。", "extend": "转录文本比音频更易被检索和传播，泄露后敏感信息暴露风险更高。"}, {"word": "AI摘要", "gloss": "AI对录音内容自动生成的重点概括，通常包括议题、结论和待办事项。", "background": "摘要功能帮助用户快速回顾长录音，但摘要中常包含人名、金额和决策细节。", "extend": "摘要浓缩了对话关键信息，泄露后第三方无需听完整录音即可获取核心内容。"}, {"word": "数据泄露", "gloss": "未经授权的人员获取了本应受保护的用户数据的事件。", "background": "AI硬件公司通常将用户录音存储在云端，安全防护不足时可能被黑客入侵。", "extend": "泄露事件可能引发用户集体诉讼和监管调查，录音设备厂商需加强云端加密和访问控制。"}, {"word": "监管机构报告", "gloss": "企业在发生数据泄露后按规定向数据保护或网络安全监管部门通报的义务。", "background": "多国法律要求企业在发现数据泄露后在一定期限内向监管机构报告，否则面临罚款。", "extend": "Plaud未说明是否已报告，若未履行通报义务，可能面临额外处罚。"}, {"word": "Pixel 11 Pro", "gloss": "谷歌Pixel 11系列中的高端型号，配备更大屏幕和更强摄像头。", "background": "Pixel Pro系列是谷歌对标iPhone Pro和三星Galaxy Ultra的旗舰产品，定价通常低于竞品以吸引用户。", "extend": "Pro系列涨价幅度最大，可能影响谷歌在高端安卓市场的份额。"}, {"word": "存储容量版本", "gloss": "同一款手机按内置存储空间大小划分的不同售价版本，如256GB、512GB。", "background": "手机厂商通常以存储容量区分价格档位，高容量版本利润率更高。", "extend": "512GB版本涨价80美元，高容量用户对价格更敏感，可能转向低容量版本或竞品。"}, {"word": "Tom's Guide", "gloss": "一家科技产品评测和新闻网站，常率先发现产品价格变动。", "background": "Tom's Guide和Droid Life等科技媒体通过监测零售商页面发现价格调整，谷歌未主动发布涨价公告。", "extend": "媒体监测是消费者了解价格变动的主要渠道，厂商通常不主动公告调价。"}, {"word": "Droid Life", "gloss": "专注安卓生态的科技新闻网站，跟踪谷歌和三星产品动态。", "background": "Droid Life长期报道安卓设备价格和系统更新，是Pixel系列消息的常见来源。", "extend": "该网站率先报道涨价，说明谷歌未通过官方渠道同步价格调整信息。"}, {"word": "存储芯片成本", "gloss": "手机内置存储所用的闪存芯片的采购成本，受供需和价格周期影响。", "background": "2026年以来存储芯片价格波动，多家手机厂商面临成本压力，部分选择调价。", "extend": "若涨价与存储成本有关，其他安卓厂商可能跟进调价，消费者换机成本上升。"}, {"word": "算法推荐信息流", "gloss": "社交平台根据用户行为自动排序和推送内容的系统，决定用户看到什么。", "background": "算法推荐被指加剧未成年人沉迷和心理健康问题，多州立法要求对儿童关闭或限制此类推荐。", "extend": "禁令生效后，社交平台需为未成年用户提供非算法排序的信息流，产品设计面临调整。"}, {"word": "深度伪造", "gloss": "用AI生成或篡改的逼真音视频内容，可模仿特定人物的外貌和声音。", "background": "深度伪造被用于政治虚假信息和诈骗，多州立法要求标注AI生成内容并限制传播。", "extend": "限制传播意味着平台需建立检测和标注机制，未标注的深度伪造内容可能被下架。"}, {"word": "在线心理健康危害", "gloss": "社交媒体和网络内容对用户心理状态造成的负面影响，如焦虑、抑郁和成瘾。", "background": "多州将未成年人心理健康问题归因于算法推荐和有害内容，立法要求平台采取措施。", "extend": "平台需评估产品对未成年人的心理影响，可能面临州级诉讼和罚款。"}, {"word": "过渡期", "gloss": "新法生效后给予企业调整产品、建立合规流程的缓冲时间。", "background": "科技法律通常设置数月到一年的过渡期，以便企业改造系统和流程。", "extend": "过渡期长短决定平台整改节奏，企业需在期限内完成合规改造。"}, {"word": "前沿AI模型", "gloss": "指当前能力最强、训练成本最高的一批人工智能模型，通常由少数大型科技公司开发。", "background": "该词源于美国2023年行政令和欧盟《人工智能法案》的讨论，用于界定需要额外监管的高风险模型。各州立法多沿用这一定义，但具体参数门槛尚未统一。", "extend": "前沿模型的判定常参考训练算力、参数规模或基准测试成绩。监管重点包括训练数据透明度、风险评估和红队测试，但行业对阈值仍有争议。"}, {"word": "训练数据", "gloss": "用于训练人工智能模型的海量文本、图像、代码等原始材料，决定模型的能力和偏见。", "background": "大模型公司通常不公开训练数据来源，引发版权和隐私诉讼。2026年多州立法要求披露数据构成、来源和清洗方式，但商业机密保护成为执行难点。", "extend": "训练数据披露涉及数据许可、爬虫合规和去标识化。部分州要求提供数据摘要而非全量清单，以平衡透明度和知识产权。"}, {"word": "HTML-in-Canvas API", "gloss": "浏览器提供的一套接口，让开发者把真实的 HTML 元素画进 Canvas 画布里，同时保留交互能力。", "background": "Canvas 长期只能画位图，里面的文字无法被选中、搜索或翻译。Google 经过约两年实验和源站试用，在 Chrome 157 中默认启用这套接口。", "extend": "网页游戏、图表库、在线设计工具可以少依赖第三方库；但浏览器指纹识别面扩大，隐私保护方会持续施压。"}, {"word": "源站试用", "gloss": "浏览器在正式发布某项功能前，允许特定网站提前启用并收集反馈的测试阶段。", "background": "Chrome 的源站试用通常持续数月到一年，期间接口可能改名或改签名。HTML-in-Canvas 的源站试用前后约两年，期间 layoutsubtree 属性更名为 content=\"drawable\"。", "extend": "源站试用结束意味着接口冻结，网站开发者若此前依赖实验版本，需要按迁移指南改代码。"}, {"word": "WebGL", "gloss": "浏览器里直接调用显卡做 2D 和 3D 图形渲染的接口，性能接近原生程序。", "background": "WebGL 基于 OpenGL ES 标准，2011 年前后进入主流浏览器。HTML-in-Canvas 在 WebGL 场景下用 texElementSubImage2D() 把元素画进纹理。", "extend": "3D 网页应用、地图和游戏引擎依赖它；新接口让 3D 场景里嵌入可交互 HTML 成为可能。"}, {"word": "WebGPU", "gloss": "比 WebGL 更新一代的浏览器图形与计算接口，能更直接地使用显卡做通用计算。", "background": "WebGPU 由 W3C 的 GPU for the Web 工作组制定，2023 年起在 Chrome 中逐步开放。HTML-in-Canvas 在 WebGPU 场景下用 drawElementImageToTexture() 绘制元素。", "extend": "浏览器端跑 AI 推理、复杂渲染都靠它；新接口把 HTML 元素纳入 GPU 管线，开发者需自行计算几何变换。"}, {"word": "无障碍树", "gloss": "浏览器把页面内容整理成结构化的对象树，供读屏软件等辅助技术读取。", "background": "传统 Canvas 内的内容不会进入无障碍树，读屏软件读不到。HTML-in-Canvas 让绘制内容保留在树中，文本选择和页面内查找也能正常工作。", "extend": "视障用户能否使用 Canvas 应用，取决于开发者是否正确设置 drawable 属性和几何同步。"}, {"word": "命中测试", "gloss": "判断鼠标点击或触摸落在哪个元素上的计算过程。", "background": "在 3D 场景中，元素随视角移动，命中测试需要几何信息同步更新。新接口提供 updateElementGeometry() 来完成这一步。", "extend": "命中测试不准，用户点按钮会点不中；3D 场景里的交互体验直接受影响。"}, {"word": "浏览器指纹识别", "gloss": "网站通过收集浏览器和设备的各项特征，拼出能长期追踪用户的唯一标识。", "background": "Canvas 绘制结果因显卡和字体差异而不同，长期被用于指纹识别。新接口让 HTML 内容进入 Canvas，Mozilla 担心可采集的特征进一步增多。", "extend": "隐私工具和反追踪插件需要更新规则；普通用户可能更难避免被跨站追踪。"}, {"word": "Canvas 回读", "gloss": "把 Canvas 画布上的像素数据读回 JavaScript 的操作，常用于截图或图像处理。", "background": "回读会暴露画布内容，跨域图片和已访问链接的信息可能被读出。提案的安全与隐私问卷列出了排除这些内容的措施。", "extend": "回读限制是防止数据泄露的关键；开发者若依赖回读做导出功能，需要确认哪些内容被排除。"}, {"word": "WHATWG", "gloss": "制定 HTML、DOM 等网页核心标准的国际标准组织，由浏览器厂商共同参与。", "background": "WHATWG 维护 HTML Living Standard，标准随浏览器实现持续更新。HTML-in-Canvas 提案已到 Stage 3，正在接受审查。", "extend": "进入 Living Standard 意味着标准层面定稿，Firefox 和 Safari 的跟进压力会增大。"}, {"word": "html2canvas", "gloss": "一个用 JavaScript 重新实现 CSS 渲染、把网页元素转成图片的第三方库。", "background": "html2canvas 长期是网页截图的主流方案，gzip 压缩后约 45 kB，生成一次性位图，可能无法呈现不支持的 CSS 特性。", "extend": "原生 API 出现后，这类库的维护者需要评估迁移；依赖它的产品可以去掉一个外部依赖。"}, {"word": "WICG", "gloss": "Web 平台孵化社区组，负责在标准正式立项前讨论和孵化新的浏览器功能提案。", "background": "WICG 由 Chrome、Firefox、Safari 等厂商的工程师参与，提案成熟后转入 WHATWG 或 W3C 走正式流程。", "extend": "关注 WICG 提案可以提前判断浏览器未来支持哪些功能，对前端技术选型有参考价值。"}, {"word": "治理框架", "gloss": "这里指智能体的运行骨架，包括系统提示、工具描述、技能和配置等可调参数。", "background": "智能体的表现不只取决于底层模型，提示词怎么写、工具怎么描述、上下文怎么压缩，都会影响任务成功率。这些设置过去多靠人工调。", "extend": "框架优化把调参变成自动搜索，团队可以把精力放在定义目标和约束上，而不是反复试提示词。"}, {"word": "Strands Evals", "gloss": "亚马逊云科技开源的智能体评估工具包，用于测试和优化智能体的表现。", "background": "Strands Evals 提供评估智能体在任务中表现的工具，最新版本加入了 strands_evals.optimization 模块，可自动搜索治理框架参数。", "extend": "使用该工具包的团队可以直接升级 SDK 获得优化功能，无需自建调参流程。"}, {"word": "τ²-bench telecom", "gloss": "一个电信客服场景的智能体基准测试，评估智能体处理用户请求的通过率。", "background": "τ²-bench 系列由 Sierra 等机构提出，telecom 是其中电信领域的分支。亚马逊云科技用它测试优化前后的通过率和 token 消耗。", "extend": "基准测试分数是厂商宣传的常用口径，实际业务效果仍需在自有任务上验证。"}, {"word": "Terminal-Bench 2.1", "gloss": "一个在终端环境中测试智能体完成命令行任务的基准测试。", "background": "Terminal-Bench 考察智能体在真实终端里执行命令、排查问题的能力。亚马逊云科技在该测试中把通过率控制在基线上下 5 个百分点内，同时减少 71% 的 token 使用量。", "extend": "终端类任务对 token 消耗敏感，成本优化空间大，这类结果对运维自动化场景有参考价值。"}, {"word": "过拟合", "gloss": "模型或参数在训练数据上表现很好，换到没见过的数据上就变差的现象。", "background": "优化器在训练集上搜索参数，若不分离验证集和测试集，可能把训练集的偶然规律当成通用规律。亚马逊云科技强调数据集分离对防止过拟合至关重要。", "extend": "团队若把测试集混入调参，评估结果会虚高，上线后效果打折。"}, {"word": "入围参数值", "gloss": "优化器在训练集上探索后筛选出的若干组候选参数组合。", "background": "优化器先在训练集上搜索参数空间，筛出若干组表现较好的参数，再放到验证集上比较，选出最终方案。", "extend": "入围数量影响搜索成本和最终效果，用户可通过约束条件控制搜索范围。"}, {"word": "Strands CLI", "gloss": "Strands 工具包的命令行界面，开发者可在终端里直接调用其功能。", "background": "Strands CLI 提供开发模式，用户可通过命令行调用治理框架优化功能，无需写 Python 代码。", "extend": "命令行入口降低了非 Python 团队的使用门槛，适合快速试验。"}, {"word": "Strands SDK", "gloss": "亚马逊云科技提供的智能体开发软件开发工具包，支持 Python 代码调用。", "background": "Strands SDK 是构建智能体的基础库，治理框架优化功能作为其最新版本的一部分发布在 GitHub 上。", "extend": "开发者升级 SDK 即可使用，但需注意优化器输出的日志不要纳入版本控制。"}, {"word": "Claude Haiku 5.5", "gloss": "Anthropic 公司推出的轻量级大模型版本，用于亚马逊云科技本次优化实验的基线智能体。", "background": "Haiku 系列是 Claude 模型中的小尺寸版本，成本较低。亚马逊云科技基于该模型构建智能体，在多个基准测试中应用框架优化。", "extend": "小模型加优化框架的组合，可能比直接换大模型更省钱，这对成本敏感的团队有吸引力。"}, {"word": "AppWorld", "gloss": "一个评估智能体在模拟应用环境中完成多步任务的基准测试。", "background": "AppWorld 模拟日历、邮件、购物等应用，考察智能体跨应用操作的能力。亚马逊云科技称其智能体在该测试中通过率也有所提升。", "extend": "多步任务对提示和工具描述敏感，框架优化的收益在这类场景更明显。"}, {"word": "Lambda 函数", "gloss": "亚马逊云科技的无服务器计算服务，按调用次数和运行时间计费，用户不用管理服务器。", "background": "Lambda 函数 2014 年推出，适合事件驱动的短任务。Honeycomb 2019 年起用它做映射器工作进程，从 S3 读取压缩数据。", "extend": "按 GB-秒计费意味着等待网络的时间也要付钱，冷读密集型负载容易吃亏。"}, {"word": "Lambda 托管实例", "gloss": "亚马逊云科技 2025 年 12 月发布的服务，允许客户在自己选择的 EC2 实例上运行 Lambda 执行环境。", "background": "该服务在 re:Invent 大会上正式发布，将计算节省计划应用于这些实例，除按需价格的 15% 外还需支付管理费。", "extend": "它把无服务器的灵活性和 EC2 的成本模型结合，适合负载稳定但需要弹性的场景。"}, {"word": "Retriever", "gloss": "Honeycomb 自研的列式存储引擎，基于 NVMe 存储构建，用于查询可观测性数据。", "background": "Retriever 自 2017 年起将旧数据分层存储至 S3，2019 年开始用 Lambda 函数作为映射器工作进程读取压缩数据。", "extend": "存储引擎的架构决定了查询成本结构，冷读受网络带宽限制是本次迁移的直接原因之一。"}, {"word": "NVMe", "gloss": "一种面向固态硬盘的高速存储接口协议，延迟低、吞吐高。", "background": "NVMe 通过 PCIe 总线直接连接 CPU，绕开传统 SATA 的瓶颈。Honeycomb 的 Retriever 基于 NVMe 存储构建。", "extend": "查询引擎依赖 NVMe 的低延迟，但冷数据在 S3 上，网络带宽成为新的瓶颈。"}, {"word": "GB-秒", "gloss": "Lambda 函数的计费单位，按分配的内存大小乘以运行秒数计算。", "background": "Lambda 按 GB-秒计费，包含在 S3 上等待的时间。Honeycomb 的冷读操作受网络带宽限制，CPU 利用率低但账单不降。", "extend": "等待时间也计费，意味着网络密集型负载用 Lambda 函数不划算。"}, {"word": "HTTP 429", "gloss": "服务器返回的状态码，表示请求过多、被限流。", "background": "Honeycomb 试图一次性调用一万次的查询会收到 HTTP 429 响应，因为每个函数每十秒增加约一千次并发执行。", "extend": "限流会迫使团队拆分查询或重试，增加工程复杂度和延迟。"}, {"word": "计算节省计划", "gloss": "亚马逊云科技的折扣计划，承诺一定用量后换取更低单价。", "background": "Lambda 托管实例将计算节省计划应用于 EC2 实例，除按需价格的 15% 外还需支付管理费。", "extend": "节省计划要求承诺用量，若利用率不足，折扣可能被管理费抵消。"}, {"word": "vCPU", "gloss": "虚拟中央处理器，云服务器分配给实例的计算核心单位。", "background": "Honeycomb 在托管实例中让一个执行环境同时运行多达 16 个调用，每个调用分配 4.9 个 vCPU。", "extend": "多并发打包让一个调用等 S3 时另一个调用用 CPU，是成本节省的主要来源。"}, {"word": "MCP 工具", "gloss": "通过模型上下文协议接入智能体的工具，智能体可调用它查询数据或执行操作。", "background": "MCP 由 Anthropic 提出，用于标准化智能体与外部工具的连接。Honeycomb 的 MCP 工具每周调用量从 2 月的数万次激增至 10 月的超过 100 万次。", "extend": "智能体调查事件时发起的查询成为稳定基线负载，改变了容量规划的前提。"}, {"word": "抖动重试机制", "gloss": "在重试请求前加入随机延迟，避免大量请求同时重试造成拥堵。", "background": "Honeycomb 在削减最大执行环境数量后添加了抖动重试机制，并配合可批量处理多达 64 个兼容查询的队列。", "extend": "重试策略影响利用率稳定性，是托管实例能否跑满的关键工程细节。"}, {"word": "re:Invent", "gloss": "亚马逊云科技每年举办的全球开发者大会，通常发布新服务和新功能。", "background": "Lambda 托管实例于 2025 年 12 月在 re:Invent 大会上正式发布。", "extend": "大会发布的服务通常需要数月才能在生产环境验证，Honeycomb 的案例是早期采用者的反馈。"}, {"word": "Claude Code", "gloss": "Anthropic 推出的命令行编程智能体，可读写代码、运行测试并提交修改。", "background": "Claude Code 由 Boris Cherny 主导开发，2025 年推出后成为开发者常用的编程智能体之一。Boris 在 X 上分享了 12 条使用经验。", "extend": "编程智能体的效果高度依赖提示词和上下文管理，同一模型不同用法差距很大。"}, {"word": "CI 检查", "gloss": "持续集成流程中自动运行的检查，如编译、测试、类型检查和代码规范扫描。", "background": "CI 检查在代码合并前运行，拦截有问题的提交。Boris 的提示词要求用类型检查、Lint 规则等低成本手段补齐历史 Bug 对应的检查。", "extend": "检查规则越多，CI 越慢，团队需要在覆盖率和等待时间之间权衡。"}, {"word": "Lint 规则", "gloss": "代码静态检查规则，用于发现潜在错误、不规范写法或风格问题。", "background": "Lint 工具在不运行代码的情况下扫描源码。Boris 建议优先用 Lint 规则和类型检查拦截历史 Bug，因为它们成本低且稳定。", "extend": "Lint 规则容易随代码演进失效，需要持续维护，否则会积累大量误报。"}, {"word": "类型检查", "gloss": "在编译或运行前验证变量和函数的数据类型是否匹配的检查。", "background": "类型检查能在代码合并前发现类型不匹配导致的错误。Boris 的提示词把它列为优先采用的低成本手段之一。", "extend": "类型检查对动态类型语言的项目覆盖有限，不能替代测试。"}, {"word": "Codex", "gloss": "OpenAI 推出的编程智能体产品，可读写代码并执行任务。", "background": "Codex 与 Claude Code 是同类产品，JP Caparas 的复测实验同时测试了这两款工具。", "extend": "不同智能体在同一任务上的表现差异，是团队选型时的直接参考。"}, {"word": "Actual Budget", "gloss": "一个开源的个人记账软件，拥有七年开发历史和超过 5600 次代码提交。", "background": "Actual Budget 是 JP Caparas 复测实验选用的项目，用 120 个真实 Bug 测试 AI 生成的检查规则。", "extend": "开源项目的提交历史完整，适合做历史 Bug 拦截能力的复现实验。"}, {"word": "回归问题", "gloss": "已经修复的 Bug 在后续代码改动后重新出现的问题。", "background": "回归问题在长期维护的项目中常见，通常靠测试和 CI 检查拦截。Boris 的提示词要求回顾历史 Bug 和回归问题，补上对应检查。", "extend": "回归问题越多，维护成本越高；AI 生成检查的效果直接决定能否降低这部分成本。"}, {"word": "覆盖率", "gloss": "这里指历史 Bug 中被现有检查规则提前拦截的比例。", "background": "Vivian Cromwell 的团队试用后，历史 Bug 覆盖率从 69% 提升至 77%。Boris 称在 Claude Code 自身代码库中，Claude 工作一整夜可达到 30% 至 40%。", "extend": "覆盖率口径不统一时，不同项目的数字不可直接比较。"}, {"word": "提交记录", "gloss": "版本控制系统中每次代码修改留下的历史记录，包含修改内容和说明。", "background": "Git 提交记录里包含历次 Bug 修复的代码和说明，Boris 的提示词要求 AI 从中反推应该补哪些检查。", "extend": "提交记录质量差的项目，AI 反推检查的效果也会打折扣。"}, {"word": "无人软件工厂", "gloss": "一种设想，让 AI 智能体自主写代码、修 Bug、跑测试、提交合并请求，人类不参与代码审查。", "background": "该概念在硅谷流行，源于智能体能力的提升。Mike Cannon-Brookes 认为完全无人值守在工程上不可行，提出“有生命的软件工厂”作为替代。", "extend": "若无人化推进过快，代码质量和安全审查可能失控，企业需要先建立可信的验证机制。"}, {"word": "有生命的软件工厂", "gloss": "Mike Cannon-Brookes 提出的概念，强调人类要持续维护和演进生产软件的工厂本身。", "background": "该说法针对无人软件工厂提出，主张人类投入同等甚至更多精力改进工具链、测试和审查流程。", "extend": "这一思路把投入从写代码转向改进工程基础设施，可能改变研发预算的分配。"}, {"word": "AI SDLC Index", "gloss": "Atlassian 发布的软件开发生命周期指数，统计 AI 在工程组织中的使用情况。", "background": "该指数 11 月发布，汇集来自 500 多家工程组织、超过 34 万名工程师的数据，样本中 AI 编写代码占合并代码的比例达 69.7%。", "extend": "指数显示 AI 相关支出正在下降，企业开始更认真地考虑投资回报，这对 AI 编程工具的定价有压力。"}, {"word": "Pull Request", "gloss": "开发者请求将代码分支合并到主干的提交方式，通常需要审查。", "background": "Pull Request 是代码审查的基本单位。Atlassian 内部近万名研发人员提交的 Pull Request 和代码合并数量激增，CI 等待时间成为瓶颈。", "extend": "AI 生成代码越多，Pull Request 数量越大，审查和 CI 资源越紧张。"}, {"word": "CI 等待时间", "gloss": "代码提交后等待持续集成流程跑完测试和检查的时间。", "background": "Atlassian 内部随着代码合并数量增加，CI 等待时间成为新的拥堵点。公司正在尝试减少每次合并时运行的测试数量，再定期执行完整测试。", "extend": "CI 等待时间拉长会抵消开发者写代码变快带来的收益，组织交付效率未必同步提升。"}, {"word": "代码留存率", "gloss": "AI 生成的代码中最终被保留在代码库里的比例。", "background": "Mike Cannon-Brookes 提出，代码生成越来越廉价后，海量 AI 代码中究竟有多少真正留下来成为新问题。Atlassian 正在追踪这一指标。", "extend": "留存率低意味着大量生成工作被浪费，Token 支出与产出不匹配。"}, {"word": "Teamwork Graph", "gloss": "Atlassian 构建的企业知识与协作关系图谱，拥有超过 2500 亿个对象和连接。", "background": "Teamwork Graph 把企业内的项目、文档、人员等关系连接起来，为智能体提供企业记忆。Mike 称它砍掉了最高 40% 的 Token 消耗。", "extend": "企业知识图谱是降低智能体 Token 消耗的手段之一，但建设和维护成本不低。"}, {"word": "Latent Space", "gloss": "一个关注 AI 工程和创业的播客与资讯平台。", "background": "Mike Cannon-Brookes 的访谈在 Latent Space 进行，内容涉及无人软件工厂、AI 编程工具和 Atlassian 的工程实践。", "extend": "这类访谈是了解 AI 工程落地情况的一手材料，但受访者立场需结合其公司业务判断。"}, {"word": "投资回报", "gloss": "投入与产出之间的比例关系，这里指企业评估 AI 编程工具是否值得花钱。", "background": "Atlassian 的 AI SDLC Index 显示 AI 相关支出正在下降，企业开始更认真地考虑投资回报。", "extend": "投资回报压力会推动 AI 编程工具降价或提供更可验证的效果指标。"}];var SBASE="../";
+/* ===== 历史检索 =====
+ 纯静态站点没有后端，所以把全部历史新闻压成一个 search.json，
+ 打开搜索时下载一次，之后在本机做匹配。一个月也就三百多 KB，走浏览器缓存。 */
+var _idx=null,_loading=false,_st=null;
+function openSearch(){
+  closeMenu();
+  document.getElementById('sbox').classList.add('on');
+  document.body.style.overflow='hidden';
+  var q=document.getElementById('sq');
+  setTimeout(function(){q.focus()},80);
+  loadIdx();
+}
+function closeSearch(){
+  document.getElementById('sbox').classList.remove('on');
+  document.body.style.overflow='';
+  var q=document.getElementById('sq'); q.blur();
+  if(history.replaceState)history.replaceState(null,'',location.pathname);
+}
+function loadIdx(){
+  if(_idx||_loading)return;
+  _loading=true;
+  var box=document.getElementById('sres');
+  box.innerHTML='<div class="sempty">翻找中…</div>';
+  fetch(SBASE+'search.json').then(function(r){return r.json()}).then(function(j){
+    _idx=j;_loading=false;runSearch();
+  }).catch(function(e){
+    _loading=false;
+    box.innerHTML='<div class="sempty">索引没加载出来<br>'
+      +'多半是网络，关掉再打开一次</div>';
+  });
+}
+function escH(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function markAll(text,qs){
+  var out=escH(text);
+  for(var i=0;i<qs.length;i++){
+    if(!qs[i])continue;
+    var eq=escH(qs[i]).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    try{out=out.replace(new RegExp(eq,'gi'),function(m){return '<mark>'+m+'</mark>'});}catch(e){}
+  }
+  return out;
+}
+function runSearch(){
+  var box=document.getElementById('sres');
+  if(!_idx)return;
+  var raw=document.getElementById('sq').value.trim();
+  if(!raw){
+    box.innerHTML='<div class="sempty">从 '+_idx.n+' 条历史新闻里找<br>'
+      +'<span style="opacity:.7">支持多个词，空格隔开（都要命中）</span></div>';
+    return;
+  }
+  var qs=raw.split(/\s+/).filter(Boolean).map(function(s){return s.toLowerCase()});
+  var hits=[];
+  for(var i=0;i<_idx.items.length;i++){
+    var it=_idx.items[i];
+    var title=(it.t||'').toLowerCase();
+    var body=(it.b||'').toLowerCase();
+    var ana=(it.a||'').toLowerCase();
+    var keys=(it.k||[]).join(' ').toLowerCase();
+    var hay=title+'\n'+body+'\n'+ana+'\n'+keys;
+    var all=true,score=0;
+    for(var j=0;j<qs.length;j++){
+      if(hay.indexOf(qs[j])<0){all=false;break;}
+      if(title.indexOf(qs[j])>=0)score+=10;
+      if(keys.indexOf(qs[j])>=0)score+=4;
+      if(body.indexOf(qs[j])>=0)score+=1;
+    }
+    if(!all)continue;
+    var src=body||ana||'';
+    var pos=src.indexOf(qs[0]);
+    var snip=src;
+    if(pos>34)snip='…'+src.slice(pos-28);
+    if(snip.length>92)snip=snip.slice(0,92)+'…';
+    hits.push({it:it,score:score,snip:snip});
+  }
+  hits.sort(function(a,b){
+    if(b.score!==a.score)return b.score-a.score;
+    return a.it.d<b.it.d?1:-1;
+  });
+  if(!hits.length){
+    box.innerHTML='<div class="sempty">没找到「'+escH(raw)+'」<br>'
+      +'换个说法，或者少打一个词试试</div>';
+    return;
+  }
+  var html='<div class="stip">共 '+hits.length+' 条'
+    +(hits.length>60?'，先显示前 60 条':'')+'</div>';
+  hits.slice(0,60).forEach(function(h){
+    var it=h.it;
+    html+='<a class="sr" href="'+SBASE+'d/'+it.d+'.html#n'+it.i+'">'
+      +'<div class="m">'+it.d.replace(/-/g,'.')+' · '+escH(it.s)+'</div>'
+      +'<div class="t">'+markAll(it.t,qs)+'</div>'
+      +(h.snip?'<div class="x">'+markAll(h.snip,qs)+'</div>':'')
+      +'</a>';
+  });
+  box.innerHTML=html;
+}
+(function(){
+  var q=document.getElementById('sq');
+  if(q){
+    q.addEventListener('input',function(){
+      clearTimeout(_st);_st=setTimeout(runSearch,160);
+    });
+    q.addEventListener('keydown',function(e){
+      if(e.key==='Escape')closeSearch();
+    });
+  }
+  /* 从往期页点「搜索」过来时带 #search */
+  if(location.hash==='#search'){openSearch();}
+})();
+var DAY="2027-01-02";var TOTAL=23;
+/* ===== 阅读进度 =====
+ 只记三件事：哪天、读到第几条、一共几条。
+ 下次打开同一天，自动滚回上次的位置；底部浮条点「从头看」回开头。 */
+var RK='kb_read_v1';
+var RS=(function(){try{return JSON.parse(localStorage.getItem(RK)||'{}')}catch(e){return {}}})();
+var _its=[],_rt=null,_maxSeen=1;
+function saveRead(i){
+  if(!i||i<1)return;
+  RS[DAY]={i:i,n:TOTAL,t:Date.now()};
+  try{localStorage.setItem(RK,JSON.stringify(RS))}catch(e){}
+}
+function curIdx(){
+  var best=1;
+  for(var k=0;k<_its.length;k++){
+    var r=_its[k].getBoundingClientRect();
+    if(r.top<=150)best=k+1;else break;
+  }
+  return best;
+}
+function showResume(i){
+  var d=document.getElementById('resume');
+  if(!d)return;
+  d.querySelector('.txt').innerHTML='上次读到第 <b>'+i+'</b> / '+TOTAL+' 条';
+  d.classList.add('on');
+  clearTimeout(window._rtm);
+  window._rtm=setTimeout(function(){d.classList.remove('on')},9000);
+}
+function hideResume(){
+  var d=document.getElementById('resume');
+  if(d)d.classList.remove('on');
+}
+function resumeRead(){
+  if(location.hash)return;            /* 从检索跳过来的，按锚点走，别抢位置 */
+  var rec=RS[DAY];
+  if(!rec||!rec.i||rec.i<2||rec.n!==TOTAL)return;
+  var el=document.getElementById('n'+rec.i);
+  if(!el)return;
+  setTimeout(function(){
+    var y=el.getBoundingClientRect().top+window.pageYOffset-70;
+    window.scrollTo(0,y>0?y:0);
+    showResume(rec.i);
+  },140);
+}
+function goTop(){
+  hideResume();
+  try{document.body.style.overflow='';document.documentElement.style.overflow=''}catch(e){}
+  try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
+  /* 某些 iOS 版本 smooth 不生效，650ms 后兜底硬跳 */
+  setTimeout(function(){
+    if(window.pageYOffset>4)window.scrollTo(0,0);
+    document.documentElement.scrollTop=0;
+    document.body.scrollTop=0;
+  },650);
+}
+function restart(){
+  saveRead(1);_maxSeen=1;goTop();
+}
+/* ===== 悬浮菜单 =====
+ 读到一半想翻往期或搜一下，不用滑回顶部：点屏幕中段唤出。
+ 只有"点一下"（click）才触发，上下滑动不会；正在选字时也不触发，
+ 免得复制一段话的时候菜单跳出来挡手。 */
+function openMenu(){
+  var m=document.getElementById('menu'),k=document.getElementById('mmask');
+  if(!m||!k)return;
+  window._mt=Date.now();            /* 刚打开时忽略细微滚动，见下 */
+  k.classList.add('on');m.classList.add('on');
+  hideResume();
+}
+function closeMenu(){
+  var m=document.getElementById('menu'),k=document.getElementById('mmask');
+  if(!m||!k)return;
+  k.classList.remove('on');m.classList.remove('on');
+}
+function toggleMenu(){
+  var m=document.getElementById('menu');
+  if(!m)return;
+  if(m.classList.contains('on'))closeMenu();else openMenu();
+}
+(function(){
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t.closest)return;
+    if(t.closest('a,button,input,.term,#menu,#mmask,#sbox,#sheet,#mask,#resume,#bar'))return;
+    if(document.body.style.overflow==='hidden')return;   /* 检索或释义正开着 */
+    var s=window.getSelection();
+    if(s&&String(s).length>1)return;                     /* 正在选字，别插嘴 */
+    var h=window.innerHeight,y=e.clientY;
+    if(y<h*0.22||y>h*0.88)return;                        /* 只认屏幕中段 */
+    toggleMenu();
+  },false);
+  window.addEventListener('scroll',function(){
+    var m=document.getElementById('menu');
+    if(m&&m.classList.contains('on')&&Date.now()-(window._mt||0)>400)closeMenu();
+  },{passive:true});
+})();
+(function(){
+  _its=[].slice.call(document.querySelectorAll('.it'));
+  if(!_its.length)return;
+  resumeRead();
+  window.addEventListener('scroll',function(){
+    if(_rt)return;
+    _rt=setTimeout(function(){
+      _rt=null;
+      var i=curIdx();
+      if(i>=_maxSeen){_maxSeen=i;saveRead(i)}
+    },700);
+  },{passive:true});
+  window.addEventListener('pagehide',function(){saveRead(curIdx())});
+})();
+
+function openSheet(i){var t=T[i];if(!t)return;
+ closeMenu();
+ document.getElementById('sw').textContent=t.word||'';
+ document.getElementById('sg').textContent=t.gloss||'';
+ document.getElementById('sb').textContent=t.background||'';
+ document.getElementById('se').textContent=t.extend||'—';
+ document.getElementById('mask').classList.add('on');
+ document.getElementById('sheet').classList.add('on');
+ document.body.style.overflow='hidden';}
+function closeSheet(){
+ document.getElementById('mask').classList.remove('on');
+ document.getElementById('sheet').classList.remove('on');
+ document.body.style.overflow='';}
+document.addEventListener('click',function(e){
+ var el=e.target.closest('.term');
+ if(el){e.preventDefault();var i=+el.getAttribute('data-i');openSheet(i);noteClick(T[i]);}
+});
+window.addEventListener('scroll',function(){
+ var h=document.documentElement;
+ var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+ document.getElementById('bar').style.width=(p*100)+'%';
+ if(p>0.55)markSeen();
+},{passive:true});
+setTimeout(markSeen,90000);
+
+/* ===== 用词偏好学习 =====
+ 只记两件事：这个词出现过几次（v）、读者点开过几次（c）。
+ 全部存在本机，不上传任何第三方。同步到自己的仓库由 syncLearn() 负责。
+ 判定在服务端：v 够多且几乎不点 -> 认为已掌握，以后不再标注；
+                点开率高 -> 认为重要，解释写得更细。 */
+var LK='kb_vocab_v1',S=(function(){try{return JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){return {}}})();
+function saveS(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
+var seenDone=false;
+function markSeen(){
+  if(seenDone)return; seenDone=true;
+  var once={};
+  for(var i=0;i<T.length;i++){
+    var w=T[i].word; if(!w||once[w])continue; once[w]=1;
+    S[w]=S[w]||{v:0,c:0}; S[w].v++; S[w].t=Date.now();
+  }
+  saveS(); syncLearn();
+}
+function noteClick(t){
+  if(!t||!t.word)return;
+  var w=t.word; S[w]=S[w]||{v:1,c:0};
+  S[w].c=(S[w].c||0)+1; S[w].t=Date.now();
+  saveS(); syncLearn();
+}
+/* 合并远端统计再写回。没存过 token 就只留本地，等设置页同步。 */
+function syncLearn(){
+  var tk='';
+  try{tk=localStorage.getItem('kanbao_token')||''}catch(e){}
+  if(!tk)return;
+  var o="thirty613",r="kanbao";
+  var url='https://api.github.com/repos/'+o+'/'+r+'/contents/data/vocab_stats.json';
+  var H={'Authorization':'Bearer '+tk,'Accept':'application/vnd.github+json'};
+  fetch(url,{headers:H}).then(function(x){return x.ok?x.json():null}).then(function(d){
+    var remote={},sha=null;
+    if(d&&d.content){
+      sha=d.sha;
+      try{remote=JSON.parse(decodeURIComponent(escape(atob(d.content.replace(/\n/g,'')))))}catch(e){remote={}}
+    }
+    for(var k in S){
+      if(!remote[k]){remote[k]=S[k];continue}
+      remote[k].v=(remote[k].v||0)+(S[k].v||0);
+      remote[k].c=(remote[k].c||0)+(S[k].c||0);
+      remote[k].t=Math.max(remote[k].t||0,S[k].t||0);
+    }
+    var body={message:'vocab stats '+new Date().toISOString().slice(0,10),
+              content:btoa(unescape(encodeURIComponent(JSON.stringify(remote))))};
+    if(sha)body.sha=sha;
+    return fetch(url,{method:'PUT',headers:H,body:JSON.stringify(body)});
+  }).then(function(){S={};saveS();}).catch(function(){});
+}
+</script></body></html>
